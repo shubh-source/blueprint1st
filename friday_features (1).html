@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friday — Features</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#05080c; --s1:#090d12; --s2:#0e1318;
+  --border:rgba(255,255,255,0.06); --border2:rgba(255,255,255,0.12);
+  --text:#dde8f5; --muted:rgba(221,232,245,0.4); --hint:rgba(221,232,245,0.18);
+  --cyan:#00c8ff; --cyan-d:rgba(0,200,255,0.12);
+  --green:#4effa0; --green-d:rgba(78,255,160,0.1);
+  --gold:#ffd060; --gold-d:rgba(255,208,96,0.1);
+  --blue:#60a8ff; --blue-d:rgba(96,168,255,0.1);
+  --red:#ff5555; --red-d:rgba(255,85,85,0.1);
+  --purple:#b080ff; --purple-d:rgba(176,128,255,0.1);
+  --orange:#ff9f4a; --orange-d:rgba(255,159,74,0.1);
+  --pink:#ff80d5; --pink-d:rgba(255,128,213,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Sora',sans-serif;line-height:1.7;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,200,255,0.015) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,0.015) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(5,8,12,0.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 40px;height:56px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Instrument Serif',serif;font-size:22px;color:var(--cyan);}
+.nav-logo span{color:var(--text);font-size:12px;font-family:'DM Mono',monospace;margin-left:8px;opacity:0.4;}
+.nav-links{display:flex;gap:6px;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:12px;font-family:'DM Mono',monospace;padding:6px 12px;border-radius:6px;transition:all 0.2s;}
+.nav-links a:hover{color:var(--text);background:var(--s2);}
+
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 40px 60px;}
+.hero-tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--cyan);border:1px solid rgba(0,200,255,0.25);padding:6px 16px;border-radius:20px;margin-bottom:28px;text-transform:uppercase;animation:fadeUp 0.6s ease both;}
+.hero h1{font-family:'Instrument Serif',serif;font-size:clamp(56px,9vw,100px);font-weight:400;letter-spacing:-3px;line-height:1;margin-bottom:12px;animation:fadeUp 0.6s ease 0.1s both;background:linear-gradient(160deg,#fff 40%,rgba(0,200,255,0.7) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-italic{font-style:italic;-webkit-text-fill-color:var(--cyan);}
+.hero-sub{font-size:16px;color:var(--muted);max-width:560px;animation:fadeUp 0.6s ease 0.2s both;line-height:1.8;margin-bottom:40px;}
+.hero-stats{display:flex;gap:40px;animation:fadeUp 0.6s ease 0.3s both;flex-wrap:wrap;justify-content:center;}
+.stat{text-align:center;}
+.stat-num{font-family:'DM Mono',monospace;font-size:28px;color:var(--cyan);display:block;}
+.stat-label{font-size:12px;color:var(--muted);letter-spacing:0.5px;}
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--hint);font-size:11px;font-family:'DM Mono',monospace;letter-spacing:2px;animation:bounce 2s ease-in-out infinite;}
+.scroll-hint::after{content:'';width:1px;height:40px;background:linear-gradient(to bottom,var(--hint),transparent);}
+
+section{position:relative;z-index:1;padding:72px 40px;max-width:1100px;margin:0 auto;}
+.sec-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--cyan);text-transform:uppercase;margin-bottom:12px;opacity:0.7;}
+.sec-title{font-family:'Instrument Serif',serif;font-size:clamp(28px,4vw,42px);font-weight:400;letter-spacing:-1px;margin-bottom:16px;line-height:1.15;}
+.sec-desc{color:var(--muted);font-size:15px;max-width:620px;line-height:1.8;margin-bottom:40px;}
+.divider{width:100%;max-width:1100px;margin:0 auto;height:1px;background:linear-gradient(to right,transparent,var(--border2),transparent);}
+
+/* FEATURE CARDS GRID */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+
+.feat-card{
+  background:var(--s1);border:1px solid var(--border);border-radius:16px;
+  padding:24px;cursor:pointer;transition:all 0.2s;
+  position:relative;overflow:hidden;
+}
+.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px;}
+.feat-card:hover{transform:translateY(-3px);}
+
+.feat-card.cyan::before{background:var(--cyan);}
+.feat-card.cyan:hover{border-color:rgba(0,200,255,0.3);box-shadow:0 8px 32px rgba(0,200,255,0.08);}
+.feat-card.green::before{background:var(--green);}
+.feat-card.green:hover{border-color:rgba(78,255,160,0.3);box-shadow:0 8px 32px rgba(78,255,160,0.08);}
+.feat-card.gold::before{background:var(--gold);}
+.feat-card.gold:hover{border-color:rgba(255,208,96,0.3);box-shadow:0 8px 32px rgba(255,208,96,0.08);}
+.feat-card.blue::before{background:var(--blue);}
+.feat-card.blue:hover{border-color:rgba(96,168,255,0.3);box-shadow:0 8px 32px rgba(96,168,255,0.08);}
+.feat-card.red::before{background:var(--red);}
+.feat-card.red:hover{border-color:rgba(255,85,85,0.3);box-shadow:0 8px 32px rgba(255,85,85,0.08);}
+.feat-card.purple::before{background:var(--purple);}
+.feat-card.purple:hover{border-color:rgba(176,128,255,0.3);box-shadow:0 8px 32px rgba(176,128,255,0.08);}
+.feat-card.orange::before{background:var(--orange);}
+.feat-card.orange:hover{border-color:rgba(255,159,74,0.3);box-shadow:0 8px 32px rgba(255,159,74,0.08);}
+.feat-card.pink::before{background:var(--pink);}
+.feat-card.pink:hover{border-color:rgba(255,128,213,0.3);box-shadow:0 8px 32px rgba(255,128,213,0.08);}
+
+.fc-icon{font-size:28px;margin-bottom:12px;}
+.fc-name{font-size:17px;font-weight:600;margin-bottom:6px;}
+.fc-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px;}
+.fc-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;padding:3px 9px;border-radius:4px;}
+.fc-tap{position:absolute;bottom:18px;right:18px;font-family:'DM Mono',monospace;font-size:10px;color:var(--hint);letter-spacing:1px;}
+
+/* MODAL */
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);backdrop-filter:blur(8px);z-index:500;align-items:center;justify-content:center;padding:20px;}
+#overlay.open{display:flex;}
+#modal{background:var(--s1);border:1px solid var(--border2);border-radius:20px;width:100%;max-width:580px;max-height:82vh;overflow-y:auto;animation:modalIn 0.22s ease;display:flex;flex-direction:column;}
+@keyframes modalIn{from{opacity:0;transform:scale(0.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.m-head{padding:26px 32px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--s1);border-radius:20px 20px 0 0;display:flex;justify-content:space-between;align-items:flex-start;}
+.m-head-text{}
+.m-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;opacity:0.6;}
+.m-title{font-family:'Instrument Serif',serif;font-size:26px;line-height:1.2;margin-bottom:6px;}
+.m-sub{font-size:13px;color:var(--muted);line-height:1.6;}
+.m-close{width:32px;height:32px;border-radius:50%;background:var(--s2);border:1px solid var(--border);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:all 0.15s;}
+.m-close:hover{color:var(--text);border-color:var(--border2);}
+.m-body{padding:24px 32px 32px;flex-grow:1;}
+.m-section{margin-bottom:22px;}
+.m-stitle{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.m-point{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;}
+.m-dot{width:5px;height:5px;border-radius:50%;margin-top:8px;flex-shrink:0;}
+.m-text{font-size:14px;line-height:1.7;color:var(--muted);}
+.m-text strong{color:var(--text);font-weight:500;}
+.m-code{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;font-family:'DM Mono',monospace;font-size:12px;color:var(--cyan);line-height:1.7;margin-top:8px;overflow-x:auto;white-space:pre;}
+.m-footer{padding:16px 32px;border-top:1px solid var(--border);background:var(--s1);border-radius:0 0 20px 20px;position:sticky;bottom:0;display:flex;justify-content:flex-end;}
+.btn-back{background:var(--cyan);color:#000;border:none;padding:10px 22px;border-radius:8px;font-family:'Sora',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.btn-back:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,200,255,0.25);}
+
+footer{position:relative;z-index:1;text-align:center;padding:48px 40px;border-top:1px solid var(--border);color:var(--hint);font-family:'DM Mono',monospace;font-size:12px;letter-spacing:1px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Friday <span>Features — What It Does</span></div>
+  <ul class="nav-links">
+    <li><a href="#core">Core</a></li>
+    <li><a href="#sense">Senses</a></li>
+    <li><a href="#actions">Actions</a></li>
+    <li><a href="#hud">HUD</a></li>
+    <li><a href="#evolution">Evolution</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Friday AI OS — Feature Reference</div>
+  <h1>Friday <span class="hero-italic">kya</span> karta hai</h1>
+  <p class="hero-sub">Har feature ka naam — tap karo, poori detail samjho. Voice se lekar HUD tak, background processing se lekar self-learning tak.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">30+</span><span class="stat-label">Features</span></div>
+    <div class="stat"><span class="stat-num">7</span><span class="stat-label">Feature Groups</span></div>
+    <div class="stat"><span class="stat-num">0</span><span class="stat-label">Cloud APIs</span></div>
+    <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Skills Possible</span></div>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CORE INTELLIGENCE -->
+<section id="core" class="reveal">
+  <div class="sec-label">01 — Core Intelligence</div>
+  <h2 class="sec-title">Friday ka Dimaag</h2>
+  <p class="sec-desc">Ye wo features hain jo Friday ko samajhne, sochne, aur yaad rakhne ki takat dete hain.</p>
+  <div class="features-grid">
+
+    <div class="feat-card cyan" onclick="openM('local-llm')">
+      <div class="fc-icon">🧠</div>
+      <div class="fc-name" style="color:var(--cyan)">Local AI Brain</div>
+      <div class="fc-desc">Ollama + Phi-3 — tumhare laptop pe hi chalne wala AI. Koi internet nahi, koi API nahi. Sab local.</div>
+      <span class="fc-tag" style="background:var(--cyan-d);color:var(--cyan)">Core</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card purple" onclick="openM('memory')">
+      <div class="fc-icon">💾</div>
+      <div class="fc-name" style="color:var(--purple)">Persistent Memory</div>
+      <div class="fc-desc">Friday yaad rakhta hai — tumhara naam, preferences, past conversations. Kal bhi, parso bhi.</div>
+      <span class="fc-tag" style="background:var(--purple-d);color:var(--purple)">Memory</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card gold" onclick="openM('personality')">
+      <div class="fc-icon">🎭</div>
+      <div class="fc-name" style="color:var(--gold)">Adaptive Personality</div>
+      <div class="fc-desc">Din mein professional, raat mein casual. Frustrated ho to gentle. Mood aur situation ke hisaab se tone change.</div>
+      <span class="fc-tag" style="background:var(--gold-d);color:var(--gold)">Personality</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card blue" onclick="openM('context')">
+      <div class="fc-icon">🧵</div>
+      <div class="fc-name" style="color:var(--blue)">Context Awareness</div>
+      <div class="fc-desc">Session ke dauraan sab yaad rehta hai. "Wahi wala kaam" — Friday samjhega bina poore naam ke bhi.</div>
+      <span class="fc-tag" style="background:var(--blue-d);color:var(--blue)">Context</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SENSES -->
+<section id="sense" class="reveal">
+  <div class="sec-label">02 — Senses</div>
+  <h2 class="sec-title">Friday Sunta, Dekhta, Pehchanta Hai</h2>
+  <p class="sec-desc">Input ke saare channels — voice, screen, camera, owner identity.</p>
+  <div class="features-grid">
+
+    <div class="feat-card cyan" onclick="openM('voice-input')">
+      <div class="fc-icon">🎙️</div>
+      <div class="fc-name" style="color:var(--cyan)">Voice Input</div>
+      <div class="fc-desc">"Hey Friday" — bas itna kaafi hai. Hindi, English, Hinglish — sab samjhega. Local Whisper model se, koi cloud nahi.</div>
+      <span class="fc-tag" style="background:var(--cyan-d);color:var(--cyan)">STT</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card green" onclick="openM('screen-vision')">
+      <div class="fc-icon">🖥️</div>
+      <div class="fc-name" style="color:var(--green)">Screen Vision</div>
+      <div class="fc-desc">Friday tumhara screen dekh sakta hai. "Is error ka matlab kya hai?" — screenshot lega, samjhega, explain karega.</div>
+      <span class="fc-tag" style="background:var(--green-d);color:var(--green)">Vision</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card red" onclick="openM('owner-auth')">
+      <div class="fc-icon">🔐</div>
+      <div class="fc-name" style="color:var(--red)">Owner Recognition</div>
+      <div class="fc-desc">Face + voice se sirf tumhe pehchanta hai. Koi aur try kare — polite refusal. Friday sirf tera hai.</div>
+      <span class="fc-tag" style="background:var(--red-d);color:var(--red)">Security</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card gold" onclick="openM('ocr')">
+      <div class="fc-icon">📄</div>
+      <div class="fc-name" style="color:var(--gold)">Screen Text Reader (OCR)</div>
+      <div class="fc-desc">Screen pe koi bhi text hai — Friday padh sakta hai. Copyable nahi hai? Koi baat nahi, Friday dekh ke bata dega.</div>
+      <span class="fc-tag" style="background:var(--gold-d);color:var(--gold)">OCR</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BACKGROUND PROCESSING + HUD -->
+<section id="hud" class="reveal">
+  <div class="sec-label">03 — Background Processing + HUD Panel</div>
+  <h2 class="sec-title">Kaam Peeche, Results Saamne</h2>
+  <p class="sec-desc">Friday ka sabse important design principle — sab kaam silently background mein hota hai, result sirf personal HUD panel pe aata hai. Koi popup nahi, koi distraction nahi.</p>
+  <div class="features-grid">
+
+    <div class="feat-card cyan" onclick="openM('bg-processing')">
+      <div class="fc-icon">⚡</div>
+      <div class="fc-name" style="color:var(--cyan)">Background Processing</div>
+      <div class="fc-desc">Research, web search, file operations — sab silently background mein chalta hai. Tumhara kaam interrupt nahi hota kabhi.</div>
+      <span class="fc-tag" style="background:var(--cyan-d);color:var(--cyan)">Core Architecture</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card green" onclick="openM('hud-panel')">
+      <div class="fc-icon">🪟</div>
+      <div class="fc-name" style="color:var(--green)">Personal HUD Panel</div>
+      <div class="fc-desc">Ek clean, semi-transparent panel — screen ke ek corner mein. Sab results yahan aate hain. Search, research, status, sab kuch.</div>
+      <span class="fc-tag" style="background:var(--green-d);color:var(--green)">UI Layer</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card gold" onclick="openM('result-panel')">
+      <div class="fc-icon">📊</div>
+      <div class="fc-name" style="color:var(--gold)">Result Panel</div>
+      <div class="fc-desc">Research complete? Summary HUD pe. Web search hua? Top results HUD pe. File mili? Path HUD pe. Sab ek jagah.</div>
+      <span class="fc-tag" style="background:var(--gold-d);color:var(--gold)">Output Display</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card blue" onclick="openM('status-display')">
+      <div class="fc-icon">🔄</div>
+      <div class="fc-name" style="color:var(--blue)">Live Status Display</div>
+      <div class="fc-desc">"Researching...", "Found 5 sources...", "Done ✓" — HUD pe real-time status. Tumhe pata rehta hai Friday kya kar raha hai.</div>
+      <span class="fc-tag" style="background:var(--blue-d);color:var(--blue)">Status</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card purple" onclick="openM('voice-output')">
+      <div class="fc-icon">🔊</div>
+      <div class="fc-name" style="color:var(--purple)">Voice Output</div>
+      <div class="fc-desc">Sirf HUD hi nahi — Friday bolke bhi batata hai. Natural voice mein reply. Headphones mein sun sakte ho bina screen dekhe.</div>
+      <span class="fc-tag" style="background:var(--purple-d);color:var(--purple)">TTS</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card orange" onclick="openM('system-tray')">
+      <div class="fc-icon">🔲</div>
+      <div class="fc-name" style="color:var(--orange)">System Tray Presence</div>
+      <div class="fc-desc">Windows taskbar mein Friday ka icon — always there. Right-click karo, quick actions. HUD toggle karo. Silent mode.</div>
+      <span class="fc-tag" style="background:var(--orange-d);color:var(--orange)">Always On</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACTIONS -->
+<section id="actions" class="reveal">
+  <div class="sec-label">04 — Actions</div>
+  <h2 class="sec-title">Friday Jo Karta Hai</h2>
+  <p class="sec-desc">Sirf baat nahi karta — real actions leta hai. Sab background mein, results HUD pe.</p>
+  <div class="features-grid">
+
+    <div class="feat-card gold" onclick="openM('web-search')">
+      <div class="fc-icon">🔍</div>
+      <div class="fc-name" style="color:var(--gold)">Background Web Search</div>
+      <div class="fc-desc">"Lucknow mein best biryani" — Friday background mein search karta hai, results HUD pe saaf format mein dikhata hai. Koi tab nahi khulta.</div>
+      <span class="fc-tag" style="background:var(--gold-d);color:var(--gold)">Web</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card cyan" onclick="openM('deep-research')">
+      <div class="fc-icon">🔬</div>
+      <div class="fc-name" style="color:var(--cyan)">Deep Research</div>
+      <div class="fc-desc">5-10 sources silently read karta hai, cross-verify karta hai, ek clean report HUD pe dikhata hai. Sources bhi listed.</div>
+      <span class="fc-tag" style="background:var(--cyan-d);color:var(--cyan)">Research</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card orange" onclick="openM('app-control')">
+      <div class="fc-icon">🖥️</div>
+      <div class="fc-name" style="color:var(--orange)">App & System Control</div>
+      <div class="fc-desc">"Chrome khol do", "Volume kam karo", "Ye file desktop pe move karo" — Friday Windows ko silently control karta hai.</div>
+      <span class="fc-tag" style="background:var(--orange-d);color:var(--orange)">System</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card blue" onclick="openM('browser-auto')">
+      <div class="fc-icon">🌐</div>
+      <div class="fc-name" style="color:var(--blue)">Browser Automation</div>
+      <div class="fc-desc">Forms fill karna, buttons click karna, pages navigate karna — sab background mein. Tum dekho hi mat, Friday kar dega.</div>
+      <span class="fc-tag" style="background:var(--blue-d);color:var(--blue)">Automation</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card purple" onclick="openM('multi-task')">
+      <div class="fc-icon">🔀</div>
+      <div class="fc-name" style="color:var(--purple)">Multi-Step Task Agent</div>
+      <div class="fc-desc">"Delhi ka ticket dhundho aur best option suggest karo" — Friday khud plan banata hai, steps execute karta hai, result HUD pe.</div>
+      <span class="fc-tag" style="background:var(--purple-d);color:var(--purple)">Agent</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card green" onclick="openM('file-mgmt')">
+      <div class="fc-icon">📁</div>
+      <div class="fc-name" style="color:var(--green)">File Management</div>
+      <div class="fc-desc">"Is hafte ki sari PDFs dhundho" — Friday silently search karta hai, list HUD pe. Open, move, rename — sab voice se.</div>
+      <span class="fc-tag" style="background:var(--green-d);color:var(--green)">Files</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card pink" onclick="openM('messaging')">
+      <div class="fc-icon">💬</div>
+      <div class="fc-name" style="color:var(--pink)">Messaging & Email</div>
+      <div class="fc-desc">WhatsApp ya Telegram pe message bhejo, Gmail check karo — sab background mein. New message aaya? HUD pe notification.</div>
+      <span class="fc-tag" style="background:var(--pink-d);color:var(--pink)">Communication</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card red" onclick="openM('proactive')">
+      <div class="fc-icon">🔔</div>
+      <div class="fc-name" style="color:var(--red)">Proactive Alerts</div>
+      <div class="fc-desc">Tumne kuch poochha nahi phir bhi — "Sir, 10 minute mein meeting hai" — Friday khud HUD pe reminder dikhata hai.</div>
+      <span class="fc-tag" style="background:var(--red-d);color:var(--red)">Proactive</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- KNOWLEDGE -->
+<section class="reveal">
+  <div class="sec-label">05 — Knowledge & Expertise</div>
+  <h2 class="sec-title">Friday Jo Jaanta Hai</h2>
+  <p class="sec-desc">Friday sirf search nahi karta — domain knowledge rakhta hai, documents padh sakta hai, expert ban sakta hai.</p>
+  <div class="features-grid">
+
+    <div class="feat-card cyan" onclick="openM('domain-expert')">
+      <div class="fc-icon">🎓</div>
+      <div class="fc-name" style="color:var(--cyan)">Domain Expertise (RAG)</div>
+      <div class="fc-desc">Apne documents, notes, PDFs Friday ko do — wo expert ban jaata hai us topic pe. "Mere notes se samjhao" — Friday karega.</div>
+      <span class="fc-tag" style="background:var(--cyan-d);color:var(--cyan)">RAG</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card gold" onclick="openM('pdf-reader')">
+      <div class="fc-icon">📑</div>
+      <div class="fc-name" style="color:var(--gold)">PDF & Document Reader</div>
+      <div class="fc-desc">Koi bhi PDF do — Friday silently padhega, summary HUD pe. "Is contract mein kya khas baat hai?" — instantly answer.</div>
+      <span class="fc-tag" style="background:var(--gold-d);color:var(--gold)">Documents</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card purple" onclick="openM('news-brief')">
+      <div class="fc-icon">📰</div>
+      <div class="fc-name" style="color:var(--purple)">Daily News Brief</div>
+      <div class="fc-desc">Subah uthte hi — "Friday, aaj kya hua?" — background mein news fetch karta hai, HUD pe clean briefing. Tumhari city ka bhi.</div>
+      <span class="fc-tag" style="background:var(--purple-d);color:var(--purple)">News</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECURITY -->
+<section class="reveal">
+  <div class="sec-label">06 — Security & Privacy</div>
+  <h2 class="sec-title">Sirf Tumhara, Hamesha</h2>
+  <p class="sec-desc">Friday ek private personal AI hai — data kabhi bahar nahi jaata, access sirf tumhara.</p>
+  <div class="features-grid">
+
+    <div class="feat-card red" onclick="openM('zero-cloud')">
+      <div class="fc-icon">🛡️</div>
+      <div class="fc-name" style="color:var(--red)">Zero Cloud Data</div>
+      <div class="fc-desc">Tumhari koi baat kisi server pe nahi jaati. Model local, memory local, processing local. 100% private.</div>
+      <span class="fc-tag" style="background:var(--red-d);color:var(--red)">Privacy</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card orange" onclick="openM('face-lock')">
+      <div class="fc-icon">👁️</div>
+      <div class="fc-name" style="color:var(--orange)">Face Lock</div>
+      <div class="fc-desc">Webcam se tumhara face verify karta hai. Koi aur laptop use kare, Friday activate nahi hoga. Enrolled face sirf tumhara.</div>
+      <span class="fc-tag" style="background:var(--orange-d);color:var(--orange)">Biometric</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card blue" onclick="openM('voice-lock')">
+      <div class="fc-icon">🎤</div>
+      <div class="fc-name" style="color:var(--blue)">Voice Lock</div>
+      <div class="fc-desc">Tumhari awaaz ka fingerprint — dusri awaaz se "Hey Friday" bola to Friday sun-ke-bhi-nahi-sunna karega.</div>
+      <span class="fc-tag" style="background:var(--blue-d);color:var(--blue)">Biometric</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card green" onclick="openM('backup')">
+      <div class="fc-icon">☁️</div>
+      <div class="fc-name" style="color:var(--green)">Friday Backup & Restore</div>
+      <div class="fc-desc">Friday ki poori state — memory, skills, preferences — backup ho jaati hai. Naye laptop pe restore karo, same Friday milega.</div>
+      <span class="fc-tag" style="background:var(--green-d);color:var(--green)">Backup</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EVOLUTION -->
+<section id="evolution" class="reveal">
+  <div class="sec-label">07 — Evolution & Skills</div>
+  <h2 class="sec-title">Friday Jo Banta Jaata Hai</h2>
+  <p class="sec-desc">Friday use karte karte behtar hota jaata hai — corrections se, patterns se, naye skills se.</p>
+  <div class="features-grid">
+
+    <div class="feat-card purple" onclick="openM('self-learn')">
+      <div class="fc-icon">📈</div>
+      <div class="fc-name" style="color:var(--purple)">Self Learning</div>
+      <div class="fc-desc">"Nahi Friday, woh wali file nahi" — correction note hoti hai. Agla baar Friday seedha wahi karega jo tumne socha tha.</div>
+      <span class="fc-tag" style="background:var(--purple-d);color:var(--purple)">Learning</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card cyan" onclick="openM('skills-plugin')">
+      <div class="fc-icon">🔌</div>
+      <div class="fc-name" style="color:var(--cyan)">Skills Plugin System</div>
+      <div class="fc-desc">Naya skill chahiye? skills/ folder mein file daalo. Friday automatically detect karke use karne lagta hai. Infinite expansion.</div>
+      <span class="fc-tag" style="background:var(--cyan-d);color:var(--cyan)">Plugin</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card gold" onclick="openM('habit-learning')">
+      <div class="fc-icon">🔁</div>
+      <div class="fc-name" style="color:var(--gold)">Habit Learning</div>
+      <div class="fc-desc">Har roz 9 PM ko music play karte ho? Friday pattern notice karta hai — aur proactively HUD pe suggest karne lagta hai.</div>
+      <span class="fc-tag" style="background:var(--gold-d);color:var(--gold)">Patterns</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+    <div class="feat-card orange" onclick="openM('hindi-model')">
+      <div class="fc-icon">🇮🇳</div>
+      <div class="fc-name" style="color:var(--orange)">Hindi Fine-tuned Model</div>
+      <div class="fc-desc">Phase 4 mein — LLaMA ko Hindi + Indian context pe train karo. Friday "Haan Shubh bhai, karo yaar" bolega naturally.</div>
+      <span class="fc-tag" style="background:var(--orange-d);color:var(--orange)">Phase 4</span>
+      <div class="fc-tap">tap →</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+<footer>Friday AI · Features Reference · Shubh, Lucknow · India ka apna FRIDAY</footer>
+
+<!-- MODAL -->
+<div id="overlay" onclick="closeM(event)">
+  <div id="modal">
+    <div class="m-head">
+      <div class="m-head-text">
+        <div class="m-tag" id="mTag"></div>
+        <div class="m-title" id="mTitle"></div>
+        <div class="m-sub" id="mSub"></div>
+      </div>
+      <button class="m-close" onclick="closeM()">✕</button>
+    </div>
+    <div class="m-body" id="mBody"></div>
+    <div class="m-footer"><button class="btn-back" onclick="closeM()">← Back</button></div>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  'local-llm':{color:'#00c8ff',tag:'Core Intelligence',title:'Local AI Brain',sub:'Ollama + Phi-3 — tumhare laptop pe hi',sections:[
+    {title:'Kya hota hai',points:['Ollama ek local LLM runner hai — ek command se model download hota hai','Phi-3 Mini 3.8B — RTX 3050 pe perfectly fit hota hai, 4GB VRAM kaafi','friday_brain.py is model ko call karta hai — POST localhost:11434','Internet nahi chahiye — bilkul offline kaam karta hai']},
+    {title:'Kyun local',points:['Cloud AI — tumhari baatein unke servers pe jaati hain — privacy gone','Local — sab kuch tumhare laptop pe, koi log nahi','Free — OpenAI ke ₹1000/month nahi lagte','Fast — network latency zero, sirf GPU latency']}
+  ]},
+  'memory':{color:'#b080ff',tag:'Core Intelligence',title:'Persistent Memory',sub:'Friday yaad rakhta hai — hamesha',sections:[
+    {title:'Two types of memory',points:['Short-term: Current session — last 10-15 exchanges RAM mein','Long-term: SQLite database — important facts, preferences permanently saved','Auto-save: Session ke end pe important info automatically save hoti hai','Recall: "Tumne kaha tha ki meeting 5 baje hai" — Friday yaad rakhega']},
+    {title:'Kya kya yaad rehta hai',points:['Tumhara naam, work, routine, preferences','Past tasks aur unke results','Corrections — "Nahi Friday, woh nahi" → noted forever','Favourite apps, music, websites']}
+  ]},
+  'personality':{color:'#ffd060',tag:'Core Intelligence',title:'Adaptive Personality',sub:'Situation ke hisaab se tone change',sections:[
+    {title:'Mood states',points:['Professional: Kaam ke waqt — crisp, focused, no jokes','Casual: Free time — friendly, light-hearted, banter allowed','Alert: Important task — extra attentive, double-check karega','Gentle: User frustrated lage — soft tone, simple explanation']},
+    {title:'Time-based adaptation',points:['Subah: Energetic, daily brief de sakta hai','Dinn: Professional mode — meetings, tasks','Raat: Chill mode — casual baatein ठीक hain','These are defaults — tum customize bhi kar sakte ho']}
+  ]},
+  'context':{color:'#60a8ff',tag:'Core Intelligence',title:'Context Awareness',sub:'Session mein sab connected rehta hai',sections:[
+    {title:'Kaise kaam karta hai',points:['"Wahi wala kaam" → Friday session history se samjhega','Previous command ka result agle command ke context mein milta hai','Multi-step conversation — "aur uske baad..." Friday track karta hai','Context window full ho to important parts summarize ho jaate hain']}
+  ]},
+  'voice-input':{color:'#00c8ff',tag:'Senses',title:'Voice Input',sub:'faster-whisper — local, offline, fast',sections:[
+    {title:'Kaise kaam karta hai',points:['"Hey Friday" — hotword detect hone pe activate hota hai','faster-whisper model background mein always listen karta hai','RTX 3050 CUDA pe GPU-accelerated — nearly zero latency','5-second audio chunks mein process karta hai continuously']},
+    {title:'Language support',points:['Hindi: "Friday yaar, YouTube khol de" — perfectly understood','English: "Hey Friday, open Chrome" — works','Hinglish: "Friday, search karo aaj ka news" — works','Mixed sentences bhi handle karta hai']}
+  ]},
+  'screen-vision':{color:'#4effa0',tag:'Senses',title:'Screen Vision',sub:'Friday tumhara screen dekh sakta hai',sections:[
+    {title:'Capabilities',points:['PIL.ImageGrab — full screen ya selected area screenshot','LLaVA model (Ollama) — screenshot ka AI analysis karta hai','Use: "Is error kya hai?" → screenshot → LLaVA explain karta hai → HUD pe result','Use: "Ye form kaise bharna hai?" → Friday screen dekh ke guide karega']},
+    {title:'Privacy note',points:['Screenshot sirf jab tum explicitly kehte ho','Automatic screenshot surveillance nahi hota','Local processing — screenshot koi server pe nahi jaata']}
+  ]},
+  'owner-auth':{color:'#ff5555',tag:'Security',title:'Owner Recognition',sub:'Sirf tum — face + voice',sections:[
+    {title:'How it works',points:['enroll_me.py — ek baar run karo: tumhara face + voice register','deepface library — webcam se face match karta hai','Voice print — tumhari awaaz ka unique fingerprint','Dono fail hone pe — "Sorry, I only respond to Shubh"']},
+    {title:'Kyu zaroori hai',points:['Friday sab kuch access kar sakta hai — files, apps, web, messages','Agar koi bhi use kar sake — privacy risk','Ghar mein aur koi laptop use kare — Friday chup rahega','Emergency override: secret phrase — face/camera issue ho to']}
+  ]},
+  'ocr':{color:'#ffd060',tag:'Senses',title:'Screen Text Reader (OCR)',sub:'pytesseract — screen ka text padh lena',sections:[
+    {title:'Use cases',points:['"Is image mein kya likha hai?" → Friday OCR se text extract karega','Copy nahi kar sakte kisi se? Friday screen se padh ke bata dega','Error message screenshot — exact text Friday ko milega','Form fields read karna — automated filling ke liye']}
+  ]},
+  'bg-processing':{color:'#00c8ff',tag:'Background Processing',title:'Background Processing',sub:'Sab kaam peeche — tumhara focus intact',sections:[
+    {title:'Architecture',points:['friday_bus.py — event-driven system, modules background mein communicate karte hain','asyncio — Python async framework, tasks background mein queue mein chalte hain','Tum koi aur kaam karo — Friday silently research/search/download karta rehta hai','Multiple tasks parallel — research aur music aur file search ek saath'],code:'# Background task example:\nbus.emit("task_start", {\n  "type": "research",\n  "query": "UPSC 2025 syllabus",\n  "callback": "show_on_hud"\n})\n# Ye fire-and-forget hai — tum kuch aur karo\n# Result aane pe HUD automatically update hoga'},
+    {title:'What runs in background',points:['Web searches aur research','File indexing aur search','News fetch (scheduled)','WhatsApp/Email check','Downloads','Model thinking (LLM calls)']}
+  ]},
+  'hud-panel':{color:'#4effa0',tag:'HUD Panel',title:'Personal HUD Panel',sub:'aura.py — Friday ka visual presence',sections:[
+    {title:'Design philosophy',points:['Iron Man jaisa semi-transparent panel — screen ke edge pe','Always present — ek corner mein, never intrusive','Sab results yahan aate hain — voice reply ke saath ya sirf HUD pe','Dark, minimal, glassy — tumhare kaam se distract nahi karta']},
+    {title:'HUD sections',points:['Status bar: "Listening...", "Thinking...", "Done ✓"','Result area: Latest task ka output — scrollable','Quick actions: Common commands ke buttons','Notification feed: Alerts, reminders, proactive suggestions']},
+    {title:'Customization',points:['HUD position: left, right, top corner — tum choose karo','Size: Compact ya expanded mode','Opacity: 20% se 90% — tumhara choice','Auto-hide: Kuch seconds baad fade ho jaata hai']}
+  ]},
+  'result-panel':{color:'#ffd060',tag:'HUD Panel',title:'Result Panel',sub:'Sab outputs ek jagah — clean format',sections:[
+    {title:'Result types HUD pe',points:['Web search results: Top 3-5 links + summary — clean cards mein','Research report: Headings + bullet points + sources','File list: File names + paths + quick open button','News brief: Headlines + 1-line summary each','Task status: "Flight search complete — 3 options found"']},
+    {title:'Interaction',points:['Results scrollable hote hain HUD mein','Click karo → action lega (open file, visit link, etc.)','Copy button — result clipboard pe','"Aur batao" bolo → HUD expand ho jaata hai']}
+  ]},
+  'status-display':{color:'#60a8ff',tag:'HUD Panel',title:'Live Status Display',sub:'Real-time Friday activity feed',sections:[
+    {title:'Status messages',points:['"Hey Friday" detect → "Listening..." (cyan glow)','Command samjha → "Thinking..." (pulsing dot)','Action start → "Searching web for: UPSC..." ','Mid-task → "Found 5 sources, reading..." ','Done → "Research complete ✓" (green flash)','Error → "Nahi mila, kuch aur try karte hain" (orange)']},
+    {title:'Why important',points:['Background processing mein tum nahi jaante kya ho raha — status batata hai','Reassurance: Friday kaam kar raha hai, hang nahi hua','Cancellable: Status dekh ke "Friday ruk jao" bol sakte ho']}
+  ]},
+  'voice-output':{color:'#b080ff',tag:'HUD Panel',title:'Voice Output',sub:'Friday bolke bhi batata hai',sections:[
+    {title:'Phase wise upgrade',points:['Phase 1: pyttsx3 — Windows built-in voices, zero setup, works today','Phase 2: Coqui TTS — natural voice, much more human-like, offline','Phase 4: Custom voice training — literally tumhari awaaz se Friday bolega']},
+    {title:'HUD + Voice combo',points:['Critical info: Voice se + HUD pe dono','Long results: Sirf HUD pe (voice mein 2 minute summary)','Quick confirmations: Sirf voice — "Done sir"','Silent mode: HUD only, voice off — meeting mein useful']}
+  ]},
+  'system-tray':{color:'#ff9f4a',tag:'HUD Panel',title:'System Tray Presence',sub:'Always there, never intrusive',sections:[
+    {title:'Features',points:['Windows taskbar mein small Friday icon — always visible','Right-click menu: Quick commands, HUD toggle, settings','Left click: HUD show/hide','Icon color: Status indicate karta hai — blue (idle), green (working), red (error)','Startup: Friday_Background_Launcher.vbs se Windows start pe automatically']}
+  ]},
+  'web-search':{color:'#ffd060',tag:'Actions',title:'Background Web Search',sub:'DuckDuckGo — private, silent, instant',sections:[
+    {title:'How it works',points:['"Friday, Lucknow mein weather kya hai?" → background mein DuckDuckGo search','Playwright (headless browser) — actual browser, silently, no visible window','Results extract + AI summary → HUD pe clean cards mein','Total time: 3-5 seconds, tum kuch aur karo']},
+    {title:'Privacy',points:['DuckDuckGo — no tracking, no profile building','Headless browser — screen pe koi tab nahi khulta','Results local process hote hain — koi data cloud pe nahi jaata']}
+  ]},
+  'deep-research':{color:'#00c8ff',tag:'Actions',title:'Deep Research',sub:'Multi-source, verified, HUD pe report',sections:[
+    {title:'Research flow',points:['Query expand karna — 3-5 related searches banana','5-10 sources silently read karna — Wikipedia, news, PDFs','Cross-reference: Contradictions flag karna','AI synthesis: Best information extract + organize karna','HUD pe: Clean report — Summary + Key Points + Sources'],code:'# friday_researcher.py flow:\nasync def research(topic):\n    queries = await expand_query(topic)  # Brain\n    sources = await gather_sources(queries)  # Web Agent\n    facts = await extract_facts(sources)  # Brain\n    report = await synthesize(facts)  # Brain\n    hud.display(report)  # Result on HUD'},
+    {title:'Result format on HUD',points:['Title + 3-line summary','Key findings — bullet points','Sources list — clickable links','Confidence level — "High / Medium confidence"']}
+  ]},
+  'app-control':{color:'#ff9f4a',tag:'Actions',title:'App & System Control',sub:'Windows silently control karna',sections:[
+    {title:'Commands',points:['"Chrome khol do" → app_index.json se path → os.startfile()','\"Volume 40% karo\" → pycaw library se Windows audio set','\"Brightness kam karo\" → screen_brightness_control','\"Ye application band karo\" → psutil se process kill','\"Task manager kholo\" → subprocess se system app launch']},
+    {title:'app_index.json',points:['Sab installed apps ka registry — name → path','friday_finder.py automatically discover karta hai','"VLC", "Notepad++", "VS Code" — sab mapped','Naya app install kiya? friday_finder.py phir se run karo']}
+  ]},
+  'browser-auto':{color:'#60a8ff',tag:'Actions',title:'Browser Automation',sub:'Playwright — real browser, invisible',sections:[
+    {title:'What Friday can do',points:['Website navigate karna — without any visible browser window','Forms fill karna — username, password, search boxes','Buttons click karna — "Submit", "Download", "Next"','Data extract karna — prices, tables, text from any page','Login karna — credentials securely stored locally']},
+    {title:'Examples',points:['"Flipkart pe ye product ka price check karo" → silent, HUD pe price','"IRCTC pe train dhundho" → background search → HUD pe options','"Ye form submit karo" → Friday fills and submits']}
+  ]},
+  'multi-task':{color:'#b080ff',tag:'Actions',title:'Multi-Step Task Agent',sub:'Complex tasks — Friday khud plan karta hai',sections:[
+    {title:'How agent works',points:['Big task → smaller steps mein todna (friday_brain.py)','Each step execute karna — sahi tool call karna','Ek step fail → retry ya alternate path dhundhna','Status: Har step complete hone pe HUD update'],code:'# Example: "Book cheapest train to Delhi"\n1. Search IRCTC trains today\n2. Extract price list\n3. Find cheapest option\n4. Show on HUD with booking link\n# Friday does all 4 steps silently'},
+    {title:'When to use',points:['Research + summarize + WhatsApp bhejdo — ek command','Find file + open + specific section pe jaao','Search + compare + best option recommend']}
+  ]},
+  'file-mgmt':{color:'#4effa0',tag:'Actions',title:'File Management',sub:'Voice se files control',sections:[
+    {title:'Commands',points:['"Is hafte ki sab PDFs dhundho" → silently search → HUD pe list','"Is file ko Downloads se Desktop pe move karo" → done silently','"Project folder mein kaunsi files hain?" → HUD pe tree view','"Ye file rename karo" → friday_sysctl.py → shutil']},
+    {title:'Friday finder',points:['friday_finder.py — file system index banata hai','Fast search — Windows Search se bhi tez','Content search bhi — "Python wali files" → .py files find']}
+  ]},
+  'messaging':{color:'#ff80d5',tag:'Actions',title:'Messaging & Email',sub:'Background mein communication',sections:[
+    {title:'Integrations',points:['Telegram Bot: Friday apna bot hai — mobile pe bhi accessible','WhatsApp Business API: Messages send/receive (Phase 3)','Gmail IMAP: New emails background mein check — important ones HUD pe','"Rahul ko message bhejo — kal meeting 5 baje" → Friday bhejega']},
+    {title:'HUD notifications',points:['New important email → HUD pe sender + subject','Message reply aaya → HUD pe preview','Friday automatically filter karta hai — spam ignore']}
+  ]},
+  'proactive':{color:'#ff5555',tag:'Actions',title:'Proactive Alerts',sub:'Friday bina poocha bhi batata hai',sections:[
+    {title:'Alert types',points:['Calendar reminder: "Meeting 10 minute mein hai, Sir"','Habit-based: "Roz is time pe music play karte ho — chalao?"','News alert: "Breaking: Kuch important hua — HUD pe detail"','System alert: "Battery 15% hai, charger lagao"','Weather: "Baarish ka chance hai, bahar jaana ho to pehle check karo"']},
+    {title:'How to set up',points:['Voice: "Friday, mujhe 6 baje remind karna gym ke liye"','Automatic: Patterns dekh ke khud suggest karta hai','Calendar sync: Google Calendar events se auto-reminders']}
+  ]},
+  'domain-expert':{color:'#00c8ff',tag:'Knowledge',title:'Domain Expertise (RAG)',sub:'Tumhare documents se expert banana',sections:[
+    {title:'How RAG works',points:['Tumhare PDFs, notes, books — friday_expert.py mein load karo','Vector embeddings — content semantically index hota hai','Query aane pe: Relevant sections extract → Brain ko context dena','"Mere chemistry notes se explain karo" → sirf tumhare notes se answer'],code:'# Load your documents:\nfriday_expert.load("path/to/notes.pdf")\nfriday_expert.load("path/to/textbook.pdf")\n\n# Now ask:\n# "Is chapter ka summary do"\n# "Ye concept explain karo apne words mein"'},
+    {title:'Use cases',points:['UPSC preparation: Syllabus + notes load karo','Coding: Project docs load karo — project-specific help','Legal: Contract templates load karo','Medical: Apni reports load karo — doctor jaisa explain']}
+  ]},
+  'pdf-reader':{color:'#ffd060',tag:'Knowledge',title:'PDF & Document Reader',sub:'Koi bhi document — silently read',sections:[
+    {title:'Capabilities',points:['PyMuPDF — fast PDF text extract karna','"Is 50-page contract mein kya important hai?" → 2 minute mein summary HUD pe','Scanned PDFs bhi — OCR se text extract','Word, Excel bhi — python-docx, openpyxl'],
+    title2:'Output on HUD',points2:['Executive summary — 5-6 bullet points','Key clauses / important numbers highlighted','Page references — "Page 12 pe ye hai"']}
+  ]},
+  'news-brief':{color:'#b080ff',tag:'Knowledge',title:'Daily News Brief',sub:'Subah uthte hi ready brief',sections:[
+    {title:'How it works',points:['Scheduled task: Subah 7 AM pe background mein news fetch','RSS feeds + news sites — silently scrape','AI filter: Relevant news select karna (tumhare interests ke hisaab se)','HUD pe: Top 5-7 headlines + 1-line each','"Friday, aur batao" → full article summary']}
+  ]},
+  'zero-cloud':{color:'#ff5555',tag:'Security',title:'Zero Cloud Data',sub:'100% private, 100% local',sections:[
+    {title:'Architecture ensures privacy',points:['LLM: Ollama localhost — internet nahi jaata','STT: faster-whisper local — Google nahi sunta','Memory: SQLite local file — no sync to cloud','Web searches: DuckDuckGo — no profile building','Browser: Headless local — no cloud browsing history']},
+    {title:'DPDP Act 2023',points:['Indian data protection law ke liye naturally compliant','Tumhara data India mein — tumhare hi laptop pe','Medical, legal, financial info — securely local']}
+  ]},
+  'face-lock':{color:'#ff9f4a',tag:'Security',title:'Face Lock',sub:'deepface — biometric security',sections:[
+    {title:'Setup',points:['enroll_me.py run karo — 10 photos se face enroll karna','Multiple angles: Front, side, glasses, no glasses','threshold set karo — kitna strict match chahiye']},
+    {title:'Runtime',points:['Startup pe — webcam se quick face check','Session mein — random periodic verification (optional)','Fail → "Unknown user detected" → HUD pe warning + silence']}
+  ]},
+  'voice-lock':{color:'#60a8ff',tag:'Security',title:'Voice Lock',sub:'Voice fingerprint matching',sections:[
+    {title:'How it works',points:['Voice enrollment: enroll_me.py — 5 sentences bolne ko kaho','Voiceprint: MFCC features extract karta hai tumhari awaaz se','Runtime: "Hey Friday" ki awaaz voiceprint se match hoti hai','Mismatch → command ignore → HUD pe "Unrecognized voice"']}
+  ]},
+  'backup':{color:'#4effa0',tag:'Security',title:'Friday Backup & Restore',sub:'friday_cloner.py — kabhi mat khona',sections:[
+    {title:'What gets backed up',points:['friday_memory.db — poori yaaddasht','skills/ folder — sab plugins','dna/ folder — core personality','app_index.json — app registry','Config files — preferences, settings']},
+    {title:'Restore on new machine',points:['friday_cloner.py restore mode — backup file do','Naye laptop pe same Friday — same memory, same personality','Version history — undo bad changes possible']}
+  ]},
+  'self-learn':{color:'#b080ff',tag:'Evolution',title:'Self Learning',sub:'Use karte karte better',sections:[
+    {title:'Learning mechanisms',points:['Correction logging: "Nahi Friday, woh file nahi" → DB mein note','Few-shot injection: Corrections agla session mein system prompt mein jaati hain','Pattern recognition: Repeated tasks → shortcut banana','Preference tracking: Tumhara favorite format, tone, apps — all noted'],code:'# Post correction:\ndb.insert({"cmd": user_cmd, "correct": False,\n          "correction": what_user_said})\n\n# Next session system prompt mein:\n"Remember: User ke liye music = Spotify, YouTube nahi"'}
+  ]},
+  'skills-plugin':{color:'#00c8ff',tag:'Evolution',title:'Skills Plugin System',sub:'skills/ folder — infinite powers',sections:[
+    {title:'How to add skill',points:['skills/ mein ek Python file banao','Ek async def run(task) function likhna zaroori','friday_evolution.py automatically detect + load karta hai','Skill register hoti hai friday_assistant.py ke router mein'],code:'# skills/pomodoro_skill.py\nSKILL_NAME = "pomodoro"\nSKILL_TRIGGERS = ["focus", "pomodoro", "timer"]\n\nasync def run(task: str) -> str:\n    duration = extract_minutes(task) or 25\n    start_timer(duration * 60)\n    hud.show(f"Pomodoro started: {duration} min")\n    return f"Pomodoro timer set for {duration} minutes"'}
+  ]},
+  'habit-learning':{color:'#ffd060',tag:'Evolution',title:'Habit Learning',sub:'Pattern detection — proactive suggestions',sections:[
+    {title:'Examples',points:['"Roz subah 8 baje news check karte ho" → 8 baje auto news brief','\"Meeting ke baad notes likhte ho\" → meeting end pe reminder","9 PM music → "Sir, playlist chalao?" suggestion HUD pe','Weekly pattern: Monday planning → "Aaj kya plan hai?" proactively']}
+  ]},
+  'hindi-model':{color:'#ff9f4a',tag:'Evolution',title:'Hindi Fine-tuned Model',sub:'Phase 4 — apna Indian Friday',sections:[
+    {title:'What fine-tuning means',points:['LLaMA 3.1 8B base model + Hindi conversations dataset','QLoRA — efficient training, RTX 3090 pe possible','Result: Friday naturally Hindi + Hinglish mein respond karta hai','Indian context: jugaad solutions, local references, desi humor'],code:'# Phase 4 result:\n"Friday, plan kya hai aaj?"\n→ "Shubh bhai, meetings hai 3 baje ki.\n   Usse pehle research wala kaam khatam kar lo.\n   Chai bhi pi lo, 2 ghante baad reminder deta hoon."'},
+    {title:'Training approach',points:['LoRA adapter — base model same, sirf small layer train','Dataset: Hindi conversations + Indian coding examples + news','One-time cost: ~₹15-20K cloud GPU rental','Result: Permanent — local model update ho jaata hai']}
+  ]}
+};
+
+function openM(id){
+  const d=DATA[id]; if(!d) return;
+  document.getElementById('mTag').textContent=d.tag;
+  document.getElementById('mTag').style.color=d.color;
+  document.getElementById('mTitle').textContent=d.title;
+  document.getElementById('mTitle').style.color=d.color;
+  document.getElementById('mSub').textContent=d.sub;
+  let html='';
+  d.sections.forEach(s=>{
+    html+=`<div class="m-section">`;
+    if(s.title) html+=`<div class="m-stitle">${s.title}</div>`;
+    (s.points||[]).forEach(p=>{ html+=`<div class="m-point"><div class="m-dot" style="background:${d.color}"></div><div class="m-text">${p}</div></div>`; });
+    if(s.code) html+=`<div class="m-code">${s.code}</div>`;
+    if(s.title2) html+=`<div class="m-stitle" style="margin-top:16px">${s.title2}</div>`;
+    (s.points2||[]).forEach(p=>{ html+=`<div class="m-point"><div class="m-dot" style="background:${d.color}"></div><div class="m-text">${p}</div></div>`; });
+    html+=`</div>`;
+  });
+  document.getElementById('mBody').innerHTML=html;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeM(e){
+  if(e&&e.target!==document.getElementById('overlay')&&!e.target.classList.contains('m-close')&&!e.target.classList.contains('btn-back')) return;
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+<a href="friday_build.html" style="position:fixed;bottom:80px;right:28px;z-index:9999;font-family:DM Mono,monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;border-radius:24px;text-decoration:none;color:#00c8ff;background:rgba(8,8,15,0.85);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(12px);">Build Blueprint →</a><a href="index.html" style="position:fixed;bottom:28px;right:28px;z-index:9999;font-family:DM Mono,monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;border-radius:24px;text-decoration:none;color:rgba(228,226,245,0.6);background:rgba(8,8,15,0.85);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(12px);">← Home</a></body>
+</html>

@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grow — Universal AI OS Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06060a;
+  --s1: #0e0e16;
+  --s2: #14141f;
+  --s3: #1a1a28;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.12);
+  --text: #dddaf0;
+  --muted: rgba(221,218,240,0.4);
+  --hint: rgba(221,218,240,0.2);
+
+  --purple: #8b6dff;
+  --purple-d: rgba(139,109,255,0.12);
+  --teal: #00e0b0;
+  --teal-d: rgba(0,224,176,0.1);
+  --amber: #ffb547;
+  --amber-d: rgba(255,181,71,0.1);
+  --blue: #5aabff;
+  --blue-d: rgba(90,171,255,0.1);
+  --coral: #ff7070;
+  --coral-d: rgba(255,112,112,0.1);
+  --green: #5de89e;
+  --green-d: rgba(93,232,158,0.1);
+  --red: #ff5555;
+  --red-d: rgba(255,85,85,0.1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Sora', sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* grid bg */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    linear-gradient(rgba(139,109,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,109,255,0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events:none; z-index:0;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(6,6,10,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: 'Instrument Serif', serif;
+  font-size: 22px;
+  color: var(--purple);
+  letter-spacing: -0.5px;
+}
+.nav-logo span { color: var(--text); font-size: 13px; font-family: 'DM Mono', monospace; margin-left: 8px; opacity: 0.4; }
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+.nav-links a:hover { color: var(--text); background: var(--s2); }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 40px 60px;
+}
+
+.hero-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--purple);
+  border: 1px solid rgba(139,109,255,0.25);
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 28px;
+  text-transform: uppercase;
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(56px, 9vw, 100px);
+  font-weight: 400;
+  letter-spacing: -3px;
+  line-height: 1;
+  margin-bottom: 12px;
+  animation: fadeUp 0.6s ease 0.1s both;
+  background: linear-gradient(160deg, #fff 40%, rgba(139,109,255,0.7) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-italic {
+  font-style: italic;
+  color: var(--purple);
+  -webkit-text-fill-color: var(--purple);
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 560px;
+  animation: fadeUp 0.6s ease 0.2s both;
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  animation: fadeUp 0.6s ease 0.3s both;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.stat {
+  text-align: center;
+}
+.stat-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 28px;
+  color: var(--purple);
+  display: block;
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--hint);
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 2px;
+  animation: bounce 2s ease-in-out infinite;
+}
+.scroll-hint::after {
+  content: '';
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--hint), transparent);
+}
+
+/* ── SECTION COMMON ── */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 80px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--purple);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  opacity: 0.7;
+}
+
+.section-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 400;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+  line-height: 1.15;
+}
+
+.section-desc {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 620px;
+  line-height: 1.8;
+  margin-bottom: 48px;
+}
+
+/* divider */
+.divider {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border2), transparent);
+}
+
+/* ── PIPELINE FLOW ── */
+.pipeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+
+.pipe-node {
+  width: 100%;
+  max-width: 680px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--s1);
+  padding: 20px 28px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.pipe-node:hover { transform: translateY(-2px); }
+
+.pipe-node.purple { border-color: rgba(139,109,255,0.2); background: linear-gradient(135deg, var(--s1), rgba(139,109,255,0.05)); }
+.pipe-node.purple:hover { box-shadow: 0 8px 32px rgba(139,109,255,0.12); border-color: rgba(139,109,255,0.4); }
+.pipe-node.teal { border-color: rgba(0,224,176,0.2); background: linear-gradient(135deg, var(--s1), rgba(0,224,176,0.04)); }
+.pipe-node.teal:hover { box-shadow: 0 8px 32px rgba(0,224,176,0.1); border-color: rgba(0,224,176,0.4); }
+.pipe-node.amber { border-color: rgba(255,181,71,0.2); background: linear-gradient(135deg, var(--s1), rgba(255,181,71,0.04)); }
+.pipe-node.blue { border-color: rgba(90,171,255,0.2); background: linear-gradient(135deg, var(--s1), rgba(90,171,255,0.04)); }
+.pipe-node.blue:hover { box-shadow: 0 8px 32px rgba(90,171,255,0.1); border-color: rgba(90,171,255,0.4); }
+.pipe-node.coral { border-color: rgba(255,112,112,0.2); background: linear-gradient(135deg, var(--s1), rgba(255,112,112,0.04)); }
+.pipe-node.coral:hover { box-shadow: 0 8px 32px rgba(255,112,112,0.1); border-color: rgba(255,112,112,0.4); }
+.pipe-node.red-node { border-color: rgba(255,85,85,0.2); background: linear-gradient(135deg, var(--s1), rgba(255,85,85,0.04)); }
+
+.pn-layer { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.45; margin-bottom: 4px; }
+.pn-title { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.pn-sub { font-size: 13px; color: var(--muted); }
+.pn-badge {
+  position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+  font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px;
+  padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border2);
+  color: var(--muted);
+}
+
+.connector {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+  position: relative;
+  flex-shrink: 0;
+}
+.connector::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 50%;
+  transform: translateX(-50%);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid rgba(255,255,255,0.1);
+}
+
+/* cluster */
+.cluster {
+  width: 100%;
+  max-width: 680px;
+  border: 1px dashed rgba(0,224,176,0.2);
+  border-radius: 16px;
+  padding: 16px;
+  background: rgba(0,224,176,0.02);
+}
+.cluster-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 2px;
+  color: var(--teal); text-align: center;
+  margin-bottom: 12px; opacity: 0.6;
+  text-transform: uppercase;
+}
+.cluster-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.spec-card {
+  background: var(--s2);
+  border: 1px solid rgba(0,224,176,0.15);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.18s;
+  position: relative;
+  overflow: hidden;
+}
+.spec-card::before {
+  content: '';
+  position: absolute; top:0; left:0;
+  width: 3px; height: 100%;
+  border-radius: 3px 0 0 3px;
+}
+.spec-card.teal::before { background: var(--teal); }
+.spec-card.amber::before { background: var(--amber); }
+.spec-card.blue::before { background: var(--blue); }
+.spec-card.red-c::before { background: var(--red); }
+.spec-card:hover { transform: translateY(-1px); border-color: rgba(0,224,176,0.35); }
+.sc-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.sc-desc { font-size: 11px; color: var(--muted); }
+.parallel-note {
+  text-align: center; margin-top: 10px;
+  font-size: 11px; font-family: 'DM Mono', monospace;
+  color: var(--muted); letter-spacing: 1px;
+}
+
+/* red cluster */
+.red-cluster {
+  border-color: rgba(255,85,85,0.2);
+  background: rgba(255,85,85,0.02);
+}
+.red-cluster .cluster-label { color: var(--red); }
+
+/* ── DETAIL PANEL ── */
+#detailOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#detailOverlay.open { display: flex; }
+
+#detailModal {
+  background: var(--s1);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 80vh;
+  overflow-y: auto;
+  animation: modalIn 0.22s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes modalIn {
+  from { opacity:0; transform: scale(0.95) translateY(10px); }
+  to   { opacity:1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+  padding: 24px 32px 20px;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0;
+  background: var(--s1);
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-back-top {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-back-top:hover {
+  background: var(--s2);
+  border-color: var(--purple);
+}
+
+.modal-tag { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; opacity:0.6; }
+.modal-title { font-family:'Instrument Serif',serif; font-size:26px; line-height:1.2; margin-bottom:6px; }
+.modal-role { font-size:13px; color:var(--muted); line-height:1.6; }
+
+.modal-body { padding: 24px 32px 32px; flex-grow: 1; }
+.modal-section { margin-bottom: 24px; }
+.modal-section-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-point { display:flex; gap:10px; align-items:flex-start; margin-bottom:10px; }
+.modal-dot { width:5px; height:5px; border-radius:50%; margin-top:7px; flex-shrink:0; }
+.modal-text { font-size:14px; line-height:1.7; color:var(--muted); }
+.modal-text strong { color:var(--text); font-weight:500; }
+.modal-code {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--teal);
+  line-height: 1.7;
+  margin-top: 8px;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.modal-footer {
+  padding: 16px 32px;
+  border-top: 1px solid var(--border);
+  background: var(--s1);
+  border-radius: 0 0 20px 20px;
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-back {
+  background: var(--purple);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(139,109,255,0.2);
+}
+.btn-back:hover { background: #7a5ce6; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(139,109,255,0.3); }
+
+/* ── TECH STACK ── */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.tech-card {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tech-card:hover { transform: translateY(-2px); border-color: var(--border2); }
+.tc-name { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.tc-role { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.tc-tag {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 1px;
+  padding: 3px 8px; border-radius: 4px;
+}
+
+/* ── ROADMAP ── */
+.roadmap { display: flex; flex-direction: column; gap: 0; position: relative; }
+.roadmap::before {
+  content: '';
+  position: absolute;
+  left: 24px; top: 24px; bottom: 24px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--purple), rgba(139,109,255,0.1));
+}
+
+.rm-item {
+  display: flex;
+  gap: 24px;
+  padding: 0 0 36px 0;
+  position: relative;
+}
+.rm-dot {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--border2);
+  background: var(--s1);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  flex-shrink: 0;
+  z-index: 1;
+}
+.rm-content { flex: 1; }
+.rm-week { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:2px; color:var(--muted); margin-bottom:6px; text-transform:uppercase; }
+.rm-title { font-size:17px; font-weight:600; margin-bottom:8px; }
+.rm-tasks { display:flex; flex-direction:column; gap:6px; }
+.rm-task {
+  font-size:13px; color:var(--muted);
+  display: flex; gap: 8px; align-items: flex-start;
+}
+.rm-task::before { content:'—'; color:var(--purple); flex-shrink:0; }
+
+/* ── FOLDER TREE ── */
+.folder-tree {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  line-height: 2;
+  overflow-x: auto;
+}
+.ft-folder { color: var(--teal); }
+.ft-file { color: var(--muted); }
+.ft-comment { color: rgba(139,109,255,0.5); font-size:11px; }
+.ft-purple { color: var(--purple); }
+.ft-blue { color: var(--blue); }
+.ft-coral { color: var(--coral); }
+.ft-amber { color: var(--amber); }
+.ft-red { color: var(--red); }
+.ft-green { color: var(--green); }
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index:1;
+  text-align:center;
+  padding: 48px 40px;
+  border-top: 1px solid var(--border);
+  color: var(--hint);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* animations */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(8px); }
+}
+
+/* scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Grow <span>v0.2 Universal OS Blueprint</span></div>
+  <ul class="nav-links">
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#pipeline">Pipeline</a></li>
+    <li><a href="#folders">Structure</a></li>
+    <li><a href="#tech">Tech Stack</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Universal AI OS Blueprint</div>
+  <h1>Grow <span class="hero-italic">AI</span></h1>
+  <p class="hero-sub">India's first independent Universal AI Operating System. Sirf coding nahi, duniya ki kisi bhi field ka problem solve karne wala Multi-Agent Framework.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Scalable Fields</span></div>
+    <div class="stat"><span class="stat-num">13</span><span class="stat-label">Pipeline Layers</span></div>
+    <div class="stat"><span class="stat-num">0</span><span class="stat-label">External APIs</span></div>
+    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Independent</span></div>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- VISION -->
+<section id="vision" class="reveal">
+  <div class="section-label">01 — Vision</div>
+  <h2 class="section-title">Kya hai Grow?</h2>
+  <p class="section-desc">Ek Universal AI Engine jahan user sirf ek Boss AI se baat karta hai, aur peeche poori specialist team (Field Coordinator, Specialists, Testers, Fixers) kisi bhi field (Coding, PDF generation, Legal, Medical) ka task parallel execute karti hai.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;">
+    <div class="tech-card" onclick="openModal('vision-independent')">
+      <div class="tc-name" style="color:var(--green)">100% Independent</div>
+      <div class="tc-role">Kisi ki API nahi, kisi ka data nahi, apna model apne server pe chalega.</div>
+      <span class="tc-tag" style="background:var(--green-d);color:var(--green)">Open Source LLM</span>
+    </div>
+    <div class="tech-card" onclick="openModal('vision-parallel')">
+      <div class="tc-name" style="color:var(--blue)">Universal Pipeline</div>
+      <div class="tc-role">Engine ek hi rahega, fields infinite. Task divide hoga aur parallel run hoga.</div>
+      <span class="tc-tag" style="background:var(--blue-d);color:var(--blue)">Dynamic Scaling</span>
+    </div>
+    <div class="tech-card" onclick="openModal('vision-isolation')">
+      <div class="tc-name" style="color:var(--teal)">Absolute Isolation</div>
+      <div class="tc-role">Har specialist sirf apna kaam jaanta hai. Frontend ko backend ka 1 byte nahi pata.</div>
+      <span class="tc-tag" style="background:var(--teal-d);color:var(--teal)">Single Responsibility</span>
+    </div>
+    <div class="tech-card" onclick="openModal('vision-scale')">
+      <div class="tc-name" style="color:var(--purple)">Infinite Scale</div>
+      <div class="tc-role">Aaj coding, kal PDF making, parso legal. Har nayi field turant integrate hogi.</div>
+      <span class="tc-tag" style="background:var(--purple-d);color:var(--purple)">Universal Engine</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PIPELINE -->
+<section id="pipeline" class="reveal">
+  <div class="section-label">02 — Universal Pipeline Flow</div>
+  <h2 class="section-title">Exact Execution Path</h2>
+  <p class="section-desc">Koi bhi task ho — App banana ho ya PDF likhna — yehi 13-step pipeline strictly follow hogi. Har box pe tap kar ke detail padho.</p>
+
+  <div class="pipeline">
+
+    <!-- USER -->
+    <div class="pipe-node" style="border-color:rgba(255,255,255,0.12);max-width:680px" onclick="openModal('user')">
+      <div class="pn-layer">Start</div>
+      <div class="pn-title" style="color:var(--text)">User</div>
+      <div class="pn-sub">Koi bhi task — "E-commerce app banao", "Contract likho", "PDF generate karo"</div>
+      <div class="pn-badge">Entry</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- BOSS AI -->
+    <div class="pipe-node purple" onclick="openModal('boss')">
+      <div class="pn-layer">Layer 1</div>
+      <div class="pn-title" style="color:var(--purple)">Boss AI</div>
+      <div class="pn-sub">User ki baat naturally samajhta hai aur Coordinator ko forward karta hai</div>
+      <div class="pn-badge">Face / Orchestrator</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- FIELD COORDINATOR -->
+    <div class="pipe-node teal" onclick="openModal('coordinator')">
+      <div class="pn-layer">Layer 2 — The Brain</div>
+      <div class="pn-title" style="color:var(--teal)">Field Coordinator AI</div>
+      <div class="pn-sub">System ka sabse smart AI. Task ko perfectly tod kar sahi Field AIs ko assign karta hai.</div>
+      <div class="pn-badge">Master Router</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- FIELD AIs -->
+    <div class="cluster" style="max-width:680px">
+      <div class="cluster-label">Layer 3 — Field AIs (e.g., Coding / Document / Medical)</div>
+      <div class="cluster-grid">
+        <div class="spec-card teal" onclick="openModal('field-1')">
+          <div class="sc-name" style="color:var(--teal)">Field 1 AI</div>
+          <div class="sc-desc">E.g., Frontend (App) ya Formatting (PDF)</div>
+        </div>
+        <div class="spec-card amber" onclick="openModal('field-2')">
+          <div class="sc-name" style="color:var(--amber)">Field 2 AI</div>
+          <div class="sc-desc">E.g., Backend (App) ya Research (PDF)</div>
+        </div>
+        <div class="spec-card blue" onclick="openModal('field-3')">
+          <div class="sc-name" style="color:var(--blue)">Field 3 AI</div>
+          <div class="sc-desc">E.g., Server (App) ya Grammar (PDF)</div>
+        </div>
+        <div class="spec-card teal" onclick="openModal('field-4')">
+          <div class="sc-name" style="color:var(--teal)">Field 4 AI</div>
+          <div class="sc-desc">E.g., Database (App) ya Layout (PDF)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- SUB-SPECIALISTS -->
+    <div class="cluster" style="max-width:680px">
+      <div class="cluster-label">Layer 4 — Sub-Specialists (3-4 per Field, Isolated & Parallel)</div>
+      <div class="cluster-grid">
+        <div class="spec-card teal" onclick="openModal('sub-1')">
+          <div class="sc-name" style="color:var(--teal)">Sub-Specialists (Field 1)</div>
+          <div class="sc-desc">Sirf apni specific branch jante hain</div>
+        </div>
+        <div class="spec-card amber" onclick="openModal('sub-2')">
+          <div class="sc-name" style="color:var(--amber)">Sub-Specialists (Field 2)</div>
+          <div class="sc-desc">Sirf apni specific branch jante hain</div>
+        </div>
+        <div class="spec-card blue" onclick="openModal('sub-3')">
+          <div class="sc-name" style="color:var(--blue)">Sub-Specialists (Field 3)</div>
+          <div class="sc-desc">Sirf apni specific branch jante hain</div>
+        </div>
+        <div class="spec-card teal" onclick="openModal('sub-4')">
+          <div class="sc-name" style="color:var(--teal)">Sub-Specialists (Field 4)</div>
+          <div class="sc-desc">Sirf apni specific branch jante hain</div>
+        </div>
+      </div>
+      <div class="parallel-note">⚡ Sab parallel execute hote hain</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- FIELD MANAGERS -->
+    <div class="cluster" style="max-width:680px">
+      <div class="cluster-label">Layer 5 — Field Managers (Extraction & Merging)</div>
+      <div class="cluster-grid">
+        <div class="spec-card teal" onclick="openModal('manager')">
+          <div class="sc-name" style="color:var(--teal)">Manager 1</div>
+          <div class="sc-desc">Field 1 ke best outputs merge karta hai</div>
+        </div>
+        <div class="spec-card amber" onclick="openModal('manager')">
+          <div class="sc-name" style="color:var(--amber)">Manager 2</div>
+          <div class="sc-desc">Field 2 ke best outputs merge karta hai</div>
+        </div>
+        <div class="spec-card blue" onclick="openModal('manager')">
+          <div class="sc-name" style="color:var(--blue)">Manager 3</div>
+          <div class="sc-desc">Field 3 ke best outputs merge karta hai</div>
+        </div>
+        <div class="spec-card teal" onclick="openModal('manager')">
+          <div class="sc-name" style="color:var(--teal)">Manager 4</div>
+          <div class="sc-desc">Field 4 ke best outputs merge karta hai</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- TESTER -->
+    <div class="pipe-node coral" onclick="openModal('tester')">
+      <div class="pn-layer">Layer 6</div>
+      <div class="pn-title" style="color:var(--coral)">Tester AI (Field Level)</div>
+      <div class="pn-sub">Merged outputs mein bugs/errors check karta hai. Pass/Fail batata hai.</div>
+      <div class="pn-badge">Quality Gate</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- INDIVIDUAL BUG FIXERS -->
+    <div class="cluster red-cluster" style="max-width:680px">
+      <div class="cluster-label" style="color:var(--red)">Layer 7 — Field Bug Fixers (Self-Checking)</div>
+      <div class="cluster-grid">
+        <div class="spec-card red-c" onclick="openModal('bugfixer')">
+          <div class="sc-name" style="color:var(--red)">Field 1 Bug Fixer</div>
+          <div class="sc-desc">Fixes -> Self-Checks -> Returns to Tester</div>
+        </div>
+        <div class="spec-card red-c" onclick="openModal('bugfixer')">
+          <div class="sc-name" style="color:var(--red)">Field 2 Bug Fixer</div>
+          <div class="sc-desc">Fixes -> Self-Checks -> Returns to Tester</div>
+        </div>
+        <div class="spec-card red-c" onclick="openModal('bugfixer')">
+          <div class="sc-name" style="color:var(--red)">Field 3 Bug Fixer</div>
+          <div class="sc-desc">Fixes -> Self-Checks -> Returns to Tester</div>
+        </div>
+        <div class="spec-card red-c" onclick="openModal('bugfixer')">
+          <div class="sc-name" style="color:var(--red)">Field 4 Bug Fixer</div>
+          <div class="sc-desc">Fixes -> Self-Checks -> Returns to Tester</div>
+        </div>
+      </div>
+      <div class="parallel-note" style="color:rgba(255,85,85,0.5)">Tester jab approve karega tabhi aage badhega</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- COMBINER -->
+    <div class="pipe-node blue" onclick="openModal('combiner')">
+      <div class="pn-layer">Layer 8</div>
+      <div class="pn-title" style="color:var(--blue)">Combiner AI</div>
+      <div class="pn-sub">Approved charo fields ko ek complete working project ya final document mein integrate karta hai</div>
+      <div class="pn-badge">Integrator</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- INTEGRATION BUG FIXERS -->
+    <div class="cluster red-cluster" style="max-width:680px">
+      <div class="cluster-label" style="color:var(--red)">Layer 9 — Integration Bug Fixers</div>
+      <div class="cluster-grid">
+        <div class="spec-card red-c" onclick="openModal('integration-fixer')">
+          <div class="sc-name" style="color:var(--red)">Integration Fixer 1</div>
+          <div class="sc-desc">Fixes cross-field issues (e.g. API mismatch)</div>
+        </div>
+        <div class="spec-card red-c" onclick="openModal('integration-fixer')">
+          <div class="sc-name" style="color:var(--red)">Integration Fixer 2</div>
+          <div class="sc-desc">Fixes cross-field issues</div>
+        </div>
+        <div class="spec-card red-c" onclick="openModal('integration-fixer')">
+          <div class="sc-name" style="color:var(--red)">Integration Fixer 3</div>
+          <div class="sc-desc">Fixes cross-field issues</div>
+        </div>
+        <div class="spec-card red-c" onclick="openModal('integration-fixer')">
+          <div class="sc-name" style="color:var(--red)">Integration Fixer 4</div>
+          <div class="sc-desc">Fixes cross-field issues</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- FINAL CHECK -->
+    <div class="pipe-node coral" onclick="openModal('final-check')">
+      <div class="pn-layer">Layer 10</div>
+      <div class="pn-title" style="color:var(--coral)">Final Check AI</div>
+      <div class="pn-sub">End-to-end working test. Original task fulfill hua ya nahi?</div>
+      <div class="pn-badge">Final QA</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- FIELD COORDINATOR RETURN -->
+    <div class="pipe-node teal" onclick="openModal('coordinator-return')">
+      <div class="pn-layer">Layer 11</div>
+      <div class="pn-title" style="color:var(--teal)">Field Coordinator AI (Return)</div>
+      <div class="pn-sub">Approved final result ko verify karke Boss AI ko pass karta hai</div>
+      <div class="pn-badge">Return Path</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- BOSS AI FINAL -->
+    <div class="pipe-node purple" onclick="openModal('boss-final')">
+      <div class="pn-layer">Layer 12</div>
+      <div class="pn-title" style="color:var(--purple)">Boss AI — Final Delivery</div>
+      <div class="pn-sub">Output ko user ki natural language mein format karke deliver karta hai</div>
+      <div class="pn-badge">Delivery</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- USER OUTPUT -->
+    <div class="pipe-node" style="border-color:rgba(93,232,158,0.25);background:linear-gradient(135deg,var(--s1),rgba(93,232,158,0.04));max-width:680px">
+      <div class="pn-layer">Layer 13</div>
+      <div class="pn-title" style="color:var(--green)">User — Final Result</div>
+      <div class="pn-sub">Task complete with near-zero errors! Zero external dependencies.</div>
+      <div class="pn-badge" style="color:var(--green)">Done ✓</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOLDER STRUCTURE -->
+<section id="folders" class="reveal">
+  <div class="section-label">03 — Folder Structure</div>
+  <h2 class="section-title">Project organization</h2>
+  <p class="section-desc">Universal engine structure. Naya field laana hai toh bas agents/ folder mein ek naya folder bana do.</p>
+
+  <div class="folder-tree">
+<span class="ft-folder">grow/</span>
+├── <span class="ft-purple">core/</span>                    <span class="ft-comment"># Engine Pipeline (Universal)</span>
+│   ├── <span class="ft-purple">boss.py</span>              <span class="ft-comment"># Boss AI — orchestrator + user interface</span>
+│   ├── <span class="ft-teal">coordinator.py</span>       <span class="ft-comment"># DIMAAG — Task breaking & perfect routing</span>
+│   ├── <span class="ft-blue">manager.py</span>           <span class="ft-comment"># Best parts merger (Universal)</span>
+│   ├── <span class="ft-coral">tester.py</span>            <span class="ft-comment"># QA — finds bugs & approves fixes</span>
+│   ├── <span class="ft-red">bug_fixer.py</span>         <span class="ft-comment"># Fixer — solves bugs + SELF-CHECKS</span>
+│   ├── <span class="ft-blue">combiner.py</span>          <span class="ft-comment"># Integrates all fields together</span>
+│   └── <span class="ft-coral">final_check.py</span>       <span class="ft-comment"># End-to-end Final QA</span>
+│
+├── <span class="ft-amber">agents/</span>                  <span class="ft-comment"># Infinite Field Directories</span>
+│   ├── <span class="ft-amber">coding/</span>              <span class="ft-comment"># E.g. Coding Field</span>
+│   │   ├── <span class="ft-teal">frontend_ai.py</span>   <span class="ft-comment"># Field AI</span>
+│   │   └── <span class="ft-teal">subs/</span>            <span class="ft-comment"># Sub-specialists (UI, Animation)</span>
+│   ├── <span class="ft-amber">document/</span>            <span class="ft-comment"># E.g. PDF Maker Field</span>
+│   │   ├── <span class="ft-blue">layout_ai.py</span>     <span class="ft-comment"># Field AI</span>
+│   │   └── <span class="ft-blue">subs/</span>            <span class="ft-comment"># Sub-specialists (Formatting, Grammar)</span>
+│   └── <span class="ft-amber">...infinite_fields/</span>  <span class="ft-comment"># Future scaling</span>
+│
+├── <span class="ft-file">api/</span>                     <span class="ft-comment"># Server & Admin Alerts</span>
+│   ├── <span class="ft-file">server.py</span>            <span class="ft-comment"># FastAPI app</span>
+│   └── <span class="ft-file">admin_notify.py</span>      <span class="ft-comment"># Unknown field → Alert Admin + Fallback</span>
+│
+├── <span class="ft-file">config/</span>                  <span class="ft-comment"># Registries</span>
+│   ├── <span class="ft-file">fields.json</span>          <span class="ft-comment"># Field Registry — Maps inputs to agent folders</span>
+│   └── <span class="ft-file">prompts.py</span>           <span class="ft-comment"># Strict Isolated System Prompts</span>
+│
+└── <span class="ft-file">main.py</span>                  <span class="ft-comment"># Entry point</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECH STACK -->
+<section id="tech" class="reveal">
+  <div class="section-label">04 — Tech Stack</div>
+  <h2 class="section-title">Kya use hoga aur kyun</h2>
+  <p class="section-desc">Har technology ek specific reason se choose ki gayi hai — local execution, privacy, and speed.</p>
+
+  <div class="tech-grid">
+    <div class="tech-card" onclick="openModal('tech-python')">
+      <div class="tc-name" style="color:var(--amber)">Python 3.11</div>
+      <div class="tc-role">Core language — async support best hai AI ke liye</div>
+      <span class="tc-tag" style="background:var(--amber-d);color:var(--amber)">Backend</span>
+    </div>
+    <div class="tech-card" onclick="openModal('tech-fastapi')">
+      <div class="tc-name" style="color:var(--teal)">FastAPI</div>
+      <div class="tc-role">HTTP + WebSocket server — streaming response support</div>
+      <span class="tc-tag" style="background:var(--teal-d);color:var(--teal)">Server</span>
+    </div>
+    <div class="tech-card" onclick="openModal('tech-ollama')">
+      <div class="tc-name" style="color:var(--purple)">Ollama</div>
+      <div class="tc-role">Local model runner — koi API key nahi, localhost pe chalega</div>
+      <span class="tc-tag" style="background:var(--purple-d);color:var(--purple)">LLM Runner</span>
+    </div>
+    <div class="tech-card" onclick="openModal('tech-asyncio')">
+      <div class="tc-name" style="color:var(--coral)">asyncio + gather</div>
+      <div class="tc-role">Parallel execution architecture — speed and efficiency</div>
+      <span class="tc-tag" style="background:var(--coral-d);color:var(--coral)">Parallelism</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+<footer>
+  Grow AI · Blueprint v0.2 · Universal OS Architecture
+</footer>
+
+<!-- DETAIL MODAL -->
+<div id="detailOverlay" onclick="closeModal(event)">
+  <div id="detailModal">
+    <div class="modal-header">
+      <div class="modal-header-top">
+        <button class="btn-back-top" onclick="closeModal()">← Back</button>
+      </div>
+      <div>
+        <div class="modal-tag" id="mTag"></div>
+        <div class="modal-title" id="mTitle"></div>
+        <div class="modal-role" id="mRole"></div>
+      </div>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-footer">
+      <button class="btn-back" onclick="closeModal()">← Go Back</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MODAL_DATA = {
+  'user': { color:'#dddaf0', tag:'Entry Point', title:'User', role:'Grow ke saath baat karne wala — koi bhi, kisi bhi field ka task.',
+    sections:[
+      { title:'Kya kar sakta hai', points:['Koi bhi task — "App banao", "Contract draft karo", "Medical report analyze karo"', 'User ko sirf baat karni hai — backend pipeline puri tarah invisible hai'] }
+    ]
+  },
+  'boss': { color:'#8b6dff', tag:'Layer 1 — Orchestrator', title:'Boss AI', role:'Grow ka public face — user se baat karta hai.',
+    sections:[
+      { title:'Responsibilities', points:['User ki query naturally samjhna.', 'Task ko Field Coordinator ko forward karna.', 'Final output user ki language mein format karna.'] }
+    ]
+  },
+  'coordinator': { color:'#00e0b0', tag:'Layer 2 — The Core Brain', title:'Field Coordinator AI', role:'System ka sabse smart AI — task ko perfectly divide karna.',
+    sections:[
+      { title:'Crucial Role', points:['Agar isne galti ki toh poora output kharab.', 'Task ko deep analyze karta hai — kaunse fields involved hain.', 'Har Field AI ko sirf uske matlab ki detail dena (Perfect Delegation).'] },
+      { title:'Universal Example', code:'Task: "Generate an E-commerce App"\nCoordinator routes to: Frontend, Backend, Database, Server AIs\n\nTask: "Create an Investor PDF Pitch"\nCoordinator routes to: Content AI, Graphic Layout AI, Grammar AI' }
+    ]
+  },
+  'field-1': { color:'#00e0b0', tag:'Layer 3 — Field AI', title:'Field AI (Domain Master)', role:'Specific domain ka master jo apne neeche task baant ta hai.',
+    sections:[{ title:'Example', points:['Coding mein: Frontend AI', 'Document mein: Content Generation AI', 'Apne 3-4 isolated sub-specialists ko parallel activate karta hai.'] }]
+  },
+  'field-2': { color:'#ffb547', tag:'Layer 3 — Field AI', title:'Field AI (Domain Master)', role:'Specific domain ka master jo apne neeche task baant ta hai.',
+    sections:[{ title:'Example', points:['Coding mein: Backend AI', 'Document mein: Research Validation AI'] }]
+  },
+  'field-3': { color:'#5aabff', tag:'Layer 3 — Field AI', title:'Field AI (Domain Master)', role:'Specific domain ka master jo apne neeche task baant ta hai.',
+    sections:[{ title:'Example', points:['Coding mein: Server AI', 'Document mein: Grammar Checking AI'] }]
+  },
+  'field-4': { color:'#00e0b0', tag:'Layer 3 — Field AI', title:'Field AI (Domain Master)', role:'Specific domain ka master jo apne neeche task baant ta hai.',
+    sections:[{ title:'Example', points:['Coding mein: Database AI', 'Document mein: Graphic Layout AI'] }]
+  },
+  'sub-1': { color:'#00e0b0', tag:'Layer 4 — Sub-Specialists', title:'Sub-Specialists', role:'Single responsibility AIs. Maximum focus, zero distraction.',
+    sections:[{ title:'Isolation', points:['Ye sirf apna kaam jante hain.', 'Ek UI sub-specialist ko backend ya layout ka kuch nahi pata. Errors drastically reduce hote hain.'] }]
+  },
+  'sub-2': { color:'#ffb547', tag:'Layer 4 — Sub-Specialists', title:'Sub-Specialists', role:'Single responsibility AIs.', sections:[{ points:['Strict separation of concerns.']}] },
+  'sub-3': { color:'#5aabff', tag:'Layer 4 — Sub-Specialists', title:'Sub-Specialists', role:'Single responsibility AIs.', sections:[{ points:['Strict separation of concerns.']}] },
+  'sub-4': { color:'#00e0b0', tag:'Layer 4 — Sub-Specialists', title:'Sub-Specialists', role:'Single responsibility AIs.', sections:[{ points:['Strict separation of concerns.']}] },
+  
+  'manager': { color:'#5aabff', tag:'Layer 5 — Field Manager', title:'Field Manager AI', role:'3-4 sub-specialists ke outputs ko merge aur refine karta hai.',
+    sections:[
+      { title:'Action', points:['Sabse best elements extract karta hai.', 'Duplicates remove karta hai aur ek cohesive output tayar karta hai.'] }
+    ]
+  },
+  'tester': { color:'#ff7070', tag:'Layer 6 — QA Gate', title:'Tester AI', role:'Bugs dhundta hai aur fixes ko approve karta hai.',
+    sections:[
+      { title:'Flow', points:['Merged output mein bugs check karta hai.', 'Bug Fixer ko issues bhejta hai.', 'Fixer se wapas aane par final approval deta hai.'] }
+    ]
+  },
+  'bugfixer': { color:'#ff5555', tag:'Layer 7 — Fixer', title:'Field Bug Fixer', role:'Bugs solve karke khud test (self-check) karta hai.',
+    sections:[
+      { title:'Self-Checking Feature', points:['Tester se bug report aati hai.', 'Fix karta hai.', 'Khud verify/test karta hai ki fix work kar raha hai ya nahi.', 'Uske baad hi wapas Tester ko approval ke liye bhejta hai.'] }
+    ]
+  },
+  'combiner': { color:'#5aabff', tag:'Layer 8 — Integrator', title:'Combiner AI', role:'Sab fields ko ek project/document mein jodata hai.',
+    sections:[
+      { title:'Action', points:['Frontend, Backend, DB sabko integrate karta hai.', 'Ya PDF ke case mein Content aur Layout ko bind karta hai.'] }
+    ]
+  },
+  'integration-fixer': { color:'#ff5555', tag:'Layer 9 — Integration Fixer', title:'Integration Bug Fixers', role:'Cross-field integration issues solve karte hain.',
+    sections:[
+      { title:'Action', points:['Ye field-specific bugs nahi hain, ye connection bugs hain.', 'Parallel mein 3-4 fixers best fix nikalte hain.'] }
+    ]
+  },
+  'final-check': { color:'#ff7070', tag:'Layer 10 — Final QA', title:'Final Check AI', role:'End-to-end user satisfaction check.',
+    sections:[
+      { title:'Check', points:['User ki original command satisfy hui ya nahi?', 'Project successfully deployable/viewable hai ya nahi?'] }
+    ]
+  },
+  'coordinator-return': { color:'#00e0b0', tag:'Layer 11 — Return Path', title:'Coordinator AI (Return)', role:'Verified project wapas receive karke Boss ko handoff karta hai.',
+    sections:[
+      { points:['Kyunki isne project start kiya tha, yehi ensure karega ki sab complete hai.'] }
+    ]
+  },
+  'boss-final': { color:'#8b6dff', tag:'Layer 12 — Delivery', title:'Boss AI — Final Delivery', role:'User tak final product pahunchana.',
+    sections:[
+      { points:['Natural aur polite language mein task completion ka report aur output provide karna.'] }
+    ]
+  },
+  'vision-independent': { color:'#5de89e', tag:'Vision', title:'100% Independent', role:'Apna model, apna server, zero APIs.',
+    sections:[
+      { points:['Open source models like LLaMA 3 or Phi-3.', 'Data remains local and secure.'] }
+    ]
+  },
+  'vision-parallel': { color:'#5aabff', tag:'Vision', title:'Universal Pipeline', role:'Engine wahi rahega, scale infinite.',
+    sections:[
+      { points:['Code ho ya Document, pipeline flow exactly same rahega.', 'Speed ke liye asyncio ka use karke parallel execution.'] }
+    ]
+  },
+  'vision-isolation': { color:'#00e0b0', tag:'Vision', title:'Absolute Isolation', role:'Har AI strictly apni field par focused.',
+    sections:[
+      { points:['Zero distraction ensures maximum accuracy.'] }
+    ]
+  },
+  'vision-scale': { color:'#8b6dff', tag:'Vision', title:'Infinite Scale (Universal OS)', role:'Kisi bhi industry ka AI add ho sakta hai.',
+    sections:[
+      { title:'Kaise scale hoga', points:['fields.json mein entry karo.', 'Sirf nayi field ke specialists ke prompts define karo.', 'Coordinator automatic unhe task assign kar dega.'] }
+    ]
+  },
+  'tech-python': { color:'#ffb547', tag:'Tech', title:'Python 3.11', role:'Core language.', sections:[{points:['Best async support.']}] },
+  'tech-fastapi': { color:'#00e0b0', tag:'Tech', title:'FastAPI', role:'Backend server.', sections:[{points:['Streaming and async out of the box.']}] },
+  'tech-ollama': { color:'#8b6dff', tag:'Tech', title:'Ollama', role:'Local LLM runner.', sections:[{points:['Runs offline, no API costs.']}] },
+  'tech-asyncio': { color:'#ff7070', tag:'Tech', title:'asyncio', role:'Concurrency engine.', sections:[{points:['Runs multiple isolated specialists in parallel.']}] }
+};
+
+function openModal(id) {
+  const d = MODAL_DATA[id];
+  if (!d) return;
+
+  document.getElementById('mTag').textContent = d.tag;
+  document.getElementById('mTag').style.color = d.color;
+  document.getElementById('mTitle').textContent = d.title;
+  document.getElementById('mTitle').style.color = d.color;
+  document.getElementById('mRole').textContent = d.role;
+
+  let html = '';
+  d.sections.forEach(s => {
+    html += `<div class="modal-section"><div class="modal-section-title">${s.title || ''}</div>`;
+    if (s.points) {
+      s.points.forEach(p => {
+        html += `<div class="modal-point">
+          <div class="modal-dot" style="background:${d.color}"></div>
+          <div class="modal-text">${p}</div>
+        </div>`;
+      });
+    }
+    if (s.code) {
+      html += `<div class="modal-code">${s.code}</div>`;
+    }
+    html += '</div>';
+  });
+
+  document.getElementById('mBody').innerHTML = html;
+  document.getElementById('detailOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('detailOverlay') && !e.target.closest('.btn-back') && !e.target.closest('.btn-back-top')) {
+      if(!e.target.classList.contains('modal-close')) {
+         return;
+      }
+  }
+  document.getElementById('detailOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+<a href="grow_build_blueprint.html" style="position:fixed;bottom:80px;right:28px;z-index:9999;font-family:DM Mono,monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;border-radius:24px;text-decoration:none;color:#9d7fff;background:rgba(8,8,15,0.85);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(12px);">Build Blueprint →</a><a href="index.html" style="position:fixed;bottom:28px;right:28px;z-index:9999;font-family:DM Mono,monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;border-radius:24px;text-decoration:none;color:rgba(228,226,245,0.6);background:rgba(8,8,15,0.85);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(12px);">← Home</a></body>
+</html>

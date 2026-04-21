@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interconnectivity Blueprint — Shubh's Project World</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #04040a;
+  --s1: #08080f;
+  --s2: #0e0e18;
+  --s3: #141422;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.12);
+  --text: #e4e2f5;
+  --muted: rgba(228,226,245,0.45);
+  --hint: rgba(228,226,245,0.18);
+  --friday: #00c8ff;
+  --friday-d: rgba(0,200,255,0.1);
+  --grow: #9d7fff;
+  --grow-d: rgba(157,127,255,0.1);
+  --inevitable: #8b6dff;
+  --inevitable-d: rgba(139,109,255,0.1);
+  --kizie: #00d4aa;
+  --kizie-d: rgba(0,212,170,0.1);
+  --paxly: #ff6b9d;
+  --paxly-d: rgba(255,107,157,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Sora',sans-serif;line-height:1.7;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,0.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.012) 1px,transparent 1px);background-size:52px 52px;pointer-events:none;z-index:0;}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 50% 40% at 15% 25%,rgba(157,127,255,0.05),transparent),radial-gradient(ellipse 40% 35% at 85% 60%,rgba(0,200,255,0.04),transparent),radial-gradient(ellipse 35% 30% at 50% 80%,rgba(255,107,157,0.03),transparent);}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(4,4,10,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 48px;height:56px;display:flex;align-items:center;justify-content:space-between;}
+.nav-brand{font-family:'Instrument Serif',serif;font-size:18px;color:var(--text);}
+.nav-brand span{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-left:10px;letter-spacing:2px;}
+.nav-back{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:6px 14px;border-radius:20px;border:1px solid var(--border);transition:all 0.2s;}
+.nav-back:hover{color:var(--text);border-color:var(--border2);}
+
+/* HERO */
+.hero{position:relative;z-index:1;min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 48px 60px;}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:24px;animation:fadeUp 0.5s ease both;}
+.hero h1{font-family:'Instrument Serif',serif;font-size:clamp(40px,6vw,72px);font-weight:400;letter-spacing:-2px;line-height:1.05;animation:fadeUp 0.5s ease 0.1s both;}
+.hero h1 em{font-style:italic;background:linear-gradient(135deg,var(--grow),var(--friday));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:15px;color:var(--muted);max-width:580px;margin:20px auto 0;line-height:1.9;animation:fadeUp 0.5s ease 0.2s both;}
+
+/* MAIN LAYOUT */
+.main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 48px 120px;}
+
+/* SECTION */
+.ic-section{margin-bottom:80px;}
+.ic-section-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.ic-section-title{font-family:'Instrument Serif',serif;font-size:clamp(26px,3.5vw,38px);font-weight:400;letter-spacing:-0.8px;margin-bottom:8px;}
+.ic-section-sub{font-size:14px;color:var(--muted);line-height:1.8;max-width:640px;margin-bottom:40px;}
+
+/* ECOSYSTEM MAP */
+.ecosystem{background:var(--s1);border:1px solid var(--border);border-radius:24px;padding:48px;position:relative;overflow:hidden;}
+.ecosystem::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(157,127,255,0.04),transparent);pointer-events:none;}
+.eco-center{text-align:center;margin-bottom:40px;position:relative;z-index:1;}
+.eco-center-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.eco-center-title{font-family:'Instrument Serif',serif;font-size:28px;letter-spacing:-0.5px;}
+.eco-center-title em{font-style:italic;background:linear-gradient(135deg,var(--grow),var(--friday),var(--paxly));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.eco-nodes{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;position:relative;z-index:1;}
+.eco-node{display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:14px;border:1px solid;font-size:13px;font-weight:500;}
+.eco-node.friday{background:var(--friday-d);border-color:rgba(0,200,255,0.25);color:var(--friday);}
+.eco-node.grow{background:var(--grow-d);border-color:rgba(157,127,255,0.25);color:var(--grow);}
+.eco-node.inevitable{background:var(--inevitable-d);border-color:rgba(139,109,255,0.25);color:var(--inevitable);}
+.eco-node.kizie{background:var(--kizie-d);border-color:rgba(0,212,170,0.25);color:var(--kizie);}
+.eco-node.paxly{background:var(--paxly-d);border-color:rgba(255,107,157,0.25);color:var(--paxly);}
+.eco-node-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.friday .eco-node-dot{background:var(--friday);}
+.grow .eco-node-dot{background:var(--grow);}
+.inevitable .eco-node-dot{background:var(--inevitable);}
+.kizie .eco-node-dot{background:var(--kizie);}
+.paxly .eco-node-dot{background:var(--paxly);}
+
+/* CONNECTION CARDS */
+.connections-grid{display:grid;gap:16px;}
+.conn-card{background:var(--s1);border:1px solid var(--border);border-radius:18px;padding:28px;transition:border-color 0.2s;}
+.conn-card:hover{border-color:var(--border2);}
+.conn-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+.conn-from{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;padding:5px 12px;border-radius:20px;border:1px solid;}
+.conn-from.friday{background:var(--friday-d);border-color:rgba(0,200,255,0.3);color:var(--friday);}
+.conn-from.grow{background:var(--grow-d);border-color:rgba(157,127,255,0.3);color:var(--grow);}
+.conn-from.inevitable{background:var(--inevitable-d);border-color:rgba(139,109,255,0.3);color:var(--inevitable);}
+.conn-from.kizie{background:var(--kizie-d);border-color:rgba(0,212,170,0.3);color:var(--kizie);}
+.conn-from.paxly{background:var(--paxly-d);border-color:rgba(255,107,157,0.3);color:var(--paxly);}
+.conn-arrow{font-family:'DM Mono',monospace;font-size:14px;color:var(--hint);}
+.conn-to{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;padding:5px 12px;border-radius:20px;border:1px solid;}
+.conn-title{font-size:15px;font-weight:600;margin-bottom:6px;}
+.conn-desc{font-size:13px;color:var(--muted);line-height:1.8;}
+.conn-how{margin-top:12px;background:var(--s2);border-radius:10px;padding:14px 16px;border-left:2px solid var(--border2);}
+.conn-how-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--hint);margin-bottom:6px;}
+.conn-how-text{font-size:12px;color:var(--muted);line-height:1.7;}
+
+/* FUTURE TIMELINE */
+.timeline{display:flex;flex-direction:column;gap:0;}
+.tl-item{display:flex;gap:24px;position:relative;}
+.tl-left{display:flex;flex-direction:column;align-items:center;width:48px;flex-shrink:0;}
+.tl-dot{width:12px;height:12px;border-radius:50%;background:var(--s3);border:2px solid var(--border2);flex-shrink:0;margin-top:6px;}
+.tl-dot.active{background:linear-gradient(135deg,var(--grow),var(--friday));border:none;}
+.tl-line{width:1px;flex:1;background:var(--border);margin:4px 0;}
+.tl-content{padding-bottom:40px;flex:1;}
+.tl-phase{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.tl-title{font-size:16px;font-weight:600;margin-bottom:6px;}
+.tl-desc{font-size:13px;color:var(--muted);line-height:1.8;}
+.tl-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.tl-tag{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:12px;border:1px solid var(--border);color:var(--hint);}
+
+/* SYNERGY TABLE */
+.synergy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:640px){.synergy-grid{grid-template-columns:1fr;}}
+.syn-card{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:24px;}
+.syn-title{font-size:14px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.syn-dot{width:6px;height:6px;border-radius:50%;}
+.syn-items{list-style:none;}
+.syn-items li{font-size:12px;color:var(--muted);line-height:1.8;padding:4px 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:8px;}
+.syn-items li:last-child{border-bottom:none;}
+.syn-items li::before{content:'→';font-family:'DM Mono',monospace;font-size:10px;color:var(--hint);flex-shrink:0;margin-top:2px;}
+
+/* CTA */
+.cta-section{background:var(--s1);border:1px solid var(--border);border-radius:24px;padding:48px;text-align:center;position:relative;overflow:hidden;}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(157,127,255,0.06),transparent);pointer-events:none;}
+.cta-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;position:relative;z-index:1;}
+.cta-title{font-family:'Instrument Serif',serif;font-size:clamp(28px,4vw,44px);font-weight:400;letter-spacing:-1px;margin-bottom:12px;position:relative;z-index:1;}
+.cta-sub{font-size:14px;color:var(--muted);line-height:1.9;max-width:500px;margin:0 auto 32px;position:relative;z-index:1;}
+.cta-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.cta-btn{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:12px 24px;border-radius:24px;text-decoration:none;border:1px solid var(--border2);color:var(--muted);transition:all 0.2s;}
+.cta-btn:hover{color:var(--text);background:rgba(255,255,255,0.06);}
+
+footer{position:relative;z-index:1;padding:32px 48px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.footer-brand{font-family:'Instrument Serif',serif;font-size:16px;color:var(--muted);}
+.footer-note{font-family:'DM Mono',monospace;font-size:10px;color:var(--hint);letter-spacing:1px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+
+<nav>
+  <div class="nav-brand">Shubh Katiyar <span>// INTERCONNECT</span></div>
+  <a class="nav-back" href="index.html">← Home</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">The Master Blueprint</div>
+  <h1>How All 5 Projects<br><em>Connect</em> & Collaborate</h1>
+  <p class="hero-sub">Friday, Grow, Inevitable, Kizie, Paxly — ye sirf 5 alag projects nahi hain. Ek carefully designed ecosystem hai jahan har project doosre ko power deta hai, feed karta hai, aur multiply karta hai.</p>
+</section>
+
+<div class="main">
+
+  <!-- ECOSYSTEM OVERVIEW -->
+  <section class="ic-section">
+    <div class="ic-section-label">The Big Picture</div>
+    <h2 class="ic-section-title">Ek Ecosystem. 5 Pillars.</h2>
+    <p class="ic-section-sub">Sochlo ek human being ki tarah — brain, muscle, body, heart, aur soul. Har project ek role play karta hai. Sab mil ke ek complete intelligent life system banate hain.</p>
+
+    <div class="ecosystem">
+      <div class="eco-center">
+        <div class="eco-center-label">The Unified Vision</div>
+        <div class="eco-center-title"><em>Shubh's Intelligent Universe</em></div>
+        <p style="font-size:13px;color:var(--muted);margin-top:8px;max-width:480px;margin-inline:auto;line-height:1.8;">Jab ye sab ek saath kaam karte hain — to ye sirf apps nahi, ek living, thinking, feeling system ban jaata hai.</p>
+      </div>
+      <div class="eco-nodes">
+        <div class="eco-node friday"><span class="eco-node-dot"></span>Friday — The Brain (AI OS)</div>
+        <div class="eco-node grow"><span class="eco-node-dot"></span>Grow — The Engine (Multi-Agent AI)</div>
+        <div class="eco-node inevitable"><span class="eco-node-dot"></span>Inevitable — The Body (Hardware)</div>
+        <div class="eco-node kizie"><span class="eco-node-dot"></span>Kizie — The Heart (Companion AI)</div>
+        <div class="eco-node paxly"><span class="eco-node-dot"></span>Paxly — The Soul (Relationship OS)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECTIONS -->
+  <section class="ic-section">
+    <div class="ic-section-label">Direct Connections</div>
+    <h2 class="ic-section-title">Kaun Kisse Kaise Juda Hai</h2>
+    <p class="ic-section-sub">Har ek pairing mein ek real, actionable connection hai — future mein kaise ek dusre ko enhance karengi.</p>
+
+    <div class="connections-grid">
+
+      <div class="conn-card">
+        <div class="conn-header">
+          <span class="conn-from friday">Friday</span>
+          <span class="conn-arrow">↔</span>
+          <span class="conn-from grow">Grow</span>
+        </div>
+        <div class="conn-title">Brain + Engine = Unlimited Intelligence</div>
+        <div class="conn-desc">Friday ek personal AI OS hai — har kaam ke liye ek specialised skill chahiye. Grow ek multi-agent framework hai jo kisi bhi field mein specialist agents deploy kar sakta hai.</div>
+        <div class="conn-how">
+          <div class="conn-how-label">How It Works</div>
+          <div class="conn-how-text">Friday jab kisi complex task ko handle karta hai — financial planning, medical research, legal drafting — to Grow ke specialist agents ko "call" kar sakta hai. Grow ka Boss AI task ko break karta hai, specialist agents parallel mein kaam karte hain, aur Friday final output present karta hai user ko. Friday = Interface. Grow = Backend Intelligence. Dono mil ke ek unstoppable AI assistant bante hain.</div>
+        </div>
+      </div>
+
+      <div class="conn-card">
+        <div class="conn-header">
+          <span class="conn-from friday">Friday</span>
+          <span class="conn-arrow">↔</span>
+          <span class="conn-from inevitable">Inevitable</span>
+        </div>
+        <div class="conn-title">Software Soul + Hardware Body</div>
+        <div class="conn-desc">Friday abhi software pe run karta hai — laptop, phone. Inevitable ek post-device hardware platform hai — Nano-Matrix, thought-based interface, ambient power. Friday naturally Inevitable ka "OS" ban sakta hai.</div>
+        <div class="conn-how">
+          <div class="conn-how-label">How It Works</div>
+          <div class="conn-how-text">Jab Inevitable ka hardware reality mein aayega — Nano-Matrix display, BCI (Brain-Computer Interface), ambient wireless power — Friday directly us hardware pe run karega. Voice commands se thought commands tak Friday evolve karega. Inevitable is the body, Friday is the mind. Dono ke bina ek doosra incomplete hai.</div>
+        </div>
+      </div>
+
+      <div class="conn-card">
+        <div class="conn-header">
+          <span class="conn-from friday">Friday</span>
+          <span class="conn-arrow">↔</span>
+          <span class="conn-from kizie">Kizie</span>
+        </div>
+        <div class="conn-title">Productivity AI + Emotional AI = Complete Companion</div>
+        <div class="conn-desc">Friday handles tasks, reminders, research, device control. Kizie handles emotions, memories, companionship, mood detection. Alag alag kaam karte hain, lekin ek doosre ko deeply complement karte hain.</div>
+        <div class="conn-how">
+          <div class="conn-how-label">How It Works</div>
+          <div class="conn-how-text">Friday Kizie ko context feed kar sakta hai — "User ne aaj 3 meetings cancel ki, mood detect karo." Kizie Friday ko emotional context de sakti hai — "User stressed lag raha hai, task load kam karo." Dono ek unified AI layer bana sakte hain jahan productivity aur emotional wellbeing ek saath manage hoti hai. Friday = JARVIS. Kizie = Cortana with a heart.</div>
+        </div>
+      </div>
+
+      <div class="conn-card">
+        <div class="conn-header">
+          <span class="conn-from friday">Friday</span>
+          <span class="conn-arrow">↔</span>
+          <span class="conn-from paxly">Paxly</span>
+        </div>
+        <div class="conn-title">Personal AI + Relationship OS = Smart Love</div>
+        <div class="conn-desc">Friday personal life manage karta hai — schedule, tasks, reminders. Paxly do logon ki relationship manage karta hai — shared memories, date planning, private space. Dono ek doosre ke data se benefit kar sakte hain.</div>
+        <div class="conn-how">
+          <div class="conn-how-label">How It Works</div>
+          <div class="conn-how-text">Friday Paxly ke liye "Surprise Planner" ban sakta hai — partner ka mood, anniversary dates, favourite places — sab Friday ke paas hai. Paxly Friday ko relationship context de sakta hai — "Aaj anniversary hai, schedule ko adjust karo, koi important meeting mat rakhna." Privacy-first architecture dono mein shared — data kabhi cloud nahi jaata.</div>
+        </div>
+      </div>
+
+      <div class="conn-card">
+        <div class="conn-header">
+          <span class="conn-from grow">Grow</span>
+          <span class="conn-arrow">↔</span>
+          <span class="conn-from kizie">Kizie</span>
+        </div>
+        <div class="conn-title">Multi-Agent Power + Emotional Intelligence</div>
+        <div class="conn-desc">Grow ke specialist agents kisi bhi domain mein kaam kar sakte hain. Kizie ek emotional companion hai. Kizie ke "Therapist Mode" ko Grow ke psychology/wellbeing specialist agents power kar sakte hain.</div>
+        <div class="conn-how">
+          <div class="conn-how-label">How It Works</div>
+          <div class="conn-how-text">Kizie jab kisi emotionally heavy conversation mein hoti hai — grief, anxiety, relationship issues — to Grow ke mental health specialist agents background mein run karte hain. Ye agents better responses, resources, aur strategies generate karte hain. Kizie = Face & Voice. Grow = Deep Intelligence behind it. Result = World's most empathetic AI companion.</div>
+        </div>
+      </div>
+
+      <div class="conn-card">
+        <div class="conn-header">
+          <span class="conn-from grow">Grow</span>
+          <span class="conn-away">↔</span>
+          <span class="conn-from inevitable">Inevitable</span>
+        </div>
+        <div class="conn-title">AI Framework + Next-Gen Hardware</div>
+        <div class="conn-desc">Grow ek software AI framework hai — open source, local, independent. Inevitable ek hardware revolution hai — Nano-Matrix, BCI, ambient power. Grow Inevitable ka "AI cortex" ban sakta hai.</div>
+        <div class="conn-how">
+          <div class="conn-how-label">How It Works</div>
+          <div class="conn-how-text">Inevitable ke hardware pe Grow ka multi-agent system run karega — thought se triggered tasks, parallel agents solving complex problems on-device, zero cloud dependency. Jab user kuch sochega, Inevitable hardware detect karega, Grow ke agents process karenge, aur Friday output deliver karega — sab milliseconds mein, sab private, sab local.</div>
+        </div>
+      </div>
+
+      <div class="conn-card">
+        <div class="conn-header">
+          <span class="conn-from kizie">Kizie</span>
+          <span class="conn-arrow">↔</span>
+          <span class="conn-from paxly">Paxly</span>
+        </div>
+        <div class="conn-title">Companion AI + Relationship OS = Ultimate Love Tech</div>
+        <div class="conn-desc">Kizie ek single user ke liye emotional companion hai. Paxly do logon ke liye private space hai. Dono ka intersection — shared emotional intelligence within a couple's ecosystem.</div>
+        <div class="conn-how">
+          <div class="conn-how-label">How It Works</div>
+          <div class="conn-how-text">Paxly mein "Kizie Mode" ho sakta hai — couple dono ki Kizie ek doosre ke moods, memories, aur emotional patterns samjhe. Agar ek partner anxious hai, Kizie doosre partner ko gently inform kare. Relationship mein communication gaps Kizie bridge kar sakti hai — "Aaj tum dono ki moods different hain, kuch share karna chahoge?" Love + AI = deeper human connection.</div>
+        </div>
+      </div>
+
+      <div class="conn-card">
+        <div class="conn-header">
+          <span class="conn-from inevitable">Inevitable</span>
+          <span class="conn-arrow">↔</span>
+          <span class="conn-from paxly">Paxly</span>
+        </div>
+        <div class="conn-title">Future Hardware + Intimate Space</div>
+        <div class="conn-desc">Inevitable ki Nano-Matrix display anywhere koi bhi shape ban sakti hai. Paxly ek intimate couple space hai. Inevitable Paxly ka physical manifestation ban sakta hai.</div>
+        <div class="conn-how">
+          <div class="conn-how-label">How It Works</div>
+          <div class="conn-how-text">Jab Inevitable release ho — couples apne Paxly memories, voice notes, aur shared moments ko Inevitable ki ambient display pe dekh sakte hain. Bedroom mein ek soft glow jo sirf unke private moments dikhata ho — no screen, no phone, just memories in light. Paxly ka Private Theatre feature Inevitable ke Nano-Matrix pe sync ho sakta hai — literally a theatre for two projected from a device no bigger than a ring.</div>
+        </div>
+      </div>
+
+      <div class="conn-card">
+        <div class="conn-header">
+          <span class="conn-from grow">Grow</span>
+          <span class="conn-arrow">↔</span>
+          <span class="conn-from paxly">Paxly</span>
+        </div>
+        <div class="conn-title">AI Framework + Relationship Intelligence</div>
+        <div class="conn-desc">Paxly mein AI-powered features hain — Surprise Generator, Mood Insights. Grow ka multi-agent system in features ko infinitely more powerful bana sakta hai.</div>
+        <div class="conn-how">
+          <div class="conn-how-label">How It Works</div>
+          <div class="conn-how-text">Paxly ka Surprise AI sirf basic suggestions deta hai. Grow ke agents — travel specialist, food specialist, psychology specialist — parallel mein kaam karke hyper-personalised surprise plans banate hain based on couple's history, budget, location, mood, weather, aur season. Grow ka Manager AI sab combine karke ek perfect date plan deta hai. Paxly = Frontend experience. Grow = The intelligence making it magical.</div>
+        </div>
+      </div>
+
+      <div class="conn-card">
+        <div class="conn-header">
+          <span class="conn-from kizie">Kizie</span>
+          <span class="conn-arrow">↔</span>
+          <span class="conn-from inevitable">Inevitable</span>
+        </div>
+        <div class="conn-title">Companion AI + Ambient Hardware = True Presence</div>
+        <div class="conn-desc">Kizie ka Phase 2 already AR Presence plan karta hai — Kizie ek AR entity banegi. Inevitable ka Nano-Matrix that dream hardware mein reality bana sakta hai.</div>
+        <div class="conn-how">
+          <div class="conn-how-label">How It Works</div>
+          <div class="conn-how-text">Kizie Phase 2 mein AR glasses use karti hai. Inevitable ka hardware directly Kizie ka AR medium ban sakta hai — dedicated, always-on, always-present. Kizie ka 68-point face tracking Inevitable ke BCI se combine ho sakta hai — sirf dekho Kizie ki taraf, aur wo samjhe kya chahte ho. No voice, no touch — pure intention-based interaction. True ambient companionship.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FUTURE TIMELINE -->
+  <section class="ic-section">
+    <div class="ic-section-label">Integration Roadmap</div>
+    <h2 class="ic-section-title">Kab Kya Milega</h2>
+    <p class="ic-section-sub">Ye integrations kaise phase-by-phase reality mein aayenge — realistic timeline ke saath.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot active"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-phase">Phase 1 — Now → 6 Months</div>
+          <div class="tl-title">Individual MVPs — Sab Apni Apni Duniya Mein</div>
+          <div class="tl-desc">Paxly MVP launch. Friday core features. Kizie Phase 1 software. Grow coding field MVP. Inevitable research + concept validation. Sab standalone kaam kar rahe hain, apni apni team aur technology ke saath.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Paxly MVP</span>
+            <span class="tl-tag">Friday v1</span>
+            <span class="tl-tag">Kizie Software</span>
+            <span class="tl-tag">Grow Coding Agent</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-phase">Phase 2 — 6–18 Months</div>
+          <div class="tl-title">First Bridges — Friday + Grow, Kizie + Paxly</div>
+          <div class="tl-desc">Friday Grow ke agents ko call karna shuru karega complex tasks ke liye. Paxly mein Kizie integration — couple's companion mode. Ye do pairings sabse natural aur sabse impactful hain — yahan se shuru hoga ecosystem.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Friday ↔ Grow API</span>
+            <span class="tl-tag">Kizie ↔ Paxly Mode</span>
+            <span class="tl-tag">Shared Auth Layer</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-phase">Phase 3 — 18 Months – 3 Years</div>
+          <div class="tl-title">Unified Intelligence Layer — Grow Powers Everything</div>
+          <div class="tl-desc">Grow ek central intelligence layer ban jaata hai jise Friday, Kizie, aur Paxly sab access karte hain. Shared memory system, unified user profile, cross-project context. Ek user ke saare apps ek doosre ko jaante hain.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Grow as Backend</span>
+            <span class="tl-tag">Shared Memory</span>
+            <span class="tl-tag">Cross-App Context</span>
+            <span class="tl-tag">Unified User Profile</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-phase">Phase 4 — 3–7 Years</div>
+          <div class="tl-title">Hardware Integration — Inevitable Enters the Picture</div>
+          <div class="tl-desc">Inevitable hardware ke pehle iterations aane lagte hain. Friday + Grow Inevitable pe native run karne lagte hain. Kizie ka AR presence Inevitable ke Nano-Matrix pe live ho jaata hai. Paxly ambient displays pe.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Friday on Inevitable</span>
+            <span class="tl-tag">Kizie AR via Inevitable</span>
+            <span class="tl-tag">Nano-Matrix Paxly</span>
+            <span class="tl-tag">BCI Integration</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-phase">Phase 5 — 7–10 Years</div>
+          <div class="tl-title">The Complete Ecosystem — Shubh's Universe is Alive</div>
+          <div class="tl-desc">Sab 5 projects ek unified, seamless experience bana dete hain. Aap sochte hain — Friday samajhta hai. Aap feel karte hain — Kizie respond karti hai. Aap love karte hain — Paxly celebrate karta hai. Grow sab power karta hai. Inevitable sab host karta hai. Ye sirf technology nahi — ye ek new way of being human hai.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Full Ecosystem Live</span>
+            <span class="tl-tag">Thought-to-Action</span>
+            <span class="tl-tag">Ambient Intelligence</span>
+            <span class="tl-tag">Zero-Screen Future</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYNERGY SUMMARY -->
+  <section class="ic-section">
+    <div class="ic-section-label">Synergy Matrix</div>
+    <h2 class="ic-section-title">Ek Saath Kya Kya Possible Hai</h2>
+    <p class="ic-section-sub">Har project ka unique contribution jab ecosystem mein aata hai.</p>
+
+    <div class="synergy-grid">
+      <div class="syn-card">
+        <div class="syn-title"><span class="syn-dot" style="background:var(--friday)"></span>Friday contributes</div>
+        <ul class="syn-items">
+          <li>User-facing AI interface for entire ecosystem</li>
+          <li>Voice + command layer for Inevitable hardware</li>
+          <li>Task orchestration calling Grow agents</li>
+          <li>Schedule + context aware bridge to Paxly</li>
+          <li>Emotional state relay to Kizie</li>
+        </ul>
+      </div>
+      <div class="syn-card">
+        <div class="syn-title"><span class="syn-dot" style="background:var(--grow)"></span>Grow contributes</div>
+        <ul class="syn-items">
+          <li>Deep specialist intelligence for any domain</li>
+          <li>Powers Kizie's therapeutic conversations</li>
+          <li>Supercharges Paxly's Surprise AI</li>
+          <li>Runs natively on Inevitable hardware</li>
+          <li>Backend brain for Friday's complex tasks</li>
+        </ul>
+      </div>
+      <div class="syn-card">
+        <div class="syn-title"><span class="syn-dot" style="background:var(--inevitable)"></span>Inevitable contributes</div>
+        <ul class="syn-items">
+          <li>The physical body for all software projects</li>
+          <li>Nano-Matrix display = Kizie's AR presence</li>
+          <li>BCI = thought-based Friday control</li>
+          <li>Ambient power = always-on Paxly memories</li>
+          <li>Local compute = Grow agents on-device</li>
+        </ul>
+      </div>
+      <div class="syn-card">
+        <div class="syn-title"><span class="syn-dot" style="background:var(--kizie)"></span>Kizie contributes</div>
+        <ul class="syn-items">
+          <li>Emotional layer across the entire ecosystem</li>
+          <li>Face + mood detection feeding Friday context</li>
+          <li>Couple's emotional bridge inside Paxly</li>
+          <li>Human face for Grow's AI intelligence</li>
+          <li>AR companion presence via Inevitable</li>
+        </ul>
+      </div>
+      <div class="syn-card" style="grid-column:1/-1;">
+        <div class="syn-title"><span class="syn-dot" style="background:var(--paxly)"></span>Paxly contributes</div>
+        <ul class="syn-items">
+          <li>The most intimate human data — love, memories, moments</li>
+          <li>Relationship context making Friday smarter about what matters</li>
+          <li>Use case for Kizie's couple mode integration</li>
+          <li>Consumer product that funds and validates the ecosystem</li>
+          <li>Real-world proving ground for privacy-first architecture used across all projects</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-label">Explore Each World</div>
+    <h2 class="cta-title">Ab Deep Dive Karo</h2>
+    <p class="cta-sub">Har project ka apna poora blueprint hai — intent se lekar exact build plan tak. Choose karo.</p>
+    <div class="cta-links">
+      <a class="cta-btn" href="friday_features.html" style="color:var(--friday);border-color:rgba(0,200,255,0.25);">Friday →</a>
+      <a class="cta-btn" href="grow_index.html" style="color:var(--grow);border-color:rgba(157,127,255,0.25);">Grow →</a>
+      <a class="cta-btn" href="inevitable_index.html" style="color:var(--inevitable);border-color:rgba(139,109,255,0.25);">Inevitable →</a>
+      <a class="cta-btn" href="kizie_index.html" style="color:var(--kizie);border-color:rgba(0,212,170,0.25);">Kizie →</a>
+      <a class="cta-btn" href="paxly_index.html" style="color:var(--paxly);border-color:rgba(255,107,157,0.25);">Paxly →</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-brand">Shubh Katiyar — Project World</div>
+  <div class="footer-note">5 Projects · 10 Connections · 1 Ecosystem</div>
+</footer>
+
+</body>
+</html>

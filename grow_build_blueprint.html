@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grow — Build Blueprint</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Fraunces:ital,wght@0,300;0,600;0,700;1,300;1,600&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05050c;
+            --s1: #0c0c18;
+            --s2: #111120;
+            --s3: #181828;
+            --border: rgba(255, 255, 255, 0.06);
+            --border2: rgba(255, 255, 255, 0.11);
+            --text: #e4e2f5;
+            --muted: rgba(228, 226, 245, 0.42);
+            --hint: rgba(228, 226, 245, 0.18);
+            --purple: #9d7fff;
+            --purple-d: rgba(157, 127, 255, 0.1);
+            --teal: #00ddb0;
+            --teal-d: rgba(0, 221, 176, 0.08);
+            --amber: #ffc04a;
+            --amber-d: rgba(255, 192, 74, 0.08);
+            --blue: #60b4ff;
+            --blue-d: rgba(96, 180, 255, 0.08);
+            --coral: #ff7878;
+            --coral-d: rgba(255, 120, 120, 0.08);
+            --green: #5eed9c;
+            --green-d: rgba(94, 237, 156, 0.08);
+            --red: #ff5a5a;
+            --red-d: rgba(255, 90, 90, 0.08);
+            --pink: #ff80d5;
+            --pink-d: rgba(255, 128, 213, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(157, 127, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(157, 127, 255, 0.02) 1px, transparent 1px);
+            background-size: 52px 52px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            background: rgba(5, 5, 12, 0.88);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 36px;
+        }
+
+        .nav-brand {
+            font-family: 'Fraunces', serif;
+            font-size: 20px;
+            color: var(--purple);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-brand span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 2px;
+            border: 1px solid var(--border2);
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all .15s;
+            letter-spacing: .5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+            background: var(--s2);
+        }
+
+        .nav-links a.active {
+            color: var(--purple);
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 40px 60px;
+        }
+
+        .hero-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--purple);
+            border: 1px solid rgba(157, 127, 255, 0.2);
+            padding: 5px 16px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            animation: fu .5s ease both;
+        }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(52px, 8vw, 88px);
+            font-weight: 700;
+            letter-spacing: -3px;
+            line-height: 1;
+            margin-bottom: 10px;
+            animation: fu .5s .1s ease both;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            font-weight: 300;
+            color: var(--purple);
+        }
+
+        .hero-sub {
+            font-size: 15px;
+            color: var(--muted);
+            max-width: 520px;
+            line-height: 1.9;
+            margin-bottom: 36px;
+            animation: fu .5s .2s ease both;
+        }
+
+        .hero-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            animation: fu .5s .3s ease both;
+        }
+
+        .pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border2);
+            color: var(--muted);
+            letter-spacing: .5px;
+        }
+
+        .pill.p {
+            border-color: rgba(157, 127, 255, .3);
+            color: var(--purple);
+        }
+
+        .pill.t {
+            border-color: rgba(0, 221, 176, .3);
+            color: var(--teal);
+        }
+
+        .pill.a {
+            border-color: rgba(255, 192, 74, .3);
+            color: var(--amber);
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--hint);
+            font-size: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 2px;
+            animation: bob 2s ease-in-out infinite;
+        }
+
+        .scroll-cue::after {
+            content: '';
+            width: 1px;
+            height: 36px;
+            background: linear-gradient(to bottom, var(--hint), transparent);
+        }
+
+        /* DIVIDER */
+        .div {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--border2), transparent);
+        }
+
+        /* SECTION */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 72px 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .sec-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--purple);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            opacity: .7;
+        }
+
+        .sec-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(26px, 3.5vw, 40px);
+            font-weight: 600;
+            letter-spacing: -1px;
+            margin-bottom: 14px;
+            line-height: 1.15;
+        }
+
+        .sec-desc {
+            color: var(--muted);
+            font-size: 14px;
+            max-width: 580px;
+            line-height: 1.85;
+            margin-bottom: 44px;
+        }
+
+        /* OVERVIEW CARDS */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 48px;
+        }
+
+        .ov-card {
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .ov-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border2);
+        }
+
+        .ov-icon {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .ov-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .ov-desc {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .ov-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 28px;
+            color: var(--purple);
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        /* PHASE TABS */
+        .phase-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .ptab {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 8px 18px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            cursor: pointer;
+            transition: all .15s;
+            letter-spacing: .5px;
+        }
+
+        .ptab.active {
+            background: var(--purple-d);
+            border-color: rgba(157, 127, 255, .4);
+            color: var(--purple);
+        }
+
+        .ptab:hover:not(.active) {
+            border-color: var(--border2);
+            color: var(--text);
+        }
+
+        .phase-content {
+            display: none;
+        }
+
+        .phase-content.active {
+            display: block;
+        }
+
+        /* BUILD CARDS */
+        .build-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 14px;
+        }
+
+        .build-card {
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .build-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .bc-head {
+            padding: 18px 20px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .bc-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            opacity: .6;
+        }
+
+        .bc-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .bc-sub {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .bc-body {
+            padding: 14px 20px;
+        }
+
+        .bc-item {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .bc-item::before {
+            content: '→';
+            color: var(--purple);
+            flex-shrink: 0;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .bc-footer {
+            padding: 10px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .bc-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            letter-spacing: .5px;
+        }
+
+        /* ENGINEERS */
+        .eng-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .eng-card {
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .eng-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border2);
+        }
+
+        .eng-role {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .eng-type {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            opacity: .5;
+        }
+
+        .eng-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .eng-skill {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px solid var(--border2);
+            color: var(--muted);
+        }
+
+        .eng-phase {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .eng-priority {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            padding-left: 48px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            bottom: 20px;
+            width: 1px;
+            background: linear-gradient(to bottom, var(--purple), rgba(157, 127, 255, .1));
+        }
+
+        .tl-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .tl-dot {
+            position: absolute;
+            left: -38px;
+            top: 4px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--s1);
+            border: 1px solid var(--border2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            z-index: 1;
+        }
+
+        .tl-phase {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .tl-title {
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .tl-duration {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 14px;
+            letter-spacing: .5px;
+        }
+
+        .tl-tasks {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 8px;
+        }
+
+        .tl-task {
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .tl-task strong {
+            color: var(--text);
+            display: block;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .tl-deliverable {
+            margin-top: 12px;
+            background: var(--s2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .tl-deliverable strong {
+            color: var(--green);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* STACK TABLE */
+        .stack-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .stack-table th {
+            background: var(--s2);
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 1.5px;
+            color: var(--muted);
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stack-table td {
+            padding: 13px 16px;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .stack-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .stack-table tr:hover td {
+            background: rgba(157, 127, 255, .03);
+        }
+
+        .st-tech {
+            font-weight: 600;
+        }
+
+        .st-why {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .st-phase {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 2px 7px;
+            border-radius: 4px;
+            letter-spacing: .5px;
+        }
+
+        /* COST TABLE */
+        .cost-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .cost-card {
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .cost-label {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .cost-amount {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .cost-note {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* CODE BLOCK */
+        .code-block {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            line-height: 1.8;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .c-purple {
+            color: var(--purple);
+        }
+
+        .c-teal {
+            color: var(--teal);
+        }
+
+        .c-amber {
+            color: var(--amber);
+        }
+
+        .c-green {
+            color: var(--green);
+        }
+
+        .c-muted {
+            color: var(--muted);
+        }
+
+        .c-coral {
+            color: var(--coral);
+        }
+
+        /* MODAL */
+        #overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .65);
+            backdrop-filter: blur(8px);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        #overlay.open {
+            display: flex;
+        }
+
+        #modal {
+            background: var(--s1);
+            border: 1px solid var(--border2);
+            border-radius: 18px;
+            width: 100%;
+            max-width: 580px;
+            max-height: 82vh;
+            overflow-y: auto;
+            animation: mi .2s ease;
+        }
+
+        @keyframes mi {
+            from {
+                opacity: 0;
+                transform: scale(.96) translateY(8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0)
+            }
+        }
+
+        .m-head {
+            padding: 26px 28px 18px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--s1);
+            border-radius: 18px 18px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .m-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            opacity: .6;
+        }
+
+        .m-title {
+            font-family: 'Fraunces', serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .m-sub {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .m-close {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--s2);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+            transition: all .15s;
+        }
+
+        .m-close:hover {
+            color: var(--text);
+        }
+
+        .m-body {
+            padding: 22px 28px 28px;
+        }
+
+        .m-section {
+            margin-bottom: 22px;
+        }
+
+        .m-stitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 7px;
+            margin-bottom: 12px;
+        }
+
+        .m-point {
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            margin-bottom: 9px;
+        }
+
+        .m-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+
+        .m-text {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .m-text strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .m-code {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--teal);
+            line-height: 1.7;
+            margin-top: 8px;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fu {
+            from {
+                opacity: 0;
+                transform: translateY(16px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes bob {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0)
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(7px)
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .55s ease, transform .55s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-brand">Grow <span>BUILD BLUEPRINT</span></div>
+        <ul class="nav-links">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#phases">Phases</a></li>
+            <li><a href="#engineers">Team</a></li>
+            <li><a href="#timeline">Timeline</a></li>
+            <li><a href="#stack">Stack</a></li>
+            <li><a href="#cost">Cost</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-eyebrow">Build Blueprint — Full System</div>
+        <h1>Grow <em>ko</em><br>kaise banayenge</h1>
+        <p class="hero-sub">Concept se production tak — kaun banayega, kya lagega, kitna time, kitna paisa. Poora
+            roadmap ek jagah.</p>
+        <div class="hero-pills">
+            <span class="pill p">Phase 1–4</span>
+            <span class="pill t">Open Source Stack</span>
+            <span class="pill a">RTX 3050 Ready</span>
+            <span class="pill">~18 Months</span>
+            <span class="pill">5 Engineer Roles</span>
+            <span class="pill p">Zero External API</span>
+        </div>
+        <div class="scroll-cue">scroll</div>
+    </div>
+
+    <div class="div"></div>
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="reveal">
+        <div class="sec-label">00 — Overview</div>
+        <h2 class="sec-title">Ek nazar mein poora build</h2>
+        <p class="sec-desc">Grow ek multi-phase project hai — pehle ek field perfectly banao, phir scale karo. Har phase
+            apna deliverable deta hai.</p>
+
+        <div class="overview-grid">
+            <div class="ov-card" onclick="openM('ov-phases')">
+                <span class="ov-num">4</span>
+                <div class="ov-title">Phases</div>
+                <div class="ov-desc">Foundation → Coding Field → Multi-Field → Platform</div>
+            </div>
+            <div class="ov-card" onclick="openM('ov-team')">
+                <span class="ov-num" style="color:var(--teal)">5</span>
+                <div class="ov-title">Engineer Roles</div>
+                <div class="ov-desc">ML, Backend, Frontend, DevOps, Prompt Engineer</div>
+            </div>
+            <div class="ov-card" onclick="openM('ov-time')">
+                <span class="ov-num" style="color:var(--amber)">18</span>
+                <div class="ov-title">Months Total</div>
+                <div class="ov-desc">Phase 1 mein 8 hafton mein working prototype</div>
+            </div>
+            <div class="ov-card" onclick="openM('ov-models')">
+                <span class="ov-num" style="color:var(--coral)">3</span>
+                <div class="ov-title">LLM Options</div>
+                <div class="ov-desc">Phi-3, Gemma, LLaMA — sab RTX 3050 compatible</div>
+            </div>
+            <div class="ov-card" onclick="openM('ov-api')">
+                <span class="ov-num" style="color:var(--green)">0</span>
+                <div class="ov-title">External APIs</div>
+                <div class="ov-desc">100% local, 100% independent, 100% Indian</div>
+            </div>
+            <div class="ov-card" onclick="openM('ov-fields')">
+                <span class="ov-num" style="color:var(--pink)">∞</span>
+                <div class="ov-title">Fields Possible</div>
+                <div class="ov-desc">Coding → Medical → Legal → Research → aur bhi</div>
+            </div>
+        </div>
+
+        <!-- Build flow summary -->
+        <div class="code-block"><span class="c-muted"># Grow Build — High Level Flow</span>
+
+            <span class="c-purple">Phase 1</span> → Foundation Setup <span class="c-muted"># 2 months — Ollama + Boss AI
+                + basic pipeline</span>
+            <span class="c-teal">Phase 2</span> → Coding Field Complete <span class="c-muted"># 4 months — All 13 layers
+                working end-to-end</span>
+            <span class="c-amber">Phase 3</span> → Multi-Field Expansion <span class="c-muted"># 6 months — Research,
+                Writing, Medical fields</span>
+            <span class="c-green">Phase 4</span> → Platform + Fine-tuning <span class="c-muted"># 6 months — Indian
+                model, admin dashboard, scale</span>
+
+            <span class="c-muted"># Stack:</span>
+            Python 3.11 + FastAPI + asyncio <span class="c-muted"># Backend</span>
+            Ollama + Phi-3 / LLaMA 3.2 <span class="c-muted"># Local LLM</span>
+            React + Vite + WebSocket <span class="c-muted"># Frontend</span>
+            SQLite → PostgreSQL (Phase 3) <span class="c-muted"># Database</span>
+            RTX 3050 → Multi-GPU (Phase 3+) <span class="c-muted"># Hardware</span>
+        </div>
+    </section>
+
+    <div class="div"></div>
+
+    <!-- PHASES -->
+    <section id="phases" class="reveal">
+        <div class="sec-label">01 — Build Phases</div>
+        <h2 class="sec-title">Har phase kya banata hai</h2>
+        <p class="sec-desc">Click karo har phase tab pe — us phase mein kya kya banana hai, kaun banayega, kya
+            challenges hain sab dekho.</p>
+
+        <div class="phase-tabs">
+            <div class="ptab active" onclick="showPhase('p1',this)">Phase 1 — Foundation</div>
+            <div class="ptab" onclick="showPhase('p2',this)">Phase 2 — Coding Field</div>
+            <div class="ptab" onclick="showPhase('p3',this)">Phase 3 — Multi Field</div>
+            <div class="ptab" onclick="showPhase('p4',this)">Phase 4 — Platform</div>
+        </div>
+
+        <!-- PHASE 1 -->
+        <div class="phase-content active" id="p1">
+            <div class="build-grid">
+                <div class="build-card" onclick="openM('p1-ollama')" style="border-color:rgba(157,127,255,.15)">
+                    <div class="bc-head">
+                        <div class="bc-tag" style="color:var(--purple)">Step 1.1</div>
+                        <div class="bc-title" style="color:var(--purple)">Ollama + Model Setup</div>
+                        <div class="bc-sub">Local LLM environment ready karo</div>
+                    </div>
+                    <div class="bc-body">
+                        <div class="bc-item">Ollama install karo — Linux/Windows/Mac</div>
+                        <div class="bc-item">Phi-3 Mini download — ollama pull phi3</div>
+                        <div class="bc-item">Test karo — curl localhost:11434</div>
+                        <div class="bc-item">RTX 3050 GPU detection verify karo</div>
+                    </div>
+                    <div class="bc-footer">
+                        <span class="bc-badge" style="background:var(--purple-d);color:var(--purple)">1 din</span>
+                        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">1 engineer</span>
+                    </div>
+                </div>
+
+                <div class="build-card" onclick="openM('p1-boss')" style="border-color:rgba(157,127,255,.15)">
+                    <div class="bc-head">
+                        <div class="bc-tag" style="color:var(--purple)">Step 1.2</div>
+                        <div class="bc-title" style="color:var(--purple)">Boss AI — Basic Version</div>
+                        <div class="bc-sub">User se baat karne wala first AI</div>
+                    </div>
+                    <div class="bc-body">
+                        <div class="bc-item">boss.py — Ollama se connected</div>
+                        <div class="bc-item">Basic system prompt — task samjho, route karo</div>
+                        <div class="bc-item">FastAPI /chat endpoint</div>
+                        <div class="bc-item">Simple test: "hello" → response</div>
+                    </div>
+                    <div class="bc-footer">
+                        <span class="bc-badge" style="background:var(--purple-d);color:var(--purple)">3 din</span>
+                        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">Backend Eng</span>
+                    </div>
+                </div>
+
+                <div class="build-card" onclick="openM('p1-config')" style="border-color:rgba(157,127,255,.15)">
+                    <div class="bc-head">
+                        <div class="bc-tag" style="color:var(--purple)">Step 1.3</div>
+                        <div class="bc-title" style="color:var(--purple)">Config + Prompts System</div>
+                        <div class="bc-sub">Sab prompts centralized</div>
+                    </div>
+                    <div class="bc-body">
+                        <div class="bc-item">config/settings.py — env vars</div>
+                        <div class="bc-item">config/prompts.py — har AI ka system prompt</div>
+                        <div class="bc-item">config/fields.json — field registry</div>
+                        <div class="bc-item">.env.example — OLLAMA_URL, MODEL_NAME</div>
+                    </div>
+                    <div class="bc-footer">
+                        <span class="bc-badge" style="background:var(--purple-d);color:var(--purple)">2 din</span>
+                        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">Prompt Eng</span>
+                    </div>
+                </div>
+
+                <div class="build-card" onclick="openM('p1-ui')" style="border-color:rgba(157,127,255,.15)">
+                    <div class="bc-head">
+                        <div class="bc-tag" style="color:var(--purple)">Step 1.4</div>
+                        <div class="bc-title" style="color:var(--purple)">Basic Chat UI</div>
+                        <div class="bc-sub">Test karne ke liye minimal interface</div>
+                    </div>
+                    <div class="bc-body">
+                        <div class="bc-item">Simple HTML/CSS chat interface</div>
+                        <div class="bc-item">WebSocket connection to FastAPI</div>
+                        <div class="bc-item">Send message → receive response</div>
+                        <div class="bc-item">Phase 1 ke liye yahi kaafi hai</div>
+                    </div>
+                    <div class="bc-footer">
+                        <span class="bc-badge" style="background:var(--purple-d);color:var(--purple)">2 din</span>
+                        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">Frontend Eng</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tl-deliverable" style="margin-top:20px">
+                <strong>Phase 1 Deliverable</strong>
+                Boss AI chal raha hai, Ollama se connected, basic chat UI se baat kar sakte hain. Pipeline ka foundation
+                ready.
+            </div>
+        </div>
+
+        <!-- PHASE 2 -->
+        <div class="phase-content" id="p2">
+            <div class="build-grid">
+                <div class="build-card" onclick="openM('p2-coordinator')" style="border-color:rgba(0,221,176,.15)">
+                    <div class="bc-head">
+                        <div class="bc-tag" style="color:var(--teal)">Step 2.1</div>
+                        <div class="bc-title" style="color:var(--teal)">Field Coordinator AI</div>
+                        <div class="bc-sub">Task split + field routing logic</div>
+                    </div>
+                    <div class="bc-body">
+                        <div class="bc-item">coordinator.py — JSON output: {field: subtask}</div>
+                        <div class="bc-item">Field detection — coding keywords detect</div>
+                        <div class="bc-item">Unknown field → admin notify trigger</div>
+                        <div class="bc-item">Unit test: task → correct field split</div>
+                    </div>
+                    <div class="bc-footer">
+                        <span class="bc-badge" style="background:var(--teal-d);color:var(--teal)">1 hafta</span>
+                        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">Backend + Prompt</span>
+                    </div>
+                </div>
+
+                <div class="build-card" onclick="openM('p2-specialists')" style="border-color:rgba(0,221,176,.15)">
+                    <div class="bc-head">
+                        <div class="bc-tag" style="color:var(--teal)">Step 2.2</div>
+                        <div class="bc-title" style="color:var(--teal)">12 Sub-Specialists</div>
+                        <div class="bc-sub">4 fields × 3 specialists each</div>
+                    </div>
+                    <div class="bc-body">
+                        <div class="bc-item">12 Python files — har ek alag system prompt</div>
+                        <div class="bc-item">base_specialist.py — shared Ollama caller</div>
+                        <div class="bc-item">asyncio.gather — sab 12 parallel test</div>
+                        <div class="bc-item">Prompt engineering — isolation ensure karo</div>
+                    </div>
+                    <div class="bc-footer">
+                        <span class="bc-badge" style="background:var(--teal-d);color:var(--teal)">2 hafta</span>
+                        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">Prompt Eng (main)</span>
+                    </div>
+                </div>
+
+                <div class="build-card" onclick="openM('p2-manager')" style="border-color:rgba(0,221,176,.15)">
+                    <div class="bc-head">
+                        <div class="bc-tag" style="color:var(--teal)">Step 2.3</div>
+                        <div class="bc-title" style="color:var(--teal)">Field Managers + Extractor</div>
+                        <div class="bc-sub">Best parts merge karna</div>
+                    </div>
+                    <div class="bc-body">
+                        <div class="bc-item">manager.py — 3 outputs → 1 best merged</div>
+                        <div class="bc-item">extractor.py — 4 field bests → structured</div>
+                        <div class="bc-item">Scoring logic — accuracy, completeness</div>
+                        <div class="bc-item">Test: Manager actually best nikalta hai?</div>
+                    </div>
+                    <div class="bc-footer">
+                        <span class="bc-badge" style="background:var(--teal-d);color:var(--teal)">1 hafta</span>
+                        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">Backend + ML</span>
+                    </div>
+                </div>
+
+                <div class="build-card" onclick="openM('p2-tester')" style="border-color:rgba(0,221,176,.15)">
+                    <div class="bc-head">
+                        <div class="bc-tag" style="color:var(--teal)">Step 2.4</div>
+                        <div class="bc-title" style="color:var(--teal)">Tester + Bug Fixer Loop</div>
+                        <div class="bc-sub">Quality gate with self-check</div>
+                    </div>
+                    <div class="bc-body">
+                        <div class="bc-item">tester.py — pass/fail + issues list</div>
+                        <div class="bc-item">bug_fixer.py — fix → self-check → Tester</div>
+                        <div class="bc-item">MAX_LOOPS = 3 — infinite loop protection</div>
+                        <div class="bc-item">Test: Bug actually fix hota hai?</div>
+                    </div>
+                    <div class="bc-footer">
+                        <span class="bc-badge" style="background:var(--teal-d);color:var(--teal)">1 hafta</span>
+                        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">Backend + Prompt</span>
+                    </div>
+                </div>
+
+                <div class="build-card" onclick="openM('p2-combiner')" style="border-color:rgba(0,221,176,.15)">
+                    <div class="bc-head">
+                        <div class="bc-tag" style="color:var(--teal)">Step 2.5</div>
+                        <div class="bc-title" style="color:var(--teal)">Combiner + Integration Fix</div>
+                        <div class="bc-sub">Sab fields ek project</div>
+                    </div>
+                    <div class="bc-body">
+                        <div class="bc-item">combiner.py — 4 fields → 1 project</div>
+                        <div class="bc-item">3-4 integration fixers parallel</div>
+                        <div class="bc-item">final_check.py — end-to-end approval</div>
+                        <div class="bc-item">Full test: "Instagram clone" → complete output</div>
+                    </div>
+                    <div class="bc-footer">
+                        <span class="bc-badge" style="background:var(--teal-d);color:var(--teal)">1 hafta</span>
+                        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">Backend + ML</span>
+                    </div>
+                </div>
+
+                <div class="build-card" onclick="openM('p2-e2e')" style="border-color:rgba(0,221,176,.15)">
+                    <div class="bc-head">
+                        <div class="bc-tag" style="color:var(--teal)">Step 2.6</div>
+                        <div class="bc-title" style="color:var(--teal)">E2E Test + Polish</div>
+                        <div class="bc-sub">Poori pipeline ek saath</div>
+                    </div>
+                    <div class="bc-body">
+                        <div class="bc-item">10 real coding tasks test karo</div>
+                        <div class="bc-item">Speed measure: parallel vs sequential</div>
+                        <div class="bc-item">Error rate measure karo</div>
+                        <div class="bc-item">Better UI — proper chat interface</div>
+                    </div>
+                    <div class="bc-footer">
+                        <span class="bc-badge" style="background:var(--teal-d);color:var(--teal)">2 hafta</span>
+                        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">Full Team</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tl-deliverable" style="margin-top:20px">
+                <strong>Phase 2 Deliverable</strong>
+                Coding field poora working — user "app banao" bole to Boss AI se lekar final code tak sab kuch
+                automatically hota hai. 13 layers end-to-end.
+            </div>
+        </div>
+
+        <!-- PHASE 3 -->
+        <div class="phase-content" id="p3">
+            <div class="build-grid">
+                <div class="build-card" onclick="openM('p3-multifield')" style="border-color:rgba(255,192,74,.15)">
+                    <div class="bc-head">
+                        <div class="bc-tag" style="color:var(--amber)">Step 3.1</div>
+                        <div class="bc-title" style="color:var(--amber)">Multi-Field Architecture</div>
+                        <div class="bc-sub">Coding ke baad naye fields add karo</div>
+                    </div>
+                    <div class="bc-body">
+                        <div class="bc-item">Research field — paper reader, data analyzer, fact checker</div>
+                        <div class="bc-item">Writing field — grammar, style, structure, SEO</div>
+                        <div class="bc-item">Field Registry properly implement karo — fields.json dynamic</div>
+                        <div class="bc-item">Admin dashboard — new field add karna easy ho</div>
+                    </div>
+                    <div class="bc-footer">
+                        <span class="bc-badge" style="background:var(--amber-d);color:var(--amber)">6 hafta</span>
+                        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">Prompt Eng (main)</span>
+                    </div>
+                </div>
+                <div class="build-card" onclick="openM('p3-db')" style="border-color:rgba(255,192,74,.15)">
+                    <div class="bc-head">
+                        <div class="bc-tag" style="color:var(--amber)">Step 3.2</div>
+                        <div class="bc-title" style="color:var(--amber)">PostgreSQL + Memory</div>
+                        <div class="bc-sub">SQLite se upgrade, conversation memory</div>
+                    </div>
+                    <div class="bc-body">
+                        <div class="bc-item">PostgreSQL — production database</div>
+                        <div class="bc-item">Conversation history store karo</div>
+                        <div class="bc-item">User preferences, past tasks</div>
+                        <div class="bc-item">Vector store — context retrieval (RAG)</div>
+                    </div>
+                    <div class="bc-footer">
+                        <span class="bc-badge" style="background:var(--amber-d);color:var(--amber)">3 hafta</span>
+                        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">Backend + ML</span>
+                    </div>
+                </div>
+                <div class="build-card" onclick="openM('p3-gpu')" style="border-color:rgba(255,192,74,.15)">
+                    <div class="bc-head">
+                        <div class="bc-tag" style="color:var(--amber)">Step 3.3</div>
+                        <div class="bc-title" style="color:var(--amber)">GPU Upgrade Planning</div>
+                        <div class="bc-sub">RTX 3050 se aage</div>
+                    </div>
+                    <div class="bc-body">
+                        <div class="bc-item">Multi-user support ke liye zyada VRAM chahiye</div>
+                        <div class="bc-item">RTX 3090 24GB — LLaMA 3.1 8B properly chalega</div>
+                        <div class="bc-item">Ya cloud GPU — Lambda Labs, RunPod (Indian servers prefer)</div>
+                        <div class="bc-item">Load balancing — multiple Ollama instances</div>
+                    </div>
+                    <div class="bc-footer">
+                        <span class="bc-badge" style="background:var(--amber-d);color:var(--amber)">Planning</span>
+                        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">DevOps</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tl-deliverable" style="margin-top:20px">
+                <strong>Phase 3 Deliverable</strong>
+                3+ fields working — Coding, Research, Writing. Real users test kar sakte hain. Admin dashboard se naya
+                field add karna possible.
+            </div>
+        </div>
+
+        <!-- PHASE 4 -->
+        <div class="phase-content" id="p4">
+            <div class="build-grid">
+                <div class="build-card" onclick="openM('p4-finetune')" style="border-color:rgba(94,237,156,.15)">
+                    <div class="bc-head">
+                        <div class="bc-tag" style="color:var(--green)">Step 4.1</div>
+                        <div class="bc-title" style="color:var(--green)">Indian Model Fine-tuning</div>
+                        <div class="bc-sub">LLaMA pe Indian data se train</div>
+                    </div>
+                    <div class="bc-body">
+                        <div class="bc-item">Hindi + regional language dataset collect karo</div>
+                        <div class="bc-item">LLaMA 3.1 8B base model fine-tune karo</div>
+                        <div class="bc-item">LoRA/QLoRA — efficient fine-tuning (less GPU)</div>
+                        <div class="bc-item">Indian context — jugaad solutions, local business</div>
+                    </div>
+                    <div class="bc-footer">
+                        <span class="bc-badge" style="background:var(--green-d);color:var(--green)">3 month</span>
+                        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">ML Engineer (main)</span>
+                    </div>
+                </div>
+                <div class="build-card" onclick="openM('p4-platform')" style="border-color:rgba(94,237,156,.15)">
+                    <div class="bc-head">
+                        <div class="bc-tag" style="color:var(--green)">Step 4.2</div>
+                        <div class="bc-title" style="color:var(--green)">Platform + Admin OS</div>
+                        <div class="bc-sub">Grow ek platform bane</div>
+                    </div>
+                    <div class="bc-body">
+                        <div class="bc-item">Admin dashboard — fields manage karo, stats dekho</div>
+                        <div class="bc-item">Specialist marketplace — custom specialists add</div>
+                        <div class="bc-item">API expose karo — doosre developers use kar sakein</div>
+                        <div class="bc-item">Usage analytics — kaunsa field most used</div>
+                    </div>
+                    <div class="bc-footer">
+                        <span class="bc-badge" style="background:var(--green-d);color:var(--green)">3 month</span>
+                        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">Full Team</span>
+                    </div>
+                </div>
+                <div class="build-card" onclick="openM('p4-scale')" style="border-color:rgba(94,237,156,.15)">
+                    <div class="bc-head">
+                        <div class="bc-tag" style="color:var(--green)">Step 4.3</div>
+                        <div class="bc-title" style="color:var(--green)">Scale + Indian Data Centers</div>
+                        <div class="bc-sub">CDAC, Jio, Tata Cloud</div>
+                    </div>
+                    <div class="bc-body">
+                        <div class="bc-item">CDAC Pune/Noida — government partnership explore karo</div>
+                        <div class="bc-item">DPDP Act compliance — Indian data India mein</div>
+                        <div class="bc-item">Multi-region — North + South India servers</div>
+                        <div class="bc-item">WhatsApp integration — India ka biggest channel</div>
+                    </div>
+                    <div class="bc-footer">
+                        <span class="bc-badge" style="background:var(--green-d);color:var(--green)">Ongoing</span>
+                        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">DevOps + Business</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tl-deliverable" style="margin-top:20px">
+                <strong>Phase 4 Deliverable</strong>
+                Grow ek proper platform hai — Indian model, Indian servers, multiple fields, admin dashboard, API
+                available. Ye truly independent Indian AI OS hai.
+            </div>
+        </div>
+    </section>
+
+    <div class="div"></div>
+
+    <!-- ENGINEERS -->
+    <section id="engineers" class="reveal">
+        <div class="sec-label">02 — Team Required</div>
+        <h2 class="sec-title">Kaun kaun chahiye</h2>
+        <p class="sec-desc">5 roles hain — Phase 1 mein ek ya do log sab kuch handle kar sakte hain, scale ke saath team
+            grow karni hogi.</p>
+
+        <div class="eng-grid">
+            <div class="eng-card" onclick="openM('eng-backend')">
+                <div class="eng-role" style="color:var(--purple)">Backend Engineer</div>
+                <div class="eng-type">Core Pipeline Builder</div>
+                <div class="eng-skills">
+                    <span class="eng-skill">Python 3.11</span>
+                    <span class="eng-skill">FastAPI</span>
+                    <span class="eng-skill">asyncio</span>
+                    <span class="eng-skill">httpx</span>
+                    <span class="eng-skill">WebSocket</span>
+                </div>
+                <div class="eng-phase">Kya banayega: boss.py, coordinator.py, manager.py, tester.py, bug_fixer.py,
+                    combiner.py, final_check.py — poori pipeline</div>
+                <span class="eng-priority" style="background:var(--purple-d);color:var(--purple)">CRITICAL — Phase 1 se
+                    chahiye</span>
+            </div>
+
+            <div class="eng-card" onclick="openM('eng-prompt')">
+                <div class="eng-role" style="color:var(--teal)">Prompt Engineer</div>
+                <div class="eng-type">AI Specialist Designer</div>
+                <div class="eng-skills">
+                    <span class="eng-skill">LLM Prompting</span>
+                    <span class="eng-skill">System Prompts</span>
+                    <span class="eng-skill">Ollama</span>
+                    <span class="eng-skill">Python basics</span>
+                </div>
+                <div class="eng-phase">Kya karega: Har AI ka system prompt design + test. Boss AI, Coordinator, 12
+                    specialists, Manager, Tester, Bug Fixer — sab ke prompts. Ye Grow ki "soul" hai.</div>
+                <span class="eng-priority" style="background:var(--teal-d);color:var(--teal)">CRITICAL — Phase 1 se
+                    chahiye</span>
+            </div>
+
+            <div class="eng-card" onclick="openM('eng-ml')">
+                <div class="eng-role" style="color:var(--amber)">ML Engineer</div>
+                <div class="eng-type">Model + Fine-tuning</div>
+                <div class="eng-skills">
+                    <span class="eng-skill">PyTorch</span>
+                    <span class="eng-skill">Transformers</span>
+                    <span class="eng-skill">LoRA/QLoRA</span>
+                    <span class="eng-skill">Ollama</span>
+                    <span class="eng-skill">CUDA</span>
+                </div>
+                <div class="eng-phase">Kya karega: Model selection, GPU optimization, Phase 4 mein Indian fine-tuning.
+                    RTX 3050 pe max performance nikalna.</div>
+                <span class="eng-priority" style="background:var(--amber-d);color:var(--amber)">Phase 2 se
+                    chahiye</span>
+            </div>
+
+            <div class="eng-card" onclick="openM('eng-frontend')">
+                <div class="eng-role" style="color:var(--blue)">Frontend Engineer</div>
+                <div class="eng-type">UI + Admin Dashboard</div>
+                <div class="eng-skills">
+                    <span class="eng-skill">React</span>
+                    <span class="eng-skill">Vite</span>
+                    <span class="eng-skill">WebSocket</span>
+                    <span class="eng-skill">CSS</span>
+                    <span class="eng-skill">TypeScript</span>
+                </div>
+                <div class="eng-phase">Kya banayega: Chat UI, admin dashboard, specialist management interface,
+                    analytics dashboard — Grow ka visual layer sab.</div>
+                <span class="eng-priority" style="background:var(--blue-d);color:var(--blue)">Phase 2 se chahiye</span>
+            </div>
+
+            <div class="eng-card" onclick="openM('eng-devops')">
+                <div class="eng-role" style="color:var(--coral)">DevOps Engineer</div>
+                <div class="eng-type">Infrastructure + Scale</div>
+                <div class="eng-skills">
+                    <span class="eng-skill">Docker</span>
+                    <span class="eng-skill">Linux</span>
+                    <span class="eng-skill">Nginx</span>
+                    <span class="eng-skill">GitHub CI/CD</span>
+                    <span class="eng-skill">Monitoring</span>
+                </div>
+                <div class="eng-phase">Kya karega: Server setup, Docker containers, deployment pipeline, monitoring,
+                    scale ke liye infrastructure. Phase 3 mein Indian data center setup.</div>
+                <span class="eng-priority" style="background:var(--coral-d);color:var(--coral)">Phase 3 se
+                    chahiye</span>
+            </div>
+        </div>
+
+        <div
+            style="margin-top:28px;background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:22px;">
+            <div class="sec-label" style="margin-bottom:10px">Phase-wise Team Size</div>
+            <div class="code-block" style="background:var(--bg)"><span class="c-purple">Phase 1</span> (0–2 months):
+                <span class="c-teal">1–2 log</span> → Tu + ek Backend/Prompt hybrid engineer
+                <span class="c-teal">Phase 2</span> (2–6 months): <span class="c-teal">2–3 log</span> → + ML Engineer
+                part-time
+                <span class="c-amber">Phase 3</span> (6–12 months): <span class="c-amber">3–4 log</span> → + Frontend
+                Engineer full-time
+                <span class="c-green">Phase 4</span> (12–18 months):<span class="c-green">4–6 log</span> → + DevOps +
+                Business Dev
+
+                <span class="c-muted"># Phase 1 reality check:</span>
+                <span class="c-muted"># Agar tu Python jaanta hai —</span>
+                <span class="c-muted"># Backend Engineer + Prompt Engineer ka kaam</span>
+                <span class="c-muted"># akela bhi kar sakta hai Phase 1 mein.</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="div"></div>
+
+    <!-- TIMELINE -->
+    <section id="timeline" class="reveal">
+        <div class="sec-label">03 — Timeline</div>
+        <h2 class="sec-title">18 months ka plan</h2>
+        <p class="sec-desc">Realistic timeline — har phase mein ek clear deliverable hai jo actually kaam karta hai.</p>
+
+        <div class="timeline">
+            <div class="tl-item">
+                <div class="tl-dot" style="color:var(--purple);border-color:rgba(157,127,255,.3)">P1</div>
+                <div>
+                    <div class="tl-phase">Phase 1 — Foundation</div>
+                    <div class="tl-title" style="color:var(--purple)">0 se 2 Months</div>
+                    <div class="tl-duration">~8 hafta · 1–2 engineers</div>
+                    <div class="tl-tasks">
+                        <div class="tl-task"><strong>Week 1</strong>Ollama install, Phi-3 test, env setup</div>
+                        <div class="tl-task"><strong>Week 2</strong>Boss AI basic, FastAPI /chat endpoint</div>
+                        <div class="tl-task"><strong>Week 3</strong>config/prompts.py — sab prompts define</div>
+                        <div class="tl-task"><strong>Week 4</strong>Simple chat UI, WebSocket connection</div>
+                        <div class="tl-task"><strong>Week 5–6</strong>Integration test, bug fixes, polish</div>
+                        <div class="tl-task"><strong>Week 7–8</strong>Documentation, next phase planning</div>
+                    </div>
+                    <div class="tl-deliverable">
+                        <strong>Milestone</strong>
+                        Locally Boss AI se baat kar sakte hain. Pipeline ka skeleton ready. Kisi ko bhi demo de sakte
+                        hain.
+                    </div>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot" style="color:var(--teal);border-color:rgba(0,221,176,.3)">P2</div>
+                <div>
+                    <div class="tl-phase">Phase 2 — Coding Field</div>
+                    <div class="tl-title" style="color:var(--teal)">2 se 6 Months</div>
+                    <div class="tl-duration">~16 hafta · 2–3 engineers</div>
+                    <div class="tl-tasks">
+                        <div class="tl-task"><strong>Month 3</strong>Coordinator + 12 specialists build</div>
+                        <div class="tl-task"><strong>Month 3.5</strong>asyncio parallel execution verify</div>
+                        <div class="tl-task"><strong>Month 4</strong>Field Managers + Extractor</div>
+                        <div class="tl-task"><strong>Month 4.5</strong>Tester + Bug Fixer loop</div>
+                        <div class="tl-task"><strong>Month 5</strong>Combiner + Integration fixers</div>
+                        <div class="tl-task"><strong>Month 5.5</strong>Final Check + full pipeline</div>
+                        <div class="tl-task"><strong>Month 6</strong>E2E testing with real tasks</div>
+                        <div class="tl-task"><strong>Month 6</strong>Better UI, performance tuning</div>
+                    </div>
+                    <div class="tl-deliverable">
+                        <strong>Milestone</strong>
+                        "Instagram clone banao" → complete working code automatically generate hota hai. Full 13-layer
+                        pipeline live.
+                    </div>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot" style="color:var(--amber);border-color:rgba(255,192,74,.3)">P3</div>
+                <div>
+                    <div class="tl-phase">Phase 3 — Multi-Field</div>
+                    <div class="tl-title" style="color:var(--amber)">6 se 12 Months</div>
+                    <div class="tl-duration">~24 hafta · 3–4 engineers</div>
+                    <div class="tl-tasks">
+                        <div class="tl-task"><strong>Month 7–8</strong>Research field specialists</div>
+                        <div class="tl-task"><strong>Month 8–9</strong>Writing field specialists</div>
+                        <div class="tl-task"><strong>Month 9–10</strong>PostgreSQL + RAG memory</div>
+                        <div class="tl-task"><strong>Month 10–11</strong>Admin dashboard</div>
+                        <div class="tl-task"><strong>Month 11–12</strong>GPU upgrade + scaling</div>
+                    </div>
+                    <div class="tl-deliverable">
+                        <strong>Milestone</strong>
+                        3+ fields working. Real beta users. Admin se naya field add karna possible. Grow publicly
+                        shareable.
+                    </div>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot" style="color:var(--green);border-color:rgba(94,237,156,.3)">P4</div>
+                <div>
+                    <div class="tl-phase">Phase 4 — Platform</div>
+                    <div class="tl-title" style="color:var(--green)">12 se 18 Months</div>
+                    <div class="tl-duration">~24 hafta · 4–6 engineers</div>
+                    <div class="tl-tasks">
+                        <div class="tl-task"><strong>Month 13–15</strong>Indian model fine-tuning (LoRA)</div>
+                        <div class="tl-task"><strong>Month 14–16</strong>Platform API expose karo</div>
+                        <div class="tl-task"><strong>Month 15–17</strong>CDAC / Indian DC partnership</div>
+                        <div class="tl-task"><strong>Month 16–18</strong>WhatsApp integration</div>
+                        <div class="tl-task"><strong>Month 18</strong>Public launch — Beta</div>
+                    </div>
+                    <div class="tl-deliverable">
+                        <strong>Milestone</strong>
+                        Grow.ai live — Indian model, Indian servers, multiple fields. Truly India ka apna AI OS.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="div"></div>
+
+    <!-- TECH STACK -->
+    <section id="stack" class="reveal">
+        <div class="sec-label">04 — Tech Stack</div>
+        <h2 class="sec-title">Kya kya lagega — detail mein</h2>
+        <p class="sec-desc">Har tool, library, aur technology — kyun choose ki, kab use hogi, alternative kya hai.</p>
+
+        <table class="stack-table">
+            <thead>
+                <tr>
+                    <th>Technology</th>
+                    <th>Kyun</th>
+                    <th>Kab se</th>
+                    <th>Alternative</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr onclick="openM('st-python')">
+                    <td>
+                        <div class="st-tech" style="color:var(--amber)">Python 3.11</div>
+                        <div style="font-size:11px;color:var(--muted)">Core language</div>
+                    </td>
+                    <td class="st-why">asyncio native, AI/ML ecosystem best, FastAPI Python-based, tu pehle se jaanta
+                        hai</td>
+                    <td><span class="st-phase" style="background:var(--amber-d);color:var(--amber)">Phase 1</span></td>
+                    <td style="font-size:12px;color:var(--muted)">Node.js (worse async for AI)</td>
+                </tr>
+                <tr onclick="openM('st-fastapi')">
+                    <td>
+                        <div class="st-tech" style="color:var(--teal)">FastAPI</div>
+                        <div style="font-size:11px;color:var(--muted)">HTTP + WS server</div>
+                    </td>
+                    <td class="st-why">Async natively, WebSocket built-in, auto docs, Paxly mein bhi use kiya hai</td>
+                    <td><span class="st-phase" style="background:var(--teal-d);color:var(--teal)">Phase 1</span></td>
+                    <td style="font-size:12px;color:var(--muted)">Flask (no async), Express (JS)</td>
+                </tr>
+                <tr onclick="openM('st-ollama')">
+                    <td>
+                        <div class="st-tech" style="color:var(--purple)">Ollama</div>
+                        <div style="font-size:11px;color:var(--muted)">Local LLM runner</div>
+                    </td>
+                    <td class="st-why">Ek command mein model download+run, localhost API, automatic GPU detection, free
+                    </td>
+                    <td><span class="st-phase" style="background:var(--purple-d);color:var(--purple)">Phase 1</span>
+                    </td>
+                    <td style="font-size:12px;color:var(--muted)">LM Studio, llama.cpp direct</td>
+                </tr>
+                <tr onclick="openM('st-phi3')">
+                    <td>
+                        <div class="st-tech" style="color:var(--blue)">Phi-3 Mini 3.8B</div>
+                        <div style="font-size:11px;color:var(--muted)">Phase 1-2 LLM</div>
+                    </td>
+                    <td class="st-why">RTX 3050 4GB pe fit, coding tasks pe strong, Microsoft backed, free</td>
+                    <td><span class="st-phase" style="background:var(--blue-d);color:var(--blue)">Phase 1</span></td>
+                    <td style="font-size:12px;color:var(--muted)">Gemma 2B, LLaMA 3.2 3B</td>
+                </tr>
+                <tr onclick="openM('st-asyncio')">
+                    <td>
+                        <div class="st-tech" style="color:var(--coral)">asyncio + httpx</div>
+                        <div style="font-size:11px;color:var(--muted)">Parallel execution</div>
+                    </td>
+                    <td class="st-why">asyncio.gather() se 12 specialists ek saath — ye Grow ki speed ka secret hai</td>
+                    <td><span class="st-phase" style="background:var(--coral-d);color:var(--coral)">Phase 2</span></td>
+                    <td style="font-size:12px;color:var(--muted)">Threading (worse), multiprocessing (overkill)</td>
+                </tr>
+                <tr onclick="openM('st-react')">
+                    <td>
+                        <div class="st-tech" style="color:var(--amber)">React + Vite</div>
+                        <div style="font-size:11px;color:var(--muted)">Frontend</div>
+                    </td>
+                    <td class="st-why">Fast dev, WebSocket easy, component reuse, admin dashboard Phase 4 mein bhi</td>
+                    <td><span class="st-phase" style="background:var(--amber-d);color:var(--amber)">Phase 2</span></td>
+                    <td style="font-size:12px;color:var(--muted)">Plain HTML (Phase 1 ke liye theek)</td>
+                </tr>
+                <tr onclick="openM('st-sqlite')">
+                    <td>
+                        <div class="st-tech" style="color:var(--green)">SQLite → PostgreSQL</div>
+                        <div style="font-size:11px;color:var(--muted)">Database</div>
+                    </td>
+                    <td class="st-why">SQLite — zero setup, Phase 1-2 ke liye perfect. PostgreSQL — Phase 3 mein
+                        production ready</td>
+                    <td><span class="st-phase" style="background:var(--green-d);color:var(--green)">Phase 1→3</span>
+                    </td>
+                    <td style="font-size:12px;color:var(--muted)">MongoDB (NoSQL, different tradeoffs)</td>
+                </tr>
+                <tr onclick="openM('st-docker')">
+                    <td>
+                        <div class="st-tech" style="color:var(--pink)">Docker</div>
+                        <div style="font-size:11px;color:var(--muted)">Containerization</div>
+                    </td>
+                    <td class="st-why">Grow + Ollama + DB sab ek docker-compose mein — ek command se sab start</td>
+                    <td><span class="st-phase" style="background:var(--pink-d);color:var(--pink)">Phase 3</span></td>
+                    <td style="font-size:12px;color:var(--muted)">Manual setup (Phase 1-2 ke liye ok)</td>
+                </tr>
+                <tr onclick="openM('st-lora')">
+                    <td>
+                        <div class="st-tech" style="color:var(--red)">LoRA / QLoRA</div>
+                        <div style="font-size:11px;color:var(--muted)">Fine-tuning</div>
+                    </td>
+                    <td class="st-why">Full fine-tuning bahut expensive — LoRA se sirf small adapter train karo, base
+                        model same</td>
+                    <td><span class="st-phase" style="background:var(--red-d);color:var(--red)">Phase 4</span></td>
+                    <td style="font-size:12px;color:var(--muted)">Full fine-tuning (needs A100 GPU)</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div class="div"></div>
+
+    <!-- COST -->
+    <section id="cost" class="reveal">
+        <div class="sec-label">05 — Cost Estimate</div>
+        <h2 class="sec-title">Kitna lagega</h2>
+        <p class="sec-desc">Realistic breakdown — Phase 1 actually zero cost hai agar hardware available hai.</p>
+
+        <div class="cost-grid">
+            <div class="cost-card">
+                <div class="cost-label">Phase 1 Hardware</div>
+                <div class="cost-amount" style="color:var(--green)">₹0</div>
+                <div class="cost-note">RTX 3050 laptop pehle se hai — koi naya hardware nahi</div>
+            </div>
+            <div class="cost-card">
+                <div class="cost-label">Phase 1 Software</div>
+                <div class="cost-amount" style="color:var(--green)">₹0</div>
+                <div class="cost-note">Python, Ollama, Phi-3, FastAPI — sab free/open source</div>
+            </div>
+            <div class="cost-card">
+                <div class="cost-label">Phase 2 Additional</div>
+                <div class="cost-amount" style="color:var(--teal)">₹0–500/mo</div>
+                <div class="cost-note">Optional: cloud backup, domain name, basic hosting</div>
+            </div>
+            <div class="cost-card">
+                <div class="cost-label">Phase 3 GPU Upgrade</div>
+                <div class="cost-amount" style="color:var(--amber)">₹80–150K</div>
+                <div class="cost-note">RTX 3090 24GB — ya RunPod/Lambda cloud GPU ₹2–5K/mo</div>
+            </div>
+            <div class="cost-card">
+                <div class="cost-label">Phase 4 Fine-tuning</div>
+                <div class="cost-amount" style="color:var(--amber)">₹20–50K</div>
+                <div class="cost-note">QLoRA training — cloud GPU rental, ek baar ka cost</div>
+            </div>
+            <div class="cost-card">
+                <div class="cost-label">Phase 4 Servers</div>
+                <div class="cost-amount" style="color:var(--coral)">₹5–15K/mo</div>
+                <div class="cost-note">Indian DC (CDAC partnership possible — discounted/free)</div>
+            </div>
+        </div>
+
+        <div
+            style="margin-top:24px;background:var(--s1);border:1px solid rgba(94,237,156,.2);border-radius:14px;padding:22px;">
+            <div class="sec-label" style="color:var(--green);margin-bottom:8px">Bottom Line</div>
+            <div style="font-size:14px;color:var(--muted);line-height:1.8;">
+                <strong style="color:var(--text)">Phase 1 aur 2 completely free hain</strong> — sirf tera time aur
+                existing hardware. Serious cost Phase 3 mein aata hai jab real users hote hain. Tab tak revenue bhi
+                shuru ho sakti hai. <strong style="color:var(--green)">Matlab pehle build karo, paisa baad mein
+                    sochna.</strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="div"></div>
+
+    <!-- SETUP COMMANDS -->
+    <section class="reveal">
+        <div class="sec-label">06 — First Steps</div>
+        <h2 class="sec-title">Kal se kya karna hai</h2>
+        <p class="sec-desc">Pehle 3 din ke exact commands — yahan se Grow shuru hota hai.</p>
+
+        <div class="code-block"><span class="c-muted"># ── Day 1: Ollama Setup ──────────────────────────────</span>
+
+            <span class="c-muted"># Windows mein:</span>
+            <span class="c-teal">winget install Ollama.Ollama</span>
+
+            <span class="c-muted"># Ya ollama.ai se download karo</span>
+
+            <span class="c-muted"># Model download (once — 2.3GB):</span>
+            <span class="c-teal">ollama pull phi3</span>
+
+            <span class="c-muted"># Test karo:</span>
+            <span class="c-teal">ollama run phi3</span>
+            <span class="c-muted">>> "Hello, kya tum kaam kar rahe ho?"</span>
+
+            <span class="c-muted"># API test karo:</span>
+            <span class="c-teal">curl http://localhost:11434/api/generate \
+                -d '{"model":"phi3","prompt":"Hello","stream":false}'</span>
+
+
+            <span class="c-muted"># ── Day 2: Project Setup ─────────────────────────────</span>
+
+            <span class="c-amber">mkdir grow && cd grow</span>
+            <span class="c-amber">python -m venv venv</span>
+            <span class="c-amber">venv\Scripts\activate</span> <span class="c-muted"># Windows</span>
+            <span class="c-amber">pip install fastapi uvicorn httpx python-dotenv</span>
+
+            <span class="c-muted"># Folder structure banao:</span>
+            <span class="c-amber">mkdir core agents\coding\frontend agents\coding\backend</span>
+            <span class="c-amber">mkdir agents\coding\server agents\coding\database</span>
+            <span class="c-amber">mkdir api config ui</span>
+
+
+            <span class="c-muted"># ── Day 3: Boss AI First Version ─────────────────────</span>
+
+            <span class="c-muted"># config/settings.py mein:</span>
+            <span class="c-purple">OLLAMA_URL</span> = <span class="c-teal">"http://localhost:11434"</span>
+            <span class="c-purple">MODEL_NAME</span> = <span class="c-teal">"phi3"</span>
+
+            <span class="c-muted"># core/boss.py mein basic version:</span>
+            <span class="c-purple">async def</span> <span class="c-teal">chat</span>(user_message: str) -> str:
+            payload = {<span class="c-teal">"model"</span>: MODEL_NAME,
+            <span class="c-teal">"prompt"</span>: user_message,
+            <span class="c-teal">"stream"</span>: <span class="c-purple">False</span>}
+            <span class="c-purple">async with</span> httpx.AsyncClient() <span class="c-purple">as</span> client:
+            resp = <span class="c-purple">await</span> client.post(
+            f<span class="c-teal">"{OLLAMA_URL}/api/generate"</span>, json=payload)
+            <span class="c-purple">return</span> resp.json()[<span class="c-teal">"response"</span>]
+
+            <span class="c-muted"># Test karo:</span>
+            <span class="c-teal">python -c "import asyncio; from core.boss import chat;
+                print(asyncio.run(chat('Hello!')))"</span>
+
+            <span class="c-muted"># Agar response aaya → Grow ka Phase 1 shuru ho gaya 🎉</span>
+        </div>
+    </section>
+
+    <div class="div"></div>
+    <footer
+        style="position:relative;z-index:1;text-align:center;padding:44px 40px;border-top:1px solid var(--border);color:var(--hint);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;">
+        Grow AI · Build Blueprint v0.1 · Phase 1–4 · Built by Shubh, Lucknow
+    </footer>
+
+    <!-- MODAL -->
+    <div id="overlay" onclick="closeM(event)">
+        <div id="modal">
+            <div class="m-head">
+                <div>
+                    <div class="m-tag" id="mTag"></div>
+                    <div class="m-title" id="mTitle"></div>
+                    <div class="m-sub" id="mSub"></div>
+                </div>
+                <button class="m-close" onclick="closeM()">✕</button>
+            </div>
+            <div class="m-body" id="mBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const MD = {
+            'ov-phases': { color: '#9d7fff', tag: 'Overview', title: '4 Phases', sub: 'Foundation se Platform tak', sections: [{ title: 'Phase breakdown', points: ['Phase 1 (0-2m): Foundation — Ollama, Boss AI, basic pipeline. Ek ya do log.', 'Phase 2 (2-6m): Coding Field — poori 13-layer pipeline working end-to-end.', 'Phase 3 (6-12m): Multi-field — Research, Writing fields. Real users. Admin dashboard.', 'Phase 4 (12-18m): Platform — Indian model, Indian servers, WhatsApp, public launch.'] }] },
+            'ov-team': { color: '#00ddb0', tag: 'Overview', title: '5 Engineer Roles', sub: 'Kaun kya karega', sections: [{ title: 'Roles', points: ['Backend Engineer — pipeline ka core builder (CRITICAL Phase 1)', 'Prompt Engineer — har AI ka system prompt (CRITICAL Phase 1)', 'ML Engineer — model optimization, fine-tuning (Phase 2+)', 'Frontend Engineer — UI, admin dashboard (Phase 2+)', 'DevOps Engineer — infra, Docker, scale (Phase 3+)'] }, { title: 'Phase 1 reality', points: ['Ek hi insaan jo Python jaanta ho — Backend + Prompt dono handle kar sakta hai', 'Phase 1 mein sirf 2 roles critical hain — baaki baad mein'] }] },
+            'ov-time': { color: '#ffc04a', tag: 'Overview', title: '18 Months Total', sub: 'Realistic timeline', sections: [{ title: 'Breakdown', points: ['Phase 1: 8 hafta — kab se kab tak kaam karega depends on time commitment', 'Agar full-time: 8 hafta. Part-time (evenings): 3-4 month.', 'Phase 2: 16 hafta full-time ya 6-8 month part-time', 'Total 18 months full-time. Part-time: 3+ years. Hire karo jaldi.'] }, { title: 'First milestone', points: ['Week 1 ke end mein: Ollama chal raha hoga, Phi-3 answers de raha hoga', 'Ye ek working AI ka pehla step hai — bahut motivating moment hota hai'] }] },
+            'ov-models': { color: '#ff7878', tag: 'Overview', title: '3 LLM Options', sub: 'RTX 3050 pe kya chalega', sections: [{ title: 'Models comparison', points: ['Phi-3 Mini 3.8B — Microsoft, coding pe strong, 4GB mein perfect. RECOMMENDED for Phase 1.', 'Gemma 2B — Google, general tasks, thoda weaker. Good fallback.', 'LLaMA 3.2 3B — Meta, best quality among 3, Q4 quantized version 4GB mein fit.'] }, { title: 'Phase 3+ models', points: ['RTX 3090 ya cloud GPU milne ke baad: LLaMA 3.1 8B — significantly better', 'Fine-tuned Indian model Phase 4 mein — ye Grow ka ultimate goal hai'] }] },
+            'ov-api': { color: '#5eed9c', tag: 'Overview', title: 'Zero External APIs', sub: 'Real independence ka matlab', sections: [{ title: 'Kyun zero APIs', points: ['API dependency = tum reseller ho, product company nahi', 'OpenAI band kare service → tera product dead. Ye nahi chahiye.', 'Data privacy — user ke questions unke servers pe nahi jaane chahiye', 'Indian users ka data Indian law ke under rehna chahiye (DPDP Act 2023)'] }, { title: 'Kaise achieve hoga', points: ['Ollama — localhost pe model run karta hai, koi internet nahi', 'Open source models — LLaMA, Phi-3 free download aur use', 'Phase 4: Indian fine-tuned model → truly 100% sovereign'] }] },
+            'ov-fields': { color: '#ff80d5', tag: 'Overview', title: 'Infinite Fields', sub: 'Har domain ke liye Grow', sections: [{ title: 'Field expansion plan', points: ['Phase 2: Coding (Frontend + Backend + Server + DB)', 'Phase 3: Research (Paper reader, Data analyzer, Fact checker) + Writing', 'Phase 4: Medical basics, Legal basics, Finance basics', 'Future: Education, Agriculture, Government services — Indian-specific fields'] }, { title: 'Kaise add hoga naya field', points: ['fields.json mein entry karo', 'Us field ke 3-4 specialists ke system prompts likho', 'Admin dashboard se register karo — done!', 'Ye scalability Grow ki biggest strength hai'] }] },
+
+            'p1-ollama': { color: '#9d7fff', tag: 'Phase 1 — Step 1.1', title: 'Ollama + Model Setup', sub: '1 din ka kaam', sections: [{ title: 'Exact steps', points: ['ollama.ai se download karo apne OS ke liye', 'ollama pull phi3 — 2.3GB download hoga ek baar', 'ollama run phi3 — interactive test karo', 'curl http://localhost:11434/api/generate — API test karo'] }, { title: 'GPU verify karo', points: ['ollama ps — dekho GPU use ho rahi hai ya CPU', 'RTX 3050 pe GPU inference bahut faster hogi', 'Agar CPU chal raha hai: nvidia-smi check karo, driver update karo'] }, { code: '# Quick test:\ncurl http://localhost:11434/api/generate \\\n  -d \'{"model":"phi3","prompt":"2+2=?","stream":false}\'\n\n# Expected output:\n{"response":"4",...}\n\n# Agar ye kaam kiya → Grow ka engine ready hai' }] },
+            'p1-boss': { color: '#9d7fff', tag: 'Phase 1 — Step 1.2', title: 'Boss AI Basic', sub: '3 din ka kaam', sections: [{ title: 'Kya banana hai', points: ['core/boss.py — ek async function jo Ollama ko call kare', 'System prompt: "Tu Grow AI ka Boss AI hai, user se baat kar"', 'FastAPI mein POST /chat endpoint', 'Test: JSON body { "message": "hello" } → response'] }, { code: '# core/boss.py skeleton:\nasync def chat(user_msg: str) -> str:\n    payload = {\n        "model": "phi3",\n        "prompt": f"SYSTEM: Tu Boss AI hai.\\n\\nUSER: {user_msg}",\n        "stream": False\n    }\n    async with httpx.AsyncClient(timeout=60) as c:\n        r = await c.post(\n            "http://localhost:11434/api/generate",\n            json=payload\n        )\n        return r.json()["response"]' }] },
+            'p1-config': { color: '#9d7fff', tag: 'Phase 1 — Step 1.3', title: 'Config + Prompts System', sub: '2 din ka kaam — sabse important file', sections: [{ title: 'Kyun centralized prompts', points: ['Agar prompts code mein scattered hain — maintain karna nightmare', 'Ek jagah change karo → sab AI update ho jaate hain', 'Prompt Engineer ka kaam clearly defined rehta hai', 'Testing aasan — ek file kholo, sab prompts dekho'] }, { title: 'prompts.py structure', points: ['BOSS_AI = "..." — boss ka system prompt', 'COORDINATOR_AI = "..." — field split logic', 'FRONTEND_UI_DESIGN = "..." — sirf UI specialist', 'Aur baaki sab 15+ prompts — sab ek file mein'] }] },
+            'p1-ui': { color: '#9d7fff', tag: 'Phase 1 — Step 1.4', title: 'Basic Chat UI', sub: '2 din ka kaam', sections: [{ title: 'Phase 1 ke liye kya kaafi hai', points: ['Simple HTML file — fancy nahi chahiye abhi', 'Input box + send button + message display', 'WebSocket ya fetch ke saath FastAPI se connect', 'Dark theme — professional lagni chahiye demo ke liye'] }, { title: 'Phase 2 mein upgrade hoga', points: ['React + Vite — proper component architecture', 'Streaming tokens display — "typing" feel', 'Pipeline status — "Coordinator kaam kar raha hai..."', 'Admin view — kaunse specialists chal rahe hain'] }] },
+
+            'p2-coordinator': { color: '#00ddb0', tag: 'Phase 2 — Step 2.1', title: 'Field Coordinator AI', sub: '1 hafta ka kaam', sections: [{ title: 'Kya banana hai', points: ['coordinator.py — task lega, JSON output dega', 'Output format: {"frontend": "build login UI", "backend": "build auth API"}', 'Field detection — keywords se coding field identify karo', 'Unknown field → admin_notify.py trigger'] }, { code: '# Expected coordinator output:\n{\n  "frontend": "Build Instagram-like feed UI",\n  "backend": "Build posts and follow APIs",\n  "server": "Setup Express server with CORS",\n  "database": "Design users, posts, likes tables"\n}' }] },
+            'p2-specialists': { color: '#00ddb0', tag: 'Phase 2 — Step 2.2', title: '12 Sub-Specialists', sub: '2 hafta ka kaam — Prompt Engineer ka main kaam', sections: [{ title: 'Structure', points: ['4 folders: frontend/, backend/, server/, database/', 'Har folder mein 3 Python files', 'Har file mein sirf ek function: async def run(task: str) -> str', 'base_specialist.py — common Ollama caller'] }, { title: 'Prompt isolation — sabse important', points: ['Frontend specialist ke prompt mein backend ka koi mention nahi', 'Ye isolation ensure karta hai ki specialist sirf apne domain pe focus kare', 'Agar specialist confusion feel kare — output average hoga', 'Test: specialist se backend question poocho — wo refuse karna chahiye'] }, { code: '# Test isolation:\n# Frontend specialist se poocho:\n"Write me a PostgreSQL query for users table"\n\n# Expected response:\n"I only handle frontend code. For database\nqueries, please use the Database specialist."' }] },
+            'p2-manager': { color: '#00ddb0', tag: 'Phase 2 — Step 2.3', title: 'Field Managers + Extractor', sub: '1 hafta ka kaam', sections: [{ title: 'Manager logic', points: ['3 specialist outputs milte hain same field ke liye', 'Manager compare karta hai — "Specialist 1 ka animation better hai"', 'Best parts extract karo, merge karo, duplicates hatao', 'Output: ek clean, complete output for that field'] }, { title: 'Kaise test karein', points: ['Same task 3 specialists ko do', 'Manually check karo ki Manager actually best nikalta hai', 'Agar nahi — manager ka prompt refine karo', 'Ye iterative process hai — pehli baar perfect nahi hoga'] }] },
+            'p2-tester': { color: '#00ddb0', tag: 'Phase 2 — Step 2.4', title: 'Tester + Bug Fixer Loop', sub: '1 hafta ka kaam', sections: [{ title: 'Tester logic', points: ['Extracted output ko evaluate karo', 'Pass/fail decision + specific issues list', 'Issues precise honi chahiye — "Missing error handling in login API"', 'Vague issues Bug Fixer confuse kar dete hain'] }, { title: 'Bug Fixer flow', points: ['Tester issues → Bug Fixer (field-specific)', 'Bug Fixer fix karta hai → self-check ("mera fix kaam karta hai?")', 'Self-check fail → ek baar aur try', 'Phir Tester ke paas wapas → final approve', 'MAX_LOOPS = 3 — kabhi infinite loop na ho'] }] },
+            'p2-combiner': { color: '#00ddb0', tag: 'Phase 2 — Step 2.5', title: 'Combiner + Integration Fix', sub: '1 hafta ka kaam', sections: [{ title: 'Combiner challenge', points: ['Ye sabse tricky part hai — 4 parts combine karne ke baad naye bugs aate hain', 'Frontend "/api/login" call karta hai, backend "/auth/login" hai — mismatch', 'DB connection string server config se match nahi karta', 'Ye integration bugs hain — field bug fixers ye nahi pakad sakte'] }, { title: 'Integration fixers', points: ['3-4 integration fixers parallel same combined output fix karte hain', 'Ye field-specific nahi hain — ye cross-field issues dekhte hain', 'Best fix use hota hai', 'Phir Final Check AI approve karta hai'] }] },
+            'p2-e2e': { color: '#00ddb0', tag: 'Phase 2 — Step 2.6', title: 'E2E Test + Polish', sub: '2 hafta ka kaam', sections: [{ title: 'Testing tasks', points: ['"Login page banana hai" → test karo', 'Output actually kaam karta hai? Copy-paste karke run karo.', 'Speed measure: kuch minutes lagte hain? Ya seconds?', 'Error rate: 10 tasks mein kitne baar manual fix chahiye?'] }, { title: 'Success criteria', points: ['Simple coding tasks mein 80%+ accuracy', 'Speed: parallel ki wajah se single AI se 3-4x faster', 'User experience: "wow this actually works" feeling', 'Ye Phase 2 complete hone ki sign hai'] }] },
+
+            'p3-multifield': { color: '#ffc04a', tag: 'Phase 3 — Step 3.1', title: 'Multi-Field Architecture', sub: '6 hafta ka kaam', sections: [{ title: 'New fields', points: ['Research field: paper_reader.py, data_analyzer.py, fact_checker.py', 'Writing field: grammar.py, style.py, structure.py, seo.py', 'Medical basics: symptom_checker.py, drug_info.py (careful with this one)'] }, { title: 'Field Registry properly', points: ['fields.json mein dynamic entries', 'Coordinator automatically new field detect kare', 'Admin dashboard se new field enable/disable'] }, { code: '# fields.json structure:\n{\n  "coding": {"active": true, "specialists": 4},\n  "research": {"active": true, "specialists": 3},\n  "writing": {"active": true, "specialists": 4},\n  "medical": {"active": false, "specialists": 3}\n}' }] },
+            'p3-db': { color: '#ffc04a', tag: 'Phase 3 — Step 3.2', title: 'PostgreSQL + Memory', sub: '3 hafta', sections: [{ title: 'Upgrade kyun', points: ['SQLite single-user ke liye fine hai, multi-user ke liye nahi', 'PostgreSQL concurrent connections handle karta hai', 'Conversation history — user past tasks yaad rahein', 'RAG (Retrieval Augmented Generation) — context retrieval'] }, { title: 'What to store', points: ['user_conversations — past chats', 'field_requests — unknown field requests log', 'specialist_performance — kaunsa specialist best perform karta hai (analytics)', 'system_logs — debugging ke liye'] }] },
+            'p3-gpu': { color: '#ffc04a', tag: 'Phase 3 — Step 3.3', title: 'GPU Upgrade', sub: 'Planning stage', sections: [{ title: 'Options', points: ['RTX 3090 24GB — ₹80-120K second hand, LLaMA 3.1 8B properly chalega', 'RunPod.io — cloud GPU ₹2-4K/month, Indian server available', 'Lambda Labs — per-hour billing, good for fine-tuning'] }, { title: 'Why needed', points: ['RTX 3050 4GB — ek user at a time, small models only', 'Multiple users → queue system ya GPU upgrade', 'LLaMA 3.1 8B much better quality than Phi-3 — Phase 3 ke liye worth it'] }] },
+
+            'p4-finetune': { color: '#5eed9c', tag: 'Phase 4 — Step 4.1', title: 'Indian Model Fine-tuning', sub: '3 month project', sections: [{ title: 'What is fine-tuning', points: ['Base model (LLaMA 3.1 8B) already bahut smart hai', 'Fine-tuning = Indian context teach karo', 'Hindi + regional languages pe better responses', 'Indian-specific problems — jugaad solutions, local business terms'] }, { title: 'LoRA/QLoRA — why', points: ['Full fine-tuning: 80GB+ GPU chahiye, crores ka cost', 'LoRA: sirf small "adapter" train karo — same quality, 100x cheaper', 'QLoRA: 4-bit quantization + LoRA — RTX 3090 pe bhi possible'] }, { code: '# Fine-tuning approach:\nbase: LLaMA 3.1 8B (open source, free)\ndataset: Hindi conversations + Indian coding examples\nmethod: QLoRA (4-bit, memory efficient)\ngpu: A100 cloud rental (~₹15-20K for one training run)\nresult: Your own Indian AI model' }] },
+            'p4-platform': { color: '#5eed9c', tag: 'Phase 4 — Step 4.2', title: 'Platform + Admin OS', sub: '3 month project', sections: [{ title: 'Platform features', points: ['Admin dashboard — fields manage karo, specialists add/remove', 'API access — doosre developers apne apps mein Grow use kar sakein', 'Usage analytics — kaunsa field most used, average response time', 'Specialist marketplace — community specialists add kar sake'] }, { title: 'Business model possibilities', points: ['Free tier — limited queries/day', 'Pro tier — unlimited, faster, priority', 'Enterprise — dedicated server, custom fields', 'API — per-request billing for developers'] }] },
+            'p4-scale': { color: '#5eed9c', tag: 'Phase 4 — Step 4.3', title: 'Scale + Indian Infrastructure', sub: 'Ongoing', sections: [{ title: 'Indian data centers', points: ['CDAC Pune/Noida — government, subsidized rates possible', 'Jio Cloud — growing rapidly, Indian servers', 'Tata Cloud — enterprise grade, Indian', 'DPDP Act 2023 compliance — Indian user data India mein rakhna legally required'] }, { title: 'WhatsApp integration', points: ['WhatsApp Business API — India ka biggest channel', '440M+ Indian WhatsApp users', 'Grow se baat karo bina app install kiye', 'Hindi mein baat karo — regional languages support'] }] },
+
+            'eng-backend': { color: '#9d7fff', tag: 'Engineer Role', title: 'Backend Engineer', sub: 'CRITICAL — Phase 1 se chahiye', sections: [{ title: 'Core responsibilities', points: ['core/ folder ki sab files banana — boss.py, coordinator.py, manager.py, etc.', 'asyncio parallel execution implement karna', 'FastAPI server + WebSocket streaming', 'Ollama API integration + error handling'] }, { title: 'Skills required', points: ['Python 3.11 — async/await, type hints', 'FastAPI — routers, WebSocket, middleware', 'asyncio — gather, create_task, event loops', 'httpx — async HTTP client', 'Pydantic — data validation'] }, { title: 'Agar tu khud hai ye engineer', points: ['Python intermediate level kaafi hai Phase 1 ke liye', 'FastAPI documentation bahut achhi hai — 2-3 din mein seekh sakte ho', 'Async programming thoda tricky hai pehle — asyncio docs padho'] }] },
+            'eng-prompt': { color: '#00ddb0', tag: 'Engineer Role', title: 'Prompt Engineer', sub: 'CRITICAL — Phase 1 se chahiye', sections: [{ title: 'Core responsibilities', points: ['Har AI ka system prompt design karna — 15+ prompts', 'Isolation ensure karna — frontend specialist sirf frontend jaane', 'Prompts ko test karna — expected output aa raha hai?', 'Iteratively improve karna — pehli baar perfect nahi hoga'] }, { title: 'Skills required', points: ['LLM prompting best practices — role, context, format, constraints', 'Testing mindset — kya ye prompt expected output deta hai?', 'Python basics — prompts.py file likhna', 'Domain knowledge — coding, research, etc ke liye'] }, { title: 'Ye role underrated hai', points: ['Grow ki quality 70% prompt engineering pe depend karti hai', 'Ek achha prompt engineer aur ek bekar engineer ka difference: world-class vs garbage output', 'Phase 1-2 mein ye sabse important role hai'] }] },
+            'eng-ml': { color: '#ffc04a', tag: 'Engineer Role', title: 'ML Engineer', sub: 'Phase 2 se chahiye', sections: [{ title: 'Core responsibilities', points: ['RTX 3050 pe model optimization — max performance', 'Ollama model selection — Phi-3 vs Gemma vs LLaMA testing', 'Phase 4: LoRA/QLoRA fine-tuning Indian model', 'GPU memory management — batch size, quantization'] }, { title: 'Skills required', points: ['PyTorch basics — tensors, model loading', 'Hugging Face Transformers — model download, inference', 'Ollama — model management, Modelfiles', 'CUDA — basic GPU programming understanding', 'LoRA/QLoRA — Phase 4 ke liye (seekhna padega)'] }] },
+            'eng-frontend': { color: '#60b4ff', tag: 'Engineer Role', title: 'Frontend Engineer', sub: 'Phase 2 se chahiye', sections: [{ title: 'Core responsibilities', points: ['Chat UI — Phase 1 basic, Phase 2 proper React app', 'Admin dashboard — Phase 3 mein fields manage karna', 'WebSocket client — streaming responses handle karna', 'Analytics UI — Phase 4 mein usage stats display'] }, { title: 'Skills required', points: ['React 18 — hooks, components, state', 'Vite — fast development server', 'TypeScript — type safety', 'WebSocket client — browser WS API', 'CSS — Tailwind ya vanilla'] }] },
+            'eng-devops': { color: '#ff7878', tag: 'Engineer Role', title: 'DevOps Engineer', sub: 'Phase 3 se chahiye', sections: [{ title: 'Core responsibilities', points: ['Docker + docker-compose — Grow + Ollama + DB ek command mein start', 'Nginx — reverse proxy, SSL, routing', 'CI/CD — GitHub Actions, auto-deploy', 'Monitoring — uptime, performance, errors'] }, { title: 'Skills required', points: ['Docker + docker-compose — containers, networking', 'Linux — server management, bash scripting', 'Nginx — config, SSL certificates', 'GitHub Actions — CI/CD pipelines', 'Monitoring — Prometheus, Grafana basics'] }] },
+
+            'st-python': { color: '#ffc04a', tag: 'Tech Stack', title: 'Python 3.11', sub: 'Core language', sections: [{ title: 'Kyun 3.11 specifically', points: ['asyncio improvements — better error messages, faster', 'Type hints properly supported — better IDE support', 'Performance improvements over 3.10 and below', 'FastAPI 0.111+ Python 3.11 ke saath best works'] }, { code: '# Install check:\npython --version  # Should be 3.11+\n\n# If not installed:\n# python.org/downloads ya\n# winget install Python.Python.3.11' }] },
+            'st-fastapi': { color: '#00ddb0', tag: 'Tech Stack', title: 'FastAPI', sub: 'Backend server', sections: [{ title: 'Key features we use', points: ['async def endpoints — parallel requests handle karna', 'WebSocket support — streaming tokens ke liye', 'Automatic docs at /docs — testing easy', 'Pydantic validation — request/response validation'] }, { code: '# Basic FastAPI + WebSocket:\nfrom fastapi import FastAPI, WebSocket\napp = FastAPI()\n\n@app.websocket("/ws")\nasync def ws(websocket: WebSocket):\n    await websocket.accept()\n    while True:\n        msg = await websocket.receive_text()\n        result = await boss_ai.process(msg)\n        await websocket.send_text(result)' }] },
+            'st-ollama': { color: '#9d7fff', tag: 'Tech Stack', title: 'Ollama', sub: 'Local LLM runner', sections: [{ title: 'How Grow uses it', points: ['Every specialist AI → Ollama API call karta hai', 'POST /api/generate → response milta hai', 'Streaming support bhi available — Phase 2 mein use karenge', 'Multiple models switch karna possible — phi3, llama3.2, gemma'] }, { code: '# Ollama API call:\nPOST http://localhost:11434/api/generate\n{\n  "model": "phi3",\n  "prompt": "SYSTEM: Tu frontend specialist hai...\\nUSER: Build a login form",\n  "stream": false\n}\n\n# Response:\n{\n  "response": "Here is the login form HTML...",\n  "done": true\n}' }] },
+            'st-asyncio': { color: '#ff7878', tag: 'Tech Stack', title: 'asyncio + gather', sub: 'Parallel execution engine', sections: [{ title: 'The magic line', points: ['asyncio.gather() — ye ek line 12 specialists parallel chalati hai', 'Without this: 12 × 30s = 6 minutes', 'With this: max(30s) = 30 seconds — 12x faster', 'Ye Grow ki speed ka actual secret hai'] }, { code: '# 12 specialists parallel:\nresults = await asyncio.gather(\n    ui_design.run(task),\n    animation.run(task),\n    alignment.run(task),\n    api_logic.run(task),\n    auth.run(task),\n    error_handler.run(task),\n    deploy.run(task),\n    routes_proxy.run(task),\n    performance.run(task),\n    schema.run(task),\n    query.run(task),\n    index_optim.run(task)\n)\n# Sab 12 ek saath — 30 seconds max' }] },
+            'st-sqlite': { color: '#5eed9c', tag: 'Tech Stack', title: 'SQLite → PostgreSQL', sub: 'Database evolution', sections: [{ title: 'Phase 1-2: SQLite', points: ['Zero setup — file-based database', 'Python stdlib mein built-in — pip install nahi', 'Single user ke liye perfect', 'Fields registry, logs — sab yahan'] }, { title: 'Phase 3+: PostgreSQL', points: ['Multi-user concurrent connections', 'Better performance at scale', 'pgvector extension — vector store for RAG', 'Railway.app ya Supabase — easy hosting'] }] },
+            'st-docker': { color: '#ff80d5', tag: 'Tech Stack', title: 'Docker', sub: 'Phase 3+ containerization', sections: [{ title: 'docker-compose.yml in Phase 3', points: ['Grow FastAPI app — ek container', 'Ollama — ek container (GPU passthrough)', 'PostgreSQL — ek container', 'Nginx — ek container (reverse proxy)'] }, { code: '# docker-compose.yml sketch:\nservices:\n  grow:\n    build: .\n    ports: ["8000:8000"]\n    depends_on: [ollama, db]\n  ollama:\n    image: ollama/ollama\n    volumes: ["ollama_data:/root/.ollama"]\n    deploy:\n      resources:\n        reservations:\n          devices:\n            - capabilities: [gpu]\n  db:\n    image: postgres:15\n    environment:\n      POSTGRES_DB: grow' }] },
+            'st-lora': { color: '#ff5a5a', tag: 'Tech Stack', title: 'LoRA / QLoRA', sub: 'Phase 4 fine-tuning method', sections: [{ title: 'Why LoRA', points: ['Full fine-tuning LLaMA 8B: 80GB+ GPU, ₹crores', 'LoRA: small adapter layers train karo — 100x cheaper', 'QLoRA: 4-bit quantization + LoRA — RTX 3090 pe possible', 'Result quality: almost same as full fine-tuning'] }, { code: '# QLoRA training sketch (Phase 4):\nfrom transformers import AutoModelForCausalLM\nfrom peft import LoraConfig, get_peft_model\n\nmodel = AutoModelForCausalLM.from_pretrained(\n    "meta-llama/Meta-Llama-3.1-8B",\n    load_in_4bit=True  # QLoRA\n)\nconfig = LoraConfig(r=16, lora_alpha=32)\npeft_model = get_peft_model(model, config)\n# Train on Indian dataset...' }] }
+        };
+
+        function openM(id) {
+            const d = MD[id]; if (!d) return;
+            document.getElementById('mTag').textContent = d.tag;
+            document.getElementById('mTag').style.color = d.color;
+            document.getElementById('mTitle').textContent = d.title;
+            document.getElementById('mTitle').style.color = d.color;
+            document.getElementById('mSub').textContent = d.sub;
+            let html = '';
+            (d.sections || []).forEach(s => {
+                html += `<div class="m-section">`;
+                if (s.title) html += `<div class="m-stitle">${s.title}</div>`;
+                (s.points || []).forEach(p => {
+                    html += `<div class="m-point"><div class="m-dot" style="background:${d.color}"></div><div class="m-text">${p}</div></div>`;
+                });
+                if (s.code) html += `<div class="m-code">${s.code}</div>`;
+                html += `</div>`;
+            });
+            document.getElementById('mBody').innerHTML = html;
+            document.getElementById('overlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeM(e) {
+            if (e && e.target !== document.getElementById('overlay') && !e.target.classList.contains('m-close')) return;
+            document.getElementById('overlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        function showPhase(id, el) {
+            document.querySelectorAll('.phase-content').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            el.classList.add('active');
+        }
+
+        // Scroll reveal
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.07 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+        // Nav active on scroll
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let cur = '';
+            sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+            });
+        });
+    </script>
+<a href="grow_index.html" style="position:fixed;bottom:80px;right:28px;z-index:9999;font-family:DM Mono,monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;border-radius:24px;text-decoration:none;color:#9d7fff;background:rgba(8,8,15,0.85);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(12px);">← Intent</a><a href="index.html" style="position:fixed;bottom:28px;right:28px;z-index:9999;font-family:DM Mono,monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;border-radius:24px;text-decoration:none;color:rgba(228,226,245,0.6);background:rgba(8,8,15,0.85);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(12px);">← Home</a></body>
+
+</html>

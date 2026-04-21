@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inevitable — Build Blueprint</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #06060a;
+            --s1: #0e0e16;
+            --s2: #14141f;
+            --s3: #1a1a28;
+            --border: rgba(255, 255, 255, 0.06);
+            --border2: rgba(255, 255, 255, 0.12);
+            --text: #dddaf0;
+            --muted: rgba(221, 218, 240, 0.4);
+            --hint: rgba(221, 218, 240, 0.2);
+            --purple: #8b6dff;
+            --purple-d: rgba(139, 109, 255, 0.12);
+            --teal: #00e0b0;
+            --teal-d: rgba(0, 224, 176, 0.1);
+            --amber: #ffb547;
+            --amber-d: rgba(255, 181, 71, 0.1);
+            --blue: #5aabff;
+            --blue-d: rgba(90, 171, 255, 0.1);
+            --coral: #ff7070;
+            --coral-d: rgba(255, 112, 112, 0.1);
+            --green: #5de89e;
+            --green-d: rgba(93, 232, 158, 0.1);
+            --red: #ff5555;
+            --red-d: rgba(255, 85, 85, 0.1);
+            --gold: #ffd700;
+            --gold-d: rgba(255, 215, 0, 0.1);
+            --pink: #ff6eb4;
+            --pink-d: rgba(255, 110, 180, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Sora', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(139, 109, 255, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 109, 255, 0.025) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(6, 6, 10, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 40px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'Instrument Serif', serif;
+            font-size: 22px;
+            color: var(--purple);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-logo span {
+            color: var(--text);
+            font-size: 13px;
+            font-family: 'DM Mono', monospace;
+            margin-left: 8px;
+            opacity: 0.4;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 12px;
+            font-family: 'DM Mono', monospace;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+            background: var(--s2);
+        }
+
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 40px 60px;
+        }
+
+        .hero-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--coral);
+            border: 1px solid rgba(255, 112, 112, 0.25);
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 28px;
+            text-transform: uppercase;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .hero h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(52px, 8vw, 96px);
+            font-weight: 400;
+            letter-spacing: -3px;
+            line-height: 1;
+            margin-bottom: 12px;
+            animation: fadeUp 0.6s ease 0.1s both;
+            background: linear-gradient(160deg, #fff 40%, rgba(255, 112, 112, 0.7) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-italic {
+            font-style: italic;
+            color: var(--coral);
+            -webkit-text-fill-color: var(--coral);
+        }
+
+        .hero-sub {
+            font-size: 16px;
+            color: var(--muted);
+            max-width: 580px;
+            animation: fadeUp 0.6s ease 0.2s both;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            animation: fadeUp 0.6s ease 0.3s both;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'DM Mono', monospace;
+            font-size: 26px;
+            color: var(--coral);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: 0.5px;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--hint);
+            font-size: 11px;
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 2px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .scroll-hint::after {
+            content: '';
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--hint), transparent);
+        }
+
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 80px 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--coral);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            opacity: 0.7;
+        }
+
+        .section-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 400;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            line-height: 1.15;
+        }
+
+        .section-desc {
+            color: var(--muted);
+            font-size: 15px;
+            max-width: 640px;
+            line-height: 1.8;
+            margin-bottom: 48px;
+        }
+
+        .divider {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--border2), transparent);
+        }
+
+        /* CARDS */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .card-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 16px;
+        }
+
+        .build-card {
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .build-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+        }
+
+        .build-card.purple::before {
+            background: var(--purple);
+        }
+
+        .build-card.teal::before {
+            background: var(--teal);
+        }
+
+        .build-card.amber::before {
+            background: var(--amber);
+        }
+
+        .build-card.blue::before {
+            background: var(--blue);
+        }
+
+        .build-card.coral::before {
+            background: var(--coral);
+        }
+
+        .build-card.green::before {
+            background: var(--green);
+        }
+
+        .build-card.gold::before {
+            background: var(--gold);
+        }
+
+        .build-card.pink::before {
+            background: var(--pink);
+        }
+
+        .build-card.red::before {
+            background: var(--red);
+        }
+
+        .build-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border2);
+        }
+
+        .bc-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .bc-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .bc-desc {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .bc-tag {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 1px;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .bc-tag.purple {
+            background: var(--purple-d);
+            color: var(--purple);
+        }
+
+        .bc-tag.teal {
+            background: var(--teal-d);
+            color: var(--teal);
+        }
+
+        .bc-tag.amber {
+            background: var(--amber-d);
+            color: var(--amber);
+        }
+
+        .bc-tag.blue {
+            background: var(--blue-d);
+            color: var(--blue);
+        }
+
+        .bc-tag.coral {
+            background: var(--coral-d);
+            color: var(--coral);
+        }
+
+        .bc-tag.green {
+            background: var(--green-d);
+            color: var(--green);
+        }
+
+        .bc-tag.gold {
+            background: var(--gold-d);
+            color: var(--gold);
+        }
+
+        .bc-tag.pink {
+            background: var(--pink-d);
+            color: var(--pink);
+        }
+
+        .bc-tag.red {
+            background: var(--red-d);
+            color: var(--red);
+        }
+
+        /* TIMELINE */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 28px;
+            top: 28px;
+            bottom: 28px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--coral), rgba(255, 112, 112, 0.05));
+        }
+
+        .tl-item {
+            display: flex;
+            gap: 28px;
+            padding-bottom: 48px;
+            position: relative;
+        }
+
+        .tl-dot {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 1px solid var(--border2);
+            background: var(--s1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            flex-shrink: 0;
+            z-index: 1;
+            color: var(--coral);
+        }
+
+        .tl-body {
+            flex: 1;
+        }
+
+        .tl-phase {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            opacity: 0.5;
+        }
+
+        .tl-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .tl-duration {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .tl-tasks {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tl-task {
+            font-size: 13px;
+            color: var(--muted);
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .tl-task::before {
+            content: '→';
+            color: var(--coral);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .tl-budget {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            background: rgba(255, 112, 112, 0.08);
+            border: 1px solid rgba(255, 112, 112, 0.2);
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            color: var(--coral);
+        }
+
+        /* REQUIREMENT TABLE */
+        .req-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .req-table th {
+            background: rgba(255, 112, 112, 0.1);
+            padding: 12px 16px;
+            text-align: left;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--coral);
+        }
+
+        .req-table td {
+            padding: 14px 16px;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .req-table td:first-child {
+            color: var(--text);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .req-table td:last-child {
+            color: var(--muted);
+        }
+
+        .req-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .req-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .status {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+
+        .status.future {
+            background: rgba(255, 181, 71, 0.1);
+            color: var(--amber);
+        }
+
+        .status.research {
+            background: rgba(90, 171, 255, 0.1);
+            color: var(--blue);
+        }
+
+        .status.exists {
+            background: rgba(93, 232, 158, 0.1);
+            color: var(--green);
+        }
+
+        .status.early {
+            background: rgba(139, 109, 255, 0.1);
+            color: var(--purple);
+        }
+
+        /* EXPERT GRID */
+        .expert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .expert-card {
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            transition: all 0.2s;
+        }
+
+        .expert-card:hover {
+            border-color: var(--border2);
+            transform: translateY(-2px);
+        }
+
+        .exp-role {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .exp-need {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .exp-where {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 1px;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        /* CHALLENGE CARDS */
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .challenge-card {
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .ch-num {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            opacity: 0.4;
+            margin-bottom: 8px;
+        }
+
+        .ch-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .ch-problem {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .ch-solution {
+            font-size: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        /* MODAL */
+        #detailOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        #detailOverlay.open {
+            display: flex;
+        }
+
+        #detailModal {
+            background: var(--s1);
+            border: 1px solid var(--border2);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 580px;
+            max-height: 82vh;
+            overflow-y: auto;
+            animation: modalIn 0.22s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(12px)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0)
+            }
+        }
+
+        .modal-header {
+            padding: 24px 32px 20px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--s1);
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .modal-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-back-top {
+            background: transparent;
+            border: 1px solid var(--border2);
+            color: var(--text);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-back-top:hover {
+            background: var(--s2);
+            border-color: var(--coral);
+        }
+
+        .modal-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+
+        .modal-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 26px;
+            line-height: 1.2;
+        }
+
+        .modal-role {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .modal-body {
+            padding: 24px 32px 32px;
+            flex-grow: 1;
+        }
+
+        .modal-section {
+            margin-bottom: 24px;
+        }
+
+        .modal-section-title {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-point {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .modal-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+
+        .modal-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        .modal-text strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .modal-footer {
+            padding: 16px 32px;
+            border-top: 1px solid var(--border);
+            background: var(--s1);
+            border-radius: 0 0 20px 20px;
+            position: sticky;
+            bottom: 0;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-close {
+            background: var(--coral);
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-family: 'Sora', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-close:hover {
+            background: #e05a5a;
+            transform: translateY(-1px);
+        }
+
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 48px 40px;
+            border-top: 1px solid var(--border);
+            color: var(--hint);
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0)
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(8px)
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-logo">Inevitable <span>Build Blueprint v1.0</span></div>
+        <ul class="nav-links">
+            <li><a href="#components">Components</a></li>
+            <li><a href="#requirements">Requirements</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#timeline">Timeline</a></li>
+            <li><a href="#challenges">Challenges</a></li>
+            <li><a href="#budget">Budget</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-tag">Build Blueprint — What It Actually Takes</div>
+        <h1>Build <span class="hero-italic">Inevitable</span></h1>
+        <p class="hero-sub">Har cheez jo Inevitable ko banana ke liye chahiye — technology, team, research,
+            infrastructure, budget, aur timeline. Koi shortcut nahi. Seedha sach.</p>
+        <div class="hero-stats">
+            <div class="stat"><span class="stat-num">3</span><span class="stat-label">Core Technologies</span></div>
+            <div class="stat"><span class="stat-num">5</span><span class="stat-label">Build Phases</span></div>
+            <div class="stat"><span class="stat-num">12+</span><span class="stat-label">Expert Roles Needed</span></div>
+            <div class="stat"><span class="stat-num">10yr</span><span class="stat-label">Full Build Horizon</span></div>
+        </div>
+        <div class="scroll-hint">scroll</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- WHAT NEEDS TO BE BUILT -->
+    <section id="components" class="reveal">
+        <div class="section-label">01 — Core Components</div>
+        <h2 class="section-title">Kya kya banana padega?</h2>
+        <p class="section-desc">Inevitable teen major systems ka combination hai. Inme se har ek apne aap mein ek
+            complete engineering challenge hai.</p>
+
+        <div class="card-grid">
+
+            <div class="build-card purple" onclick="openModal('comp-nano')">
+                <div class="bc-icon">⬡</div>
+                <div class="bc-title" style="color:var(--purple)">Nano-Matrix Core</div>
+                <div class="bc-desc">Programmable nano-particle lattice jo physically restructure ho sake on command.
+                    Device ka physical body.</div>
+                <span class="bc-tag purple">Revolution 1</span>
+            </div>
+
+            <div class="build-card teal" onclick="openModal('comp-bci')">
+                <div class="bc-icon">◎</div>
+                <div class="bc-title" style="color:var(--teal)">Neural Interface System</div>
+                <div class="bc-desc">Non-invasive brain signal reading hardware + AI classification engine. Thought ko
+                    action mein convert karta hai.</div>
+                <span class="bc-tag teal">Revolution 2</span>
+            </div>
+
+            <div class="build-card amber" onclick="openModal('comp-power')">
+                <div class="bc-icon">◈</div>
+                <div class="bc-title" style="color:var(--amber)">Ambient Power System</div>
+                <div class="bc-desc">Resonant inductive coupling receiver + city-level power field infrastructure.
+                    Battery ka replacement.</div>
+                <span class="bc-tag amber">Revolution 3</span>
+            </div>
+
+            <div class="build-card blue" onclick="openModal('comp-os')">
+                <div class="bc-icon">▣</div>
+                <div class="bc-title" style="color:var(--blue)">Inevitable OS</div>
+                <div class="bc-desc">Custom operating system jo nano-matrix, BCI, aur power system ko ek saath
+                    orchestrate kare. Real-time adaptive OS.</div>
+                <span class="bc-tag blue">Software Core</span>
+            </div>
+
+            <div class="build-card coral" onclick="openModal('comp-expansion')">
+                <div class="bc-icon">⬢</div>
+                <div class="bc-title" style="color:var(--coral)">Expansion Pack System</div>
+                <div class="bc-desc">Nano-particle cartridge design, absorption port, cryptographic verification
+                    protocol, aur form-factor unlocking engine.</div>
+                <span class="bc-tag coral">Modular Core</span>
+            </div>
+
+            <div class="build-card green" onclick="openModal('comp-security')">
+                <div class="bc-icon">⬟</div>
+                <div class="bc-title" style="color:var(--green)">Neural Auth + Security</div>
+                <div class="bc-desc">Owner ka neural signature database, OTA update cryptography, aur zero-trust
+                    security architecture.</div>
+                <span class="bc-tag green">Security Layer</span>
+            </div>
+
+            <div class="build-card gold" onclick="openModal('comp-display')">
+                <div class="bc-icon">◉</div>
+                <div class="bc-title" style="color:var(--gold)">Adaptive Display Engine</div>
+                <div class="bc-desc">Nano-particle based flexible display jo expand/contract ho sake. Projection module
+                    integration.</div>
+                <span class="bc-tag gold">Output Layer</span>
+            </div>
+
+            <div class="build-card pink" onclick="openModal('comp-mfg')">
+                <div class="bc-icon">◫</div>
+                <div class="bc-title" style="color:var(--pink)">Manufacturing Pipeline</div>
+                <div class="bc-desc">Nano-particle synthesis facility, assembly line, quality control, aur cartridge
+                    production system.</div>
+                <span class="bc-tag pink">Production</span>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- TECHNOLOGY REQUIREMENTS -->
+    <section id="requirements" class="reveal">
+        <div class="section-label">02 — Technology Requirements</div>
+        <h2 class="section-title">Kaunsi technologies chahiye aur kahan hain abhi?</h2>
+        <p class="section-desc">Har technology ka current readiness level — kya exist karta hai, kya research mein hai,
+            kya future mein aayega.</p>
+
+        <table class="req-table">
+            <thead>
+                <tr>
+                    <th>Technology</th>
+                    <th>Required For</th>
+                    <th>Current Status</th>
+                    <th>Readiness</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Programmable Matter / Claytronics</td>
+                    <td>Nano-Matrix Core — physical restructuring</td>
+                    <td>Lab prototype stage at Carnegie Mellon, MIT. Catoms exist but microscale only.</td>
+                    <td><span class="status research">Research Stage</span></td>
+                </tr>
+                <tr>
+                    <td>Metamaterials</td>
+                    <td>Tunable device properties — screen, keyboard surface</td>
+                    <td>Exists in defense/stealth tech. Consumer scale nahi hai abhi.</td>
+                    <td><span class="status early">Early Stage</span></td>
+                </tr>
+                <tr>
+                    <td>Non-Invasive BCI (EEG/fNIRS)</td>
+                    <td>Thought Interface — neural signal reading</td>
+                    <td>Consumer devices exist — Emotiv, OpenBCI. Accuracy improve ho rahi hai rapidly.</td>
+                    <td><span class="status exists">Exists — Needs Refinement</span></td>
+                </tr>
+                <tr>
+                    <td>AI Neural Signal Classifier</td>
+                    <td>Intent detection from brain signals</td>
+                    <td>Research active — Meta, Neuralink, academic labs. Getting better with LLMs.</td>
+                    <td><span class="status early">Early Stage</span></td>
+                </tr>
+                <tr>
+                    <td>Resonant Inductive Coupling</td>
+                    <td>Ambient Power — short range wireless charging</td>
+                    <td>Exists — WiTricity doing EV wireless charging. Range bahut limited hai abhi.</td>
+                    <td><span class="status exists">Exists — Range Problem</span></td>
+                </tr>
+                <tr>
+                    <td>Ambient Power Infrastructure</td>
+                    <td>Room/city level continuous wireless power</td>
+                    <td>Does not exist at scale. MIT research shows promise. Regulatory issues bhi hain.</td>
+                    <td><span class="status future">Future Technology</span></td>
+                </tr>
+                <tr>
+                    <td>OTA Hardware Update Protocol</td>
+                    <td>Remote nano-matrix restructuring via signal</td>
+                    <td>Concept exists in theory. No hardware implementation yet.</td>
+                    <td><span class="status research">Research Stage</span></td>
+                </tr>
+                <tr>
+                    <td>Flexible Nano-Display</td>
+                    <td>Expandable screen surface</td>
+                    <td>Flexible OLED exists (Samsung, LG). Nano-particle based display = future.</td>
+                    <td><span class="status early">Early Stage</span></td>
+                </tr>
+                <tr>
+                    <td>Neural Authentication</td>
+                    <td>Brainwave-based device unlock</td>
+                    <td>Academic research exists. Consumer products nahi hain yet.</td>
+                    <td><span class="status research">Research Stage</span></td>
+                </tr>
+                <tr>
+                    <td>Nano-Particle Synthesis at Scale</td>
+                    <td>Manufacturing expansion cartridges</td>
+                    <td>Nanoparticle manufacturing exists for medicine/electronics. Device-scale = future.</td>
+                    <td><span class="status future">Future — Needs R&D</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- TEAM REQUIRED -->
+    <section id="team" class="reveal">
+        <div class="section-label">03 — Team Required</div>
+        <h2 class="section-title">Kaun kaun chahiye?</h2>
+        <p class="section-desc">Inevitable banana ek akele insaan ka kaam nahi. Ye researchers, engineers, aur domain
+            experts ki ek poori army chahiye.</p>
+
+        <div class="expert-grid">
+            <div class="expert-card">
+                <div class="exp-role" style="color:var(--purple)">Nanotechnology Researcher</div>
+                <div class="exp-need">Programmable matter, catoms, metamaterials — core nano-matrix design. 3-4 PhDs
+                    minimum.</div>
+                <span class="exp-where" style="background:var(--purple-d);color:var(--purple)">IIT Bombay, IIT Delhi,
+                    MIT</span>
+            </div>
+            <div class="expert-card">
+                <div class="exp-role" style="color:var(--teal)">Neuroscience + BCI Engineer</div>
+                <div class="exp-need">Neural signal reading, EEG systems, intent classification. Non-invasive BCI
+                    specialist.</div>
+                <span class="exp-where" style="background:var(--teal-d);color:var(--teal)">IIT Madras BioE, AIIMS</span>
+            </div>
+            <div class="expert-card">
+                <div class="exp-role" style="color:var(--amber)">Power Systems Engineer</div>
+                <div class="exp-need">Resonant coupling, wireless power transfer, energy field design. Electrical + RF
+                    engineering.</div>
+                <span class="exp-where" style="background:var(--amber-d);color:var(--amber)">IIT Kanpur EE Dept</span>
+            </div>
+            <div class="expert-card">
+                <div class="exp-role" style="color:var(--blue)">AI / ML Engineer (BCI)</div>
+                <div class="exp-need">Neural signal classification AI, intent detection models, real-time processing
+                    systems.</div>
+                <span class="exp-where" style="background:var(--blue-d);color:var(--blue)">IITs, NIT, Top AI Labs</span>
+            </div>
+            <div class="expert-card">
+                <div class="exp-role" style="color:var(--coral)">Embedded Systems Engineer</div>
+                <div class="exp-need">Custom chip design, low-level OS, real-time hardware control. RTOS expertise
+                    needed.</div>
+                <span class="exp-where" style="background:var(--coral-d);color:var(--coral)">IIT Kharagpur ECE</span>
+            </div>
+            <div class="expert-card">
+                <div class="exp-role" style="color:var(--green)">Materials Scientist</div>
+                <div class="exp-need">Nano-particle synthesis, material properties at nano scale, expansion cartridge
+                    chemistry.</div>
+                <span class="exp-where" style="background:var(--green-d);color:var(--green)">IISc Bangalore</span>
+            </div>
+            <div class="expert-card">
+                <div class="exp-role" style="color:var(--gold)">Cryptography + Security Expert</div>
+                <div class="exp-need">OTA hardware protocol security, neural auth system, zero-trust architecture
+                    design.</div>
+                <span class="exp-where" style="background:var(--gold-d);color:var(--gold)">IIT Madras, CDAC</span>
+            </div>
+            <div class="expert-card">
+                <div class="exp-role" style="color:var(--pink)">Industrial Designer</div>
+                <div class="exp-need">Physical form factor design, user experience of shape-shifting device, ergonomics.
+                </div>
+                <span class="exp-where" style="background:var(--pink-d);color:var(--pink)">NID Ahmedabad, IDC
+                    Mumbai</span>
+            </div>
+            <div class="expert-card">
+                <div class="exp-role" style="color:var(--purple)">OS / Systems Engineer</div>
+                <div class="exp-need">Custom Inevitable OS — real-time, adaptive, nano-matrix + BCI orchestration layer.
+                </div>
+                <span class="exp-where" style="background:var(--purple-d);color:var(--purple)">Ex-Google, Ex-Apple,
+                    Ex-Samsung</span>
+            </div>
+            <div class="expert-card">
+                <div class="exp-role" style="color:var(--teal)">IP / Patent Lawyer</div>
+                <div class="exp-need">Provisional patent filing, IP protection strategy, NDA frameworks, licensing
+                    agreements.</div>
+                <span class="exp-where" style="background:var(--teal-d);color:var(--teal)">Lucknow / Delhi IP
+                    Firms</span>
+            </div>
+            <div class="expert-card">
+                <div class="exp-role" style="color:var(--amber)">Manufacturing Engineer</div>
+                <div class="exp-need">Nano-scale manufacturing pipeline, quality control, assembly process for expansion
+                    cartridges.</div>
+                <span class="exp-where" style="background:var(--amber-d);color:var(--amber)">Ex-Samsung Mfg, Foxconn
+                    R&D</span>
+            </div>
+            <div class="expert-card">
+                <div class="exp-role" style="color:var(--coral)">Founder / Vision Lead</div>
+                <div class="exp-need">Tum. Direction, vision, business strategy, investor relations, product philosophy.
+                    Jo already hai.</div>
+                <span class="exp-where" style="background:var(--coral-d);color:var(--coral)">Shubh Katiyar — Sitapur,
+                    UP</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- BUILD TIMELINE -->
+    <section id="timeline" class="reveal">
+        <div class="section-label">04 — Build Timeline</div>
+        <h2 class="section-title">Phase by Phase — Kya kab hoga?</h2>
+        <p class="section-desc">Realistic timeline. Koi jhooth nahi — ye ek decade ka kaam hai. Har phase clear
+            deliverable ke saath.</p>
+
+        <div class="timeline">
+
+            <div class="tl-item">
+                <div class="tl-dot">P1</div>
+                <div class="tl-body">
+                    <div class="tl-phase">Phase 1</div>
+                    <div class="tl-title" style="color:var(--coral)">Foundation — IP + Network + Research</div>
+                    <div class="tl-duration" style="color:var(--coral)">0 to 12 months</div>
+                    <div class="tl-tasks">
+                        <div class="tl-task">Provisional patent file karo — Inevitable concept, nano-matrix expansion
+                            model, thought interface</div>
+                        <div class="tl-task">IP lawyer engage karo — NDA templates, IP assignment docs ready karo</div>
+                        <div class="tl-task">IIM Lucknow SRIJAN incubation mein apply karo — mentorship + legal support
+                        </div>
+                        <div class="tl-task">IIT Kanpur / IIT Bombay nanotechnology labs se contact karo — research
+                            collaboration</div>
+                        <div class="tl-task">Technical feasibility study commission karo — kaunsi technology kab ready
+                            hogi</div>
+                        <div class="tl-task">First advisor board banao — 1 nanotechnology expert, 1 BCI expert, 1
+                            business mentor</div>
+                        <div class="tl-task">Vision deck aur build blueprint finalize karo — investor ready version
+                        </div>
+                    </div>
+                    <div class="tl-budget">Est. Budget: ₹50,000 — ₹2,00,000</div>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot">P2</div>
+                <div class="tl-body">
+                    <div class="tl-phase">Phase 2</div>
+                    <div class="tl-title" style="color:var(--purple)">Validation — Research Partnerships + Seed</div>
+                    <div class="tl-duration" style="color:var(--purple)">Year 1 to Year 2</div>
+                    <div class="tl-tasks">
+                        <div class="tl-task">Academic research partnerships establish karo — IISc, IIT, international
+                            labs</div>
+                        <div class="tl-task">Co-founder dhundho — nanotechnology ya BCI background wala technical
+                            co-founder</div>
+                        <div class="tl-task">Seed funding raise karo — Angel investors, startup competitions, government
+                            grants (DST, NITI Aayog)</div>
+                        <div class="tl-task">Small R&D team form karo — 3 to 5 researchers initially</div>
+                        <div class="tl-task">Nano-particle behavior study shuru karo — lab scale experiments</div>
+                        <div class="tl-task">BCI prototype basic — EEG + simple intent classifier</div>
+                        <div class="tl-task">Startup competitions — Shark Tank India, TechSparks, iCreate</div>
+                    </div>
+                    <div class="tl-budget">Est. Budget: ₹50L — ₹2Cr (Seed Round)</div>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot">P3</div>
+                <div class="tl-body">
+                    <div class="tl-phase">Phase 3</div>
+                    <div class="tl-title" style="color:var(--teal)">Prototype — First Working Systems</div>
+                    <div class="tl-duration" style="color:var(--teal)">Year 2 to Year 4</div>
+                    <div class="tl-tasks">
+                        <div class="tl-task">Nano-Matrix Proof of Concept — small scale programmable matter
+                            demonstration</div>
+                        <div class="tl-task">Modular expansion system design — physical cartridge + absorption port
+                            prototype</div>
+                        <div class="tl-task">BCI v1 — basic intent classification working (5 to 10 commands)</div>
+                        <div class="tl-task">Wireless power receiver prototype — short range ambient charging demo</div>
+                        <div class="tl-task">Inevitable OS v0.1 — basic hardware orchestration layer</div>
+                        <div class="tl-task">Series A funding — ₹10Cr to ₹50Cr for full R&D team</div>
+                        <div class="tl-task">Dedicated lab setup — Bangalore ya Hyderabad (India's tech hub)</div>
+                    </div>
+                    <div class="tl-budget">Est. Budget: ₹10Cr — ₹50Cr (Series A)</div>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot">P4</div>
+                <div class="tl-body">
+                    <div class="tl-phase">Phase 4</div>
+                    <div class="tl-title" style="color:var(--amber)">Integration — Three Revolutions Unified</div>
+                    <div class="tl-duration" style="color:var(--amber)">Year 4 to Year 7</div>
+                    <div class="tl-tasks">
+                        <div class="tl-task">Nano-Matrix v1 — functional form-shifting prototype (phone to tablet)</div>
+                        <div class="tl-task">BCI v2 — continuous intent reading, 50+ commands, neural authentication
+                        </div>
+                        <div class="tl-task">Ambient power v1 — room-level wireless charging working</div>
+                        <div class="tl-task">Expansion Pack system fully functional — laptop + tablet packs working
+                        </div>
+                        <div class="tl-task">OTA hardware update protocol — first live demonstration</div>
+                        <div class="tl-task">Inevitable OS v1.0 — full integration of all three systems</div>
+                        <div class="tl-task">Series B — ₹200Cr+ for manufacturing pipeline setup</div>
+                    </div>
+                    <div class="tl-budget">Est. Budget: ₹100Cr — ₹500Cr (Series B)</div>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot">P5</div>
+                <div class="tl-body">
+                    <div class="tl-phase">Phase 5</div>
+                    <div class="tl-title" style="color:var(--green)">Launch — The Last Device</div>
+                    <div class="tl-duration" style="color:var(--green)">Year 7 to Year 10+</div>
+                    <div class="tl-tasks">
+                        <div class="tl-task">Consumer-ready Inevitable device — full three-revolution integration</div>
+                        <div class="tl-task">Manufacturing pipeline — nano-particle cartridge production at scale</div>
+                        <div class="tl-task">Ambient Power Infrastructure — partnership with cities, buildings, telecom
+                            companies</div>
+                        <div class="tl-task">Expansion Pack marketplace — launch official + third-party ecosystem</div>
+                        <div class="tl-task">Global patent filing — all core technologies protected worldwide</div>
+                        <div class="tl-task">Series C / IPO — mass market launch</div>
+                    </div>
+                    <div class="tl-budget">Est. Budget: ₹1000Cr+ (Series C / IPO)</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CHALLENGES -->
+    <section id="challenges" class="reveal">
+        <div class="section-label">05 — Real Challenges</div>
+        <h2 class="section-title">Kya kya rokne ki koshish karega?</h2>
+        <p class="section-desc">Seedha baat — ye problems real hain. Har challenge ke saath ek clear approach bhi hai.
+        </p>
+
+        <div class="challenge-grid">
+            <div class="challenge-card">
+                <div class="ch-num">CH-01</div>
+                <div class="ch-title" style="color:var(--red)">Nano-scale Manufacturing</div>
+                <div class="ch-problem">Billions of programmable nano-particles banana aur unhe control karna — ye
+                    world's hardest engineering challenge hai. Abhi sirf lab scale pe possible hai.</div>
+                <div class="ch-solution"
+                    style="background:rgba(93,232,158,0.06);border:1px solid rgba(93,232,158,0.15);color:var(--green)">
+                    Approach: Academic research partnerships → Small scale demo → Gradual scaling. 5 to 10 saal ka kaam.
+                </div>
+            </div>
+            <div class="challenge-card">
+                <div class="ch-num">CH-02</div>
+                <div class="ch-title" style="color:var(--red)">BCI Accuracy at Consumer Level</div>
+                <div class="ch-problem">Neural signals bahut noisy hote hain. Sochne ki galat interpretation — wrong
+                    action trigger. Consumer device mein 99%+ accuracy chahiye jo abhi exist nahi karti.</div>
+                <div class="ch-solution"
+                    style="background:rgba(93,232,158,0.06);border:1px solid rgba(93,232,158,0.15);color:var(--green)">
+                    Approach: Start with limited intent set (10 commands), gradually expand with AI training. Per-user
+                    personalization critical hai.</div>
+            </div>
+            <div class="challenge-card">
+                <div class="ch-num">CH-03</div>
+                <div class="ch-title" style="color:var(--red)">Ambient Power Infrastructure</div>
+                <div class="ch-problem">Power fields wirelessly transmit karna safe nahi hai human body ke paas at high
+                    intensity. Regulatory approvals worldwide — decades ka kaam. Infrastructure cost astronomical hai.
+                </div>
+                <div class="ch-solution"
+                    style="background:rgba(93,232,158,0.06);border:1px solid rgba(93,232,158,0.15);color:var(--green)">
+                    Approach: Phase 1 mein traditional charging rakho, Ambient Power infrastructure ready hone par
+                    integrate karo — long term vision.</div>
+            </div>
+            <div class="challenge-card">
+                <div class="ch-num">CH-04</div>
+                <div class="ch-title" style="color:var(--red)">Heat Management</div>
+                <div class="ch-problem">Nano-particles rearrange hote waqt extreme heat generate hogi. User ke haath
+                    mein device burn nahi ho sakta. Thermal management at nano scale — unsolved problem abhi.</div>
+                <div class="ch-solution"
+                    style="background:rgba(93,232,158,0.06);border:1px solid rgba(93,232,158,0.15);color:var(--green)">
+                    Approach: Metamaterial heat sinks + phase-change cooling materials research. Restructuring speed
+                    limit karo initially.</div>
+            </div>
+            <div class="challenge-card">
+                <div class="ch-num">CH-05</div>
+                <div class="ch-title" style="color:var(--red)">Patents by Big Tech First</div>
+                <div class="ch-problem">Apple, Samsung, Google sab is direction mein kaam kar rahe hain. Agar unhone
+                    pehle patent file kiya — Inevitable legally blocked ho sakta hai.</div>
+                <div class="ch-solution"
+                    style="background:rgba(93,232,158,0.06);border:1px solid rgba(93,232,158,0.15);color:var(--green)">
+                    Approach: Provisional patent ASAP file karo. Unique angle — nano-particle expansion cartridge model
+                    — ye specific enough hai.</div>
+            </div>
+            <div class="challenge-card">
+                <div class="ch-num">CH-06</div>
+                <div class="ch-title" style="color:var(--red)">Funding at India Level</div>
+                <div class="ch-problem">Deep tech ko India mein fund karna mushkil hai. VCs typically 3 to 5 saal return
+                    chahte hain — ye 10+ saal ka project hai. Infrastructure cost crores mein hai.</div>
+                <div class="ch-solution"
+                    style="background:rgba(93,232,158,0.06);border:1px solid rgba(93,232,158,0.15);color:var(--green)">
+                    Approach: Government grants pehle — DST, NITI Aayog, Startup India. Academic funding. International
+                    VCs deep tech ke liye. Patient capital dhundho.</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- BUDGET BREAKDOWN -->
+    <section id="budget" class="reveal">
+        <div class="section-label">06 — Budget Breakdown</div>
+        <h2 class="section-title">Kitna lagega?</h2>
+        <p class="section-desc">Phase-wise realistic budget — kahan kharcha hoga aur kahan se aayega paisa.</p>
+
+        <table class="req-table">
+            <thead>
+                <tr>
+                    <th>Phase</th>
+                    <th>What Costs Money</th>
+                    <th>Estimated Range</th>
+                    <th>Funding Source</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Phase 1 — Foundation</td>
+                    <td>Patent filing, IP lawyer, travel to IITs, document creation</td>
+                    <td>₹50K — ₹2L</td>
+                    <td><span class="status exists">Self / Family</span></td>
+                </tr>
+                <tr>
+                    <td>Phase 2 — Validation</td>
+                    <td>Research team (3 to 5 people), lab access fees, equipment, early experiments</td>
+                    <td>₹50L — ₹2Cr</td>
+                    <td><span class="status early">Angel + Govt Grants</span></td>
+                </tr>
+                <tr>
+                    <td>Phase 3 — Prototype</td>
+                    <td>Full R&D team (15 to 20 people), dedicated lab, nano-equipment, BCI hardware</td>
+                    <td>₹10Cr — ₹50Cr</td>
+                    <td><span class="status early">Series A</span></td>
+                </tr>
+                <tr>
+                    <td>Phase 4 — Integration</td>
+                    <td>Large team (50+ people), manufacturing R&D, advanced labs, global partnerships</td>
+                    <td>₹100Cr — ₹500Cr</td>
+                    <td><span class="status research">Series B</span></td>
+                </tr>
+                <tr>
+                    <td>Phase 5 — Launch</td>
+                    <td>Manufacturing plant, supply chain, global marketing, infrastructure partnerships</td>
+                    <td>₹1000Cr+</td>
+                    <td><span class="status future">Series C / IPO</span></td>
+                </tr>
+                <tr style="background:rgba(255,112,112,0.04)">
+                    <td style="color:var(--coral);font-weight:700">Total (Full Build)</td>
+                    <td style="color:var(--coral)">End-to-end from idea to consumer product</td>
+                    <td style="color:var(--coral);font-weight:700">₹1200Cr+ ($150M+)</td>
+                    <td><span class="status future">Multi-Round + IPO</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div
+            style="margin-top:32px;padding:24px;background:var(--s1);border:1px solid rgba(255,112,112,0.2);border-radius:16px;">
+            <div
+                style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--coral);margin-bottom:12px;text-transform:uppercase;">
+                Important Reality Check</div>
+            <div style="font-size:14px;color:var(--muted);line-height:1.8;">
+                Ye numbers scary lagte hain — but yaad rakho. <span style="color:var(--text);">Tesla Inc. ne $200M+
+                    raise kiya tha sirf ek electric car banana ke liye.</span> SpaceX ne $1B+ raise kiya tha reusable
+                rockets ke liye. Inevitable teen technologies simultaneously advance kar raha hai — budget is hisaab se
+                reasonable hai. <br><br>
+                <span style="color:var(--text);">Phase 1 ka budget sirf ₹50K se ₹2L hai — jo aaj se shuru ho sakta
+                    hai.</span> Ek step at a time.
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- FIRST 30 DAYS -->
+    <section class="reveal">
+        <div class="section-label">07 — Start Here</div>
+        <h2 class="section-title">Pehle 30 din mein kya karo?</h2>
+        <p class="section-desc">Abhi. Aaj se. Koi funding nahi chahiye. Koi team nahi chahiye. Sirf ye steps.</p>
+
+        <div class="card-grid-3">
+            <div class="build-card teal">
+                <div class="bc-icon">①</div>
+                <div class="bc-title" style="color:var(--teal)">Week 1 — Legal Foundation</div>
+                <div class="bc-desc">Email timestamp — done already. Notary se IP Assignment Document banwao. ₹500 ka
+                    kaam. Lucknow mein milega.</div>
+                <span class="bc-tag teal">Cost: ₹500</span>
+            </div>
+            <div class="build-card purple">
+                <div class="bc-icon">②</div>
+                <div class="bc-title" style="color:var(--purple)">Week 2 — IP Lawyer Contact</div>
+                <div class="bc-desc">Delhi ya Lucknow mein IP law firm dhundho. Provisional patent ke baare mein consult
+                    karo. Pehli meeting aksar free hoti hai.</div>
+                <span class="bc-tag purple">Cost: ₹0 — ₹5K</span>
+            </div>
+            <div class="build-card amber">
+                <div class="bc-icon">③</div>
+                <div class="bc-title" style="color:var(--amber)">Week 3 — IIM Lucknow SRIJAN</div>
+                <div class="bc-desc">SRIJAN incubation center mein apply karo. Website: srijan.iimlinc.com. Early stage
+                    ideas accept karte hain — free mentorship milta hai.</div>
+                <span class="bc-tag amber">Cost: ₹0</span>
+            </div>
+            <div class="build-card blue">
+                <div class="bc-icon">④</div>
+                <div class="bc-title" style="color:var(--blue)">Week 3 — IIT Kanpur Email</div>
+                <div class="bc-desc">IIT Kanpur MSE (Materials Science) department ke professors ko email karo. Research
+                    collaboration interest express karo. NDA ke baad share karo concept.</div>
+                <span class="bc-tag blue">Cost: ₹0</span>
+            </div>
+            <div class="build-card coral">
+                <div class="bc-icon">⑤</div>
+                <div class="bc-title" style="color:var(--coral)">Week 4 — LinkedIn Network</div>
+                <div class="bc-desc">Nanotechnology, BCI, wireless power researchers ko LinkedIn pe connect karo.
+                    Ezsnippet jaisa approach — short, bold, intriguing note.</div>
+                <span class="bc-tag coral">Cost: ₹0</span>
+            </div>
+            <div class="build-card green">
+                <div class="bc-icon">⑥</div>
+                <div class="bc-title" style="color:var(--green)">Month 2 — Startup India Register</div>
+                <div class="bc-desc">startupindia.gov.in pe register karo. DPIIT recognition milega — tax benefits, govt
+                    grants ke liye eligible ho jaoge, aur credibility milegi.</div>
+                <span class="bc-tag green">Cost: ₹0</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+    <footer>Inevitable · Build Blueprint v1.0 · © 2025 Shubh Katiyar · Sitapur, UP · All Rights Reserved</footer>
+
+    <!-- MODAL -->
+    <div id="detailOverlay" onclick="closeModal(event)">
+        <div id="detailModal">
+            <div class="modal-header">
+                <div class="modal-header-top">
+                    <button class="btn-back-top" onclick="closeModal()">← Back</button>
+                </div>
+                <div>
+                    <div class="modal-tag" id="mTag"></div>
+                    <div class="modal-title" id="mTitle"></div>
+                    <div class="modal-role" id="mRole"></div>
+                </div>
+            </div>
+            <div class="modal-body" id="mBody"></div>
+            <div class="modal-footer">
+                <button class="btn-close" onclick="closeModal()">← Go Back</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const MODAL_DATA = {
+            'comp-nano': {
+                color: '#8b6dff', tag: 'Core Component', title: 'Nano-Matrix Core', role: 'Device ka physical living body — programmable nano-particle lattice.',
+                sections: [
+                    { title: 'Kya banana padega', points: ['Billions of nano-particles synthesize karna at device scale', 'Particles ko electrically controllable banana — individual addressability', 'Rigid aur flexible states dono support karna', 'Heat management system — restructuring ke waqt temperature control', 'Self-healing capability — damaged particles ko replace karna'] },
+                    { title: 'Research Starting Points', points: ['Carnegie Mellon Claytronics Lab — catom research papers padho', 'MIT Self-Assembly Lab — programmable matter experiments', 'DARPA DSO Programmable Matter project documentation', 'IIT Bombay Nanoscience Lab — India mein sabse advanced'] }
+                ]
+            },
+            'comp-bci': {
+                color: '#00e0b0', tag: 'Core Component', title: 'Neural Interface System', role: 'Thought ko digital command mein convert karna.',
+                sections: [
+                    { title: 'Kya banana padega', points: ['Multi-channel EEG sensor array — high density, low noise', 'fNIRS (functional near-infrared spectroscopy) integration — better depth', 'Real-time signal processing chip — onboard, <10ms latency', 'Intent classification AI — trained on millions of neural patterns', 'Per-user personalization engine — har insaan ki signals alag hain', 'Neural authentication module — owner identification'] },
+                    { title: 'Existing Tech to Build On', points: ['OpenBCI — open source EEG hardware (good starting point)', 'Emotiv EPOC — consumer EEG reference design', 'Meta BCI research papers — 2023 onwards very promising', 'MNE-Python — open source neural signal processing library'] }
+                ]
+            },
+            'comp-power': {
+                color: '#ffb547', tag: 'Core Component', title: 'Ambient Power System', role: 'Wireless continuous power — kabhi plug in mat karo.',
+                sections: [
+                    { title: 'Kya banana padega', points: ['Resonant inductive coupling receiver — highly efficient, small form factor', 'Power management IC — received power ko device ke liye regulate karna', 'Frequency tuning system — different infrastructure frequencies support karna', 'Safety monitoring — SAR (Specific Absorption Rate) human safety compliance', 'Backup micro-supercapacitor — brief infrastructure gaps ke liye'] },
+                    { title: 'Infrastructure Side (Future)', points: ['Room-level transmitters — buildings mein install', 'City grid integration — telecom towers pe power transmitters', 'Regulatory framework — FCC, TRAI approval needed', 'Partnership model — buildings pay subscription, users get power'] }
+                ]
+            },
+            'comp-os': {
+                color: '#5aabff', tag: 'Core Component', title: 'Inevitable OS', role: 'Custom operating system — sab kuch orchestrate karta hai.',
+                sections: [
+                    { title: 'Kya banana padega', points: ['Real-time nano-matrix controller — particle state management', 'BCI input handler — neural signal to OS command pipeline', 'Form factor manager — phone/tablet/laptop mode transitions', 'OTA hardware update engine — cryptographic verification + execution', 'Power management orchestrator — ambient + backup power balancing', 'App ecosystem — developers ke liye new APIs'] },
+                    { title: 'Tech Stack', points: ['Base: Custom Linux kernel (real-time patch)', 'Language: Rust for safety-critical components, C for drivers', 'BCI layer: Python + TensorFlow Lite (on-device inference)', 'Security: OP-TEE (Trusted Execution Environment)', 'Update protocol: Custom cryptographic signing system'] }
+                ]
+            },
+            'comp-expansion': {
+                color: '#ff7070', tag: 'Core Component', title: 'Expansion Pack System', role: 'Nano-particle cartridge — ek baar insert, hamesha ke liye upgrade.',
+                sections: [
+                    { title: 'Kya banana padega', points: ['Physical cartridge design — nano-particle containment vessel', 'Absorption port — device ka physical interface with cartridge', 'Particle migration protocol — controlled absorption into main matrix', 'Cryptographic verification — fake cartridges block karna', 'Inventory tracking — device ko pata ho kitne particles hain kitne type ke', 'Form factor unlock signal — particles absorb hone ke baad mode enable'] },
+                    { title: 'Manufacturing', points: ['Nano-particle synthesis facility chahiye', 'Cartridge fill line — precise particle counting per cartridge', 'QC — every cartridge verified before shipping', 'Tamper-evident packaging — security critical'] }
+                ]
+            },
+            'comp-security': {
+                color: '#5de89e', tag: 'Core Component', title: 'Neural Auth + Security', role: 'Zero-trust architecture — sirf owner ka access.',
+                sections: [
+                    { title: 'Kya banana padega', points: ['Neural signature enrollment — first-time owner setup', 'Continuous authentication — har action pe background verification', 'Anti-spoofing layer — recorded signals se protect karna', 'OTA update chain of trust — manufacturer → device cryptographic handshake', 'Remote wipe — stolen device ko brick karna via secure signal', 'Privacy engine — neural data kabhi cloud pe nahi jaata'] }
+                ]
+            },
+            'comp-display': {
+                color: '#ffd700', tag: 'Core Component', title: 'Adaptive Display Engine', role: 'Screen jo expand, contract, aur project kar sake.',
+                sections: [
+                    { title: 'Kya banana padega', points: ['Nano-particle based flexible display substrate', 'Dynamic resolution scaling — form factor ke hisaab se', 'Projection module — wall pe ya air mein display throw karna', 'Brightness auto-adjust — ambient light sensing', 'Eye-tracking integration — display follows gaze'] }
+                ]
+            },
+            'comp-mfg': {
+                color: '#ff6eb4', tag: 'Core Component', title: 'Manufacturing Pipeline', role: 'Consumer scale par nano-technology produce karna.',
+                sections: [
+                    { title: 'Facilities Required', points: ['Class 100 cleanroom — nano-particle synthesis ke liye', 'Electron microscopy lab — QC at nano scale', 'Particle characterization equipment — size, charge, behavior verification', 'Cartridge assembly line — automated, high precision', 'Final device assembly — nano-matrix integration into device body', 'Testing chamber — every device full functionality verification'] }
+                ]
+            }
+        };
+
+        function openModal(id) {
+            const d = MODAL_DATA[id]; if (!d) return;
+            document.getElementById('mTag').textContent = d.tag;
+            document.getElementById('mTag').style.color = d.color;
+            document.getElementById('mTitle').textContent = d.title;
+            document.getElementById('mTitle').style.color = d.color;
+            document.getElementById('mRole').textContent = d.role;
+            let html = '';
+            d.sections.forEach(s => {
+                html += `<div class="modal-section"><div class="modal-section-title">${s.title || ''}</div>`;
+                if (s.points) s.points.forEach(p => {
+                    html += `<div class="modal-point"><div class="modal-dot" style="background:${d.color}"></div><div class="modal-text">${p}</div></div>`;
+                });
+                html += '</div>';
+            });
+            document.getElementById('mBody').innerHTML = html;
+            document.getElementById('detailOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(e) {
+            if (e && e.target !== document.getElementById('detailOverlay') && !e.target.closest('.btn-close') && !e.target.closest('.btn-back-top')) return;
+            document.getElementById('detailOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+<a href="inevitable_index.html" style="position:fixed;bottom:80px;right:28px;z-index:9999;font-family:DM Mono,monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;border-radius:24px;text-decoration:none;color:#8b6dff;background:rgba(8,8,15,0.85);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(12px);">← Intent</a><a href="index.html" style="position:fixed;bottom:28px;right:28px;z-index:9999;font-family:DM Mono,monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;border-radius:24px;text-decoration:none;color:rgba(228,226,245,0.6);background:rgba(8,8,15,0.85);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(12px);">← Home</a></body>
+
+</html>

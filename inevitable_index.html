@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inevitable — Post-Device Era Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06060a;
+  --s1: #0e0e16;
+  --s2: #14141f;
+  --s3: #1a1a28;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.12);
+  --text: #dddaf0;
+  --muted: rgba(221,218,240,0.4);
+  --hint: rgba(221,218,240,0.2);
+  --purple: #8b6dff;
+  --purple-d: rgba(139,109,255,0.12);
+  --teal: #00e0b0;
+  --teal-d: rgba(0,224,176,0.1);
+  --amber: #ffb547;
+  --amber-d: rgba(255,181,71,0.1);
+  --blue: #5aabff;
+  --blue-d: rgba(90,171,255,0.1);
+  --coral: #ff7070;
+  --coral-d: rgba(255,112,112,0.1);
+  --green: #5de89e;
+  --green-d: rgba(93,232,158,0.1);
+  --red: #ff5555;
+  --red-d: rgba(255,85,85,0.1);
+  --gold: #ffd700;
+  --gold-d: rgba(255,215,0,0.1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Sora', sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    linear-gradient(rgba(139,109,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,109,255,0.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  pointer-events:none; z-index:0;
+}
+nav {
+  position:fixed; top:0; left:0; right:0;
+  z-index:100;
+  background:rgba(6,6,10,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:0 40px; height:56px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.nav-logo { font-family:'Instrument Serif',serif; font-size:22px; color:var(--purple); letter-spacing:-0.5px; }
+.nav-logo span { color:var(--text); font-size:13px; font-family:'DM Mono',monospace; margin-left:8px; opacity:0.4; }
+.nav-links { display:flex; gap:6px; list-style:none; }
+.nav-links a { color:var(--muted); text-decoration:none; font-size:12px; font-family:'DM Mono',monospace; padding:6px 12px; border-radius:6px; transition:all 0.2s; letter-spacing:0.5px; }
+.nav-links a:hover { color:var(--text); background:var(--s2); }
+.hero {
+  position:relative; z-index:1;
+  min-height:100vh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:80px 40px 60px;
+}
+.hero-tag {
+  font-family:'DM Mono',monospace; font-size:11px; letter-spacing:3px; color:var(--purple);
+  border:1px solid rgba(139,109,255,0.25); padding:6px 16px; border-radius:20px;
+  margin-bottom:28px; text-transform:uppercase; animation:fadeUp 0.6s ease both;
+}
+.hero h1 {
+  font-family:'Instrument Serif',serif; font-size:clamp(56px,9vw,100px); font-weight:400;
+  letter-spacing:-3px; line-height:1; margin-bottom:12px; animation:fadeUp 0.6s ease 0.1s both;
+  background:linear-gradient(160deg,#fff 40%,rgba(139,109,255,0.7) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.hero-italic { font-style:italic; color:var(--purple); -webkit-text-fill-color:var(--purple); }
+.hero-sub { font-size:16px; color:var(--muted); max-width:560px; animation:fadeUp 0.6s ease 0.2s both; line-height:1.8; margin-bottom:40px; }
+.hero-stats { display:flex; gap:40px; animation:fadeUp 0.6s ease 0.3s both; flex-wrap:wrap; justify-content:center; }
+.stat { text-align:center; }
+.stat-num { font-family:'DM Mono',monospace; font-size:28px; color:var(--purple); display:block; }
+.stat-label { font-size:12px; color:var(--muted); letter-spacing:0.5px; }
+.scroll-hint {
+  position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  color:var(--hint); font-size:11px; font-family:'DM Mono',monospace; letter-spacing:2px;
+  animation:bounce 2s ease-in-out infinite;
+}
+.scroll-hint::after { content:''; width:1px; height:40px; background:linear-gradient(to bottom,var(--hint),transparent); }
+section { position:relative; z-index:1; padding:80px 40px; max-width:1100px; margin:0 auto; }
+.section-label { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:3px; color:var(--purple); text-transform:uppercase; margin-bottom:12px; opacity:0.7; }
+.section-title { font-family:'Instrument Serif',serif; font-size:clamp(28px,4vw,42px); font-weight:400; letter-spacing:-1px; margin-bottom:16px; line-height:1.15; }
+.section-desc { color:var(--muted); font-size:15px; max-width:620px; line-height:1.8; margin-bottom:48px; }
+.divider { width:100%; max-width:1100px; margin:0 auto; height:1px; background:linear-gradient(to right,transparent,var(--border2),transparent); }
+.pipeline { display:flex; flex-direction:column; align-items:center; gap:0; position:relative; }
+.pipe-node {
+  width:100%; max-width:680px; border-radius:16px; border:1px solid var(--border);
+  background:var(--s1); padding:20px 28px; position:relative; cursor:pointer; transition:all 0.2s;
+}
+.pipe-node:hover { transform:translateY(-2px); }
+.pipe-node.purple { border-color:rgba(139,109,255,0.2); background:linear-gradient(135deg,var(--s1),rgba(139,109,255,0.05)); }
+.pipe-node.purple:hover { box-shadow:0 8px 32px rgba(139,109,255,0.12); border-color:rgba(139,109,255,0.4); }
+.pipe-node.teal { border-color:rgba(0,224,176,0.2); background:linear-gradient(135deg,var(--s1),rgba(0,224,176,0.04)); }
+.pipe-node.teal:hover { box-shadow:0 8px 32px rgba(0,224,176,0.1); border-color:rgba(0,224,176,0.4); }
+.pipe-node.amber { border-color:rgba(255,181,71,0.2); background:linear-gradient(135deg,var(--s1),rgba(255,181,71,0.04)); }
+.pipe-node.amber:hover { box-shadow:0 8px 32px rgba(255,181,71,0.1); border-color:rgba(255,181,71,0.4); }
+.pipe-node.blue { border-color:rgba(90,171,255,0.2); background:linear-gradient(135deg,var(--s1),rgba(90,171,255,0.04)); }
+.pipe-node.blue:hover { box-shadow:0 8px 32px rgba(90,171,255,0.1); border-color:rgba(90,171,255,0.4); }
+.pipe-node.coral { border-color:rgba(255,112,112,0.2); background:linear-gradient(135deg,var(--s1),rgba(255,112,112,0.04)); }
+.pipe-node.coral:hover { box-shadow:0 8px 32px rgba(255,112,112,0.1); border-color:rgba(255,112,112,0.4); }
+.pipe-node.gold { border-color:rgba(255,215,0,0.2); background:linear-gradient(135deg,var(--s1),rgba(255,215,0,0.04)); }
+.pipe-node.gold:hover { box-shadow:0 8px 32px rgba(255,215,0,0.1); border-color:rgba(255,215,0,0.4); }
+.pn-layer { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; opacity:0.45; margin-bottom:4px; }
+.pn-title { font-size:18px; font-weight:600; margin-bottom:4px; }
+.pn-sub { font-size:13px; color:var(--muted); }
+.pn-badge { position:absolute; right:20px; top:50%; transform:translateY(-50%); font-family:'DM Mono',monospace; font-size:10px; letter-spacing:1px; padding:4px 10px; border-radius:20px; border:1px solid var(--border2); color:var(--muted); }
+.connector { width:1px; height:28px; background:linear-gradient(to bottom,rgba(255,255,255,0.1),rgba(255,255,255,0.02)); position:relative; flex-shrink:0; }
+.connector::after { content:''; position:absolute; bottom:-1px; left:50%; transform:translateX(-50%); border-left:4px solid transparent; border-right:4px solid transparent; border-top:5px solid rgba(255,255,255,0.1); }
+.cluster { width:100%; max-width:680px; border:1px dashed rgba(139,109,255,0.2); border-radius:16px; padding:16px; background:rgba(139,109,255,0.02); }
+.cluster.teal-cl { border-color:rgba(0,224,176,0.2); background:rgba(0,224,176,0.02); }
+.cluster.amber-cl { border-color:rgba(255,181,71,0.2); background:rgba(255,181,71,0.02); }
+.cluster-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--purple); text-align:center; margin-bottom:12px; opacity:0.6; text-transform:uppercase; }
+.cluster.teal-cl .cluster-label { color:var(--teal); }
+.cluster.amber-cl .cluster-label { color:var(--amber); }
+.cluster-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.cluster-grid.triple { grid-template-columns:1fr 1fr 1fr; }
+.spec-card { background:var(--s2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; cursor:pointer; transition:all 0.18s; position:relative; overflow:hidden; }
+.spec-card::before { content:''; position:absolute; top:0; left:0; width:3px; height:100%; border-radius:3px 0 0 3px; }
+.spec-card.teal::before { background:var(--teal); }
+.spec-card.amber::before { background:var(--amber); }
+.spec-card.blue::before { background:var(--blue); }
+.spec-card.coral::before { background:var(--coral); }
+.spec-card.purple::before { background:var(--purple); }
+.spec-card.gold::before { background:var(--gold); }
+.spec-card:hover { transform:translateY(-1px); border-color:var(--border2); }
+.sc-name { font-size:13px; font-weight:600; margin-bottom:2px; }
+.sc-desc { font-size:11px; color:var(--muted); }
+.parallel-note { text-align:center; margin-top:10px; font-size:11px; font-family:'DM Mono',monospace; color:var(--muted); letter-spacing:1px; }
+#detailOverlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,0.6); backdrop-filter:blur(6px);
+  z-index:200; align-items:center; justify-content:center; padding:20px;
+}
+#detailOverlay.open { display:flex; }
+#detailModal {
+  background:var(--s1); border:1px solid var(--border2); border-radius:20px;
+  width:100%; max-width:560px; max-height:80vh; overflow-y:auto;
+  animation:modalIn 0.22s ease; display:flex; flex-direction:column;
+}
+@keyframes modalIn { from{opacity:0;transform:scale(0.95) translateY(10px)} to{opacity:1;transform:scale(1) translateY(0)} }
+.modal-header { padding:24px 32px 20px; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--s1); border-radius:20px 20px 0 0; display:flex; flex-direction:column; gap:12px; }
+.modal-header-top { display:flex; justify-content:space-between; align-items:center; }
+.btn-back-top { background:transparent; border:1px solid var(--border2); color:var(--text); padding:6px 14px; border-radius:8px; font-family:'DM Mono',monospace; font-size:12px; cursor:pointer; transition:all 0.2s; display:inline-flex; align-items:center; gap:6px; }
+.btn-back-top:hover { background:var(--s2); border-color:var(--purple); }
+.modal-tag { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; opacity:0.6; }
+.modal-title { font-family:'Instrument Serif',serif; font-size:26px; line-height:1.2; margin-bottom:6px; }
+.modal-role { font-size:13px; color:var(--muted); line-height:1.6; }
+.modal-body { padding:24px 32px 32px; flex-grow:1; }
+.modal-section { margin-bottom:24px; }
+.modal-section-title { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+.modal-point { display:flex; gap:10px; align-items:flex-start; margin-bottom:10px; }
+.modal-dot { width:5px; height:5px; border-radius:50%; margin-top:7px; flex-shrink:0; }
+.modal-text { font-size:14px; line-height:1.7; color:var(--muted); }
+.modal-text strong { color:var(--text); font-weight:500; }
+.modal-footer { padding:16px 32px; border-top:1px solid var(--border); background:var(--s1); border-radius:0 0 20px 20px; position:sticky; bottom:0; display:flex; justify-content:flex-end; }
+.btn-back { background:var(--purple); color:#fff; border:none; padding:10px 20px; border-radius:8px; font-family:'Sora',sans-serif; font-size:13px; font-weight:500; cursor:pointer; transition:all 0.2s; box-shadow:0 4px 12px rgba(139,109,255,0.2); }
+.btn-back:hover { background:#7a5ce6; transform:translateY(-1px); }
+.tech-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+.tech-card { background:var(--s1); border:1px solid var(--border); border-radius:14px; padding:20px; cursor:pointer; transition:all 0.2s; }
+.tech-card:hover { transform:translateY(-2px); border-color:var(--border2); }
+.tc-name { font-size:16px; font-weight:600; margin-bottom:4px; }
+.tc-role { font-size:12px; color:var(--muted); margin-bottom:10px; }
+.tc-tag { display:inline-block; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:1px; padding:3px 8px; border-radius:4px; }
+.roadmap { display:flex; flex-direction:column; gap:0; position:relative; }
+.roadmap::before { content:''; position:absolute; left:24px; top:24px; bottom:24px; width:1px; background:linear-gradient(to bottom,var(--purple),rgba(139,109,255,0.1)); }
+.rm-item { display:flex; gap:24px; padding:0 0 36px 0; position:relative; }
+.rm-dot { width:48px; height:48px; border-radius:50%; border:1px solid var(--border2); background:var(--s1); display:flex; align-items:center; justify-content:center; font-family:'DM Mono',monospace; font-size:12px; flex-shrink:0; z-index:1; }
+.rm-content { flex:1; }
+.rm-phase { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:2px; color:var(--muted); margin-bottom:6px; text-transform:uppercase; }
+.rm-title { font-size:17px; font-weight:600; margin-bottom:8px; }
+.rm-tasks { display:flex; flex-direction:column; gap:6px; }
+.rm-task { font-size:13px; color:var(--muted); display:flex; gap:8px; align-items:flex-start; }
+.rm-task::before { content:'—'; color:var(--purple); flex-shrink:0; }
+.era-table { width:100%; border-collapse:collapse; border-radius:12px; overflow:hidden; }
+.era-table th { background:rgba(139,109,255,0.15); padding:12px 16px; text-align:left; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--purple); }
+.era-table td { padding:12px 16px; font-size:13px; border-bottom:1px solid var(--border); color:var(--muted); }
+.era-table tr:last-child td { border-bottom:none; }
+.era-table tr.highlight td { background:rgba(139,109,255,0.08); color:var(--text); }
+.era-table tr.highlight td:first-child { color:var(--purple); font-weight:600; }
+footer { position:relative; z-index:1; text-align:center; padding:48px 40px; border-top:1px solid var(--border); color:var(--hint); font-family:'DM Mono',monospace; font-size:12px; letter-spacing:1px; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+.reveal { opacity:0; transform:translateY(24px); transition:opacity 0.6s ease,transform 0.6s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Inevitable <span>v1.0 Post-Device Era Blueprint</span></div>
+  <ul class="nav-links">
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#pipeline">Architecture</a></li>
+    <li><a href="#era">Era Map</a></li>
+    <li><a href="#tech">Technology</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Post-Device Era Blueprint</div>
+  <h1>Inevitable <span class="hero-italic">.</span></h1>
+  <p class="hero-sub">The last device humanity will ever need. Nano-Matrix hardware, thought-based interface, and ambient wireless power — three revolutions. One device. Forever.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">1</span><span class="stat-label">Device. Forever.</span></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Revolutions</span></div>
+    <div class="stat"><span class="stat-num">0</span><span class="stat-label">Replacements</span></div>
+    <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Form Factors</span></div>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- VISION -->
+<section id="vision" class="reveal">
+  <div class="section-label">01 — Vision</div>
+  <h2 class="section-title">Kya hai Inevitable?</h2>
+  <p class="section-desc">Ek universal personal device jahan user sirf ek base unit kharidta hai — aur phir nano-particle expansion packs se phone, laptop, tablet sab ek hi device mein unlock karta hai. Sochte hi respond karta hai. Kabhi charge nahi karna.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;">
+    <div class="tech-card" onclick="openModal('vision-nano')">
+      <div class="tc-name" style="color:var(--purple)">Nano-Matrix Core</div>
+      <div class="tc-role">Programmable nano-particles jo device ko andar se restructure karte hain. Koi physical swap nahi.</div>
+      <span class="tc-tag" style="background:var(--purple-d);color:var(--purple)">Revolution 1</span>
+    </div>
+    <div class="tech-card" onclick="openModal('vision-thought')">
+      <div class="tc-name" style="color:var(--teal)">Thought Interface</div>
+      <div class="tc-role">Non-invasive neural reading. Socho — screen saamne aa jaye. Haath uthane ki zaroorat nahi.</div>
+      <span class="tc-tag" style="background:var(--teal-d);color:var(--teal)">Revolution 2</span>
+    </div>
+    <div class="tech-card" onclick="openModal('vision-power')">
+      <div class="tc-name" style="color:var(--amber)">Ambient Power</div>
+      <div class="tc-role">Wireless power field jo continuously device ko charge kare. Battery ka concept khatam.</div>
+      <span class="tc-tag" style="background:var(--amber-d);color:var(--amber)">Revolution 3</span>
+    </div>
+    <div class="tech-card" onclick="openModal('vision-modular')">
+      <div class="tc-name" style="color:var(--blue)">Modular Expansion</div>
+      <div class="tc-role">Phone base hai. Laptop pack kharido — particles absorb hote hain. Tablet pack — same device expand hoti hai.</div>
+      <span class="tc-tag" style="background:var(--blue-d);color:var(--blue)">Core Model</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PIPELINE / ARCHITECTURE -->
+<section id="pipeline" class="reveal">
+  <div class="section-label">02 — Device Architecture</div>
+  <h2 class="section-title">How Inevitable Works</h2>
+  <p class="section-desc">User se thought tak — aur thought se reality tak. Har layer pe tap karke detail padho.</p>
+
+  <div class="pipeline">
+
+    <!-- USER INTENT -->
+    <div class="pipe-node" style="border-color:rgba(255,255,255,0.12)" onclick="openModal('user')">
+      <div class="pn-layer">Start</div>
+      <div class="pn-title" style="color:var(--text)">User Intent</div>
+      <div class="pn-sub">Koi bhi kaam — call karna, document banana, movie dekhna, presentation dena</div>
+      <div class="pn-badge">Entry</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- NEURAL READER -->
+    <div class="pipe-node teal" onclick="openModal('neural')">
+      <div class="pn-layer">Layer 1 — Thought Interface</div>
+      <div class="pn-title" style="color:var(--teal)">Neural Signal Reader</div>
+      <div class="pn-sub">Non-invasive sensors user ka intent detect karte hain — bina touch, bina bolne ke</div>
+      <div class="pn-badge">BCI Layer</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- INTENT PROCESSOR -->
+    <div class="pipe-node purple" onclick="openModal('intent')">
+      <div class="pn-layer">Layer 2 — Core Brain</div>
+      <div class="pn-title" style="color:var(--purple)">Intent Processor AI</div>
+      <div class="pn-sub">Signal ko samjhta hai — kaunsa mode chahiye, kaunsi particles activate karni hain, kya display karna hai</div>
+      <div class="pn-badge">Master Router</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- FORM DECIDER -->
+    <div class="cluster teal-cl">
+      <div class="cluster-label">Layer 3 — Form Factor Decision (Nano-Matrix)</div>
+      <div class="cluster-grid triple">
+        <div class="spec-card teal" onclick="openModal('form-phone')">
+          <div class="sc-name" style="color:var(--teal)">Phone Mode</div>
+          <div class="sc-desc">Base nano-matrix — compact, pocket ready</div>
+        </div>
+        <div class="spec-card amber" onclick="openModal('form-tablet')">
+          <div class="sc-name" style="color:var(--amber)">Tablet Mode</div>
+          <div class="sc-desc">Tablet Pack particles absorb ho chuki hain</div>
+        </div>
+        <div class="spec-card blue" onclick="openModal('form-laptop')">
+          <div class="sc-name" style="color:var(--blue)">Laptop Mode</div>
+          <div class="sc-desc">Laptop Pack particles absorb ho chuki hain</div>
+        </div>
+      </div>
+      <div class="parallel-note">Intent ke hisaab se automatic form select hota hai</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- NANO RESTRUCTURE -->
+    <div class="pipe-node amber" onclick="openModal('nano')">
+      <div class="pn-layer">Layer 4 — Physical Restructure</div>
+      <div class="pn-title" style="color:var(--amber)">Nano-Matrix Restructuring Engine</div>
+      <div class="pn-sub">Particles physically rearrange hoti hain — screen expand, keyboard surface, projection module — sab andar se</div>
+      <div class="pn-badge">Core Hardware</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- EXPANSION SYSTEM -->
+    <div class="cluster amber-cl">
+      <div class="cluster-label">Layer 5 — Particle Expansion System (Add-On Packs)</div>
+      <div class="cluster-grid">
+        <div class="spec-card purple" onclick="openModal('pack-base')">
+          <div class="sc-name" style="color:var(--purple)">Base Pack (Default)</div>
+          <div class="sc-desc">Phone functions — koi extra purchase nahi</div>
+        </div>
+        <div class="spec-card amber" onclick="openModal('pack-laptop')">
+          <div class="sc-name" style="color:var(--amber)">Laptop Pack</div>
+          <div class="sc-desc">Cartridge insert karo, particles absorb</div>
+        </div>
+        <div class="spec-card blue" onclick="openModal('pack-tablet')">
+          <div class="sc-name" style="color:var(--blue)">Tablet Pack</div>
+          <div class="sc-desc">Cartridge insert karo, particles absorb</div>
+        </div>
+        <div class="spec-card teal" onclick="openModal('pack-future')">
+          <div class="sc-name" style="color:var(--teal)">Future Packs</div>
+          <div class="sc-desc">Camera upgrade, sensors, projection — sab alag pack mein</div>
+        </div>
+      </div>
+      <div class="parallel-note">Teen alag devices nahi — ek device, infinite expansion</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- POWER LAYER -->
+    <div class="pipe-node gold" onclick="openModal('power')">
+      <div class="pn-layer">Layer 6 — Power System</div>
+      <div class="pn-title" style="color:var(--gold)">Ambient Wireless Power Receiver</div>
+      <div class="pn-sub">Resonant energy field se continuously power receive karta hai — plug in karne ki zaroorat nahi kabhi</div>
+      <div class="pn-badge">Always On</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- DISPLAY / OUTPUT -->
+    <div class="pipe-node blue" onclick="openModal('display')">
+      <div class="pn-layer">Layer 7 — Output</div>
+      <div class="pn-title" style="color:var(--blue)">Adaptive Display Engine</div>
+      <div class="pn-sub">Screen project karta hai — physical surface pe ya directly field of vision mein. Form ke hisaab se adapt hota hai</div>
+      <div class="pn-badge">Visual Output</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- SECURITY -->
+    <div class="pipe-node coral" onclick="openModal('security')">
+      <div class="pn-layer">Layer 8 — Security</div>
+      <div class="pn-title" style="color:var(--coral)">Neural Authentication</div>
+      <div class="pn-sub">Sirf owner ki neural signature device unlock kar sakti hai — koi PIN nahi, koi password nahi</div>
+      <div class="pn-badge">Zero-Trust</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- UPDATE SYSTEM -->
+    <div class="pipe-node purple" onclick="openModal('update')">
+      <div class="pn-layer">Layer 9 — Upgrade System</div>
+      <div class="pn-title" style="color:var(--purple)">OTA Hardware Update Protocol</div>
+      <div class="pn-sub">Cryptographically signed signal — particles rearrange hoti hain. Software ki tarah hardware update hota hai</div>
+      <div class="pn-badge">Upgrade Engine</div>
+    </div>
+
+    <div class="connector"></div>
+
+    <!-- USER OUTPUT -->
+    <div class="pipe-node" style="border-color:rgba(93,232,158,0.25);background:linear-gradient(135deg,var(--s1),rgba(93,232,158,0.04));max-width:680px">
+      <div class="pn-layer">Result</div>
+      <div class="pn-title" style="color:var(--green)">User — Intent Fulfilled</div>
+      <div class="pn-sub">Task complete. Koi touch nahi, koi charging nahi, koi device switch nahi. Bas socha aur ho gaya.</div>
+      <div class="pn-badge" style="color:var(--green)">Done</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ERA MAP -->
+<section id="era" class="reveal">
+  <div class="section-label">03 — Civilizational Context</div>
+  <h2 class="section-title">End of the Communication Era</h2>
+  <p class="section-desc">Har era ka ek peak device hota hai. Inevitable wo device hai jahan Communication Era khatam hoti hai — aur Integration Era shuru.</p>
+
+  <table class="era-table">
+    <thead>
+      <tr>
+        <th>Era</th>
+        <th>Peak Technology</th>
+        <th>Human Relationship</th>
+        <th>Friction Level</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Industrial Era</td>
+        <td>The Machine</td>
+        <td>Humans served machines</td>
+        <td>Maximum</td>
+      </tr>
+      <tr>
+        <td>Information Era</td>
+        <td>The Computer</td>
+        <td>Humans sat at machines</td>
+        <td>High</td>
+      </tr>
+      <tr>
+        <td>Communication Era</td>
+        <td>The Smartphone</td>
+        <td>Humans carried machines</td>
+        <td>Medium</td>
+      </tr>
+      <tr class="highlight">
+        <td>Inevitable Era ★</td>
+        <td>Inevitable — Last External Device</td>
+        <td>Machine disappears into intent</td>
+        <td>Zero</td>
+      </tr>
+      <tr>
+        <td style="color:var(--purple);opacity:0.6">Integration Era (Next)</td>
+        <td style="color:var(--purple);opacity:0.6">Neural Interface + Ambient Power</td>
+        <td style="color:var(--purple);opacity:0.6">Human IS the device</td>
+        <td style="color:var(--purple);opacity:0.6">Dissolved</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECH STACK -->
+<section id="tech" class="reveal">
+  <div class="section-label">04 — Technology Foundation</div>
+  <h2 class="section-title">Scientific Basis</h2>
+  <p class="section-desc">Teen fields of emerging science jo Inevitable ko possible banate hain. Sab research phase mein hain — aur sab converge kar rahe hain.</p>
+
+  <div class="tech-grid">
+    <div class="tech-card" onclick="openModal('tech-nano')">
+      <div class="tc-name" style="color:var(--purple)">Programmable Matter</div>
+      <div class="tc-role">MIT & DARPA research — materials jo physical properties change kar sakein on command.</div>
+      <span class="tc-tag" style="background:var(--purple-d);color:var(--purple)">Nano-Matrix Basis</span>
+    </div>
+    <div class="tech-card" onclick="openModal('tech-claytronics')">
+      <div class="tc-name" style="color:var(--teal)">Claytronics</div>
+      <div class="tc-role">Carnegie Mellon — catom nano-robots jo kisi bhi shape mein restructure ho sakein.</div>
+      <span class="tc-tag" style="background:var(--teal-d);color:var(--teal)">Shape Engine</span>
+    </div>
+    <div class="tech-card" onclick="openModal('tech-bci')">
+      <div class="tc-name" style="color:var(--blue)">Non-Invasive BCI</div>
+      <div class="tc-role">EEG + advanced signal processing — neural intent reading bina surgery ke.</div>
+      <span class="tc-tag" style="background:var(--blue-d);color:var(--blue)">Thought Interface</span>
+    </div>
+    <div class="tech-card" onclick="openModal('tech-witricity')">
+      <div class="tc-name" style="color:var(--amber)">WiTricity / Resonance</div>
+      <div class="tc-role">Tesla ka 1899 dream — resonant inductive coupling se ambient wireless power.</div>
+      <span class="tc-tag" style="background:var(--amber-d);color:var(--amber)">Power System</span>
+    </div>
+    <div class="tech-card" onclick="openModal('tech-meta')">
+      <div class="tc-name" style="color:var(--coral)">Metamaterials</div>
+      <div class="tc-role">Engineered materials jinki properties electrically change ho sakti hain dynamically.</div>
+      <span class="tc-tag" style="background:var(--coral-d);color:var(--coral)">Hardware Layer</span>
+    </div>
+    <div class="tech-card" onclick="openModal('tech-ota')">
+      <div class="tc-name" style="color:var(--green)">OTA Hardware Protocol</div>
+      <div class="tc-role">Cryptographically signed signals jo physical restructuring trigger karte hain — software update ki tarah.</div>
+      <span class="tc-tag" style="background:var(--green-d);color:var(--green)">Upgrade Engine</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="reveal">
+  <div class="section-label">05 — Vision Roadmap</div>
+  <h2 class="section-title">Phase by Phase</h2>
+  <p class="section-desc">Idea se Integration Era tak — har phase ka clear goal.</p>
+
+  <div class="roadmap">
+    <div class="rm-item">
+      <div class="rm-dot" style="color:var(--purple);border-color:rgba(139,109,255,0.3)">P1</div>
+      <div class="rm-content">
+        <div class="rm-phase">Phase 1 — Now</div>
+        <div class="rm-title" style="color:var(--purple)">IP Protection + Research Network</div>
+        <div class="rm-tasks">
+          <div class="rm-task">Concept legally document karo — notary + email timestamp (done)</div>
+          <div class="rm-task">Provisional patent file karo — Inevitable concept + nano-matrix expansion model</div>
+          <div class="rm-task">IIT Kanpur / IIT Delhi nanotechnology researchers se connect karo</div>
+          <div class="rm-task">SRIJAN — IIM Lucknow incubation center mein present karo</div>
+        </div>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-dot" style="color:var(--teal);border-color:rgba(0,224,176,0.3)">P2</div>
+      <div class="rm-content">
+        <div class="rm-phase">Phase 2 — Near Term</div>
+        <div class="rm-title" style="color:var(--teal)">Proof of Concept + Pitch</div>
+        <div class="rm-tasks">
+          <div class="rm-task">Technical feasibility study — nanotechnology partners ke saath</div>
+          <div class="rm-task">Investor pitch deck finalize karo — vision + market size + roadmap</div>
+          <div class="rm-task">Startup competitions — TechSparks, Shark Tank India, IndiaBioscience</div>
+          <div class="rm-task">Early team build — 1 tech co-founder (nanotechnology background)</div>
+        </div>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-dot" style="color:var(--amber);border-color:rgba(255,181,71,0.3)">P3</div>
+      <div class="rm-content">
+        <div class="rm-phase">Phase 3 — Medium Term</div>
+        <div class="rm-title" style="color:var(--amber)">Nano-Matrix Prototype</div>
+        <div class="rm-tasks">
+          <div class="rm-task">Basic programmable matter prototype — small scale</div>
+          <div class="rm-task">Modular expansion system design — laptop/tablet pack architecture</div>
+          <div class="rm-task">Seed funding secure karo — ₹2-5 Cr for R&D</div>
+          <div class="rm-task">Lab setup + core research team</div>
+        </div>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-dot" style="color:var(--blue);border-color:rgba(90,171,255,0.3)">P4</div>
+      <div class="rm-content">
+        <div class="rm-phase">Phase 4 — Long Term</div>
+        <div class="rm-title" style="color:var(--blue)">Three Revolutions Integration</div>
+        <div class="rm-tasks">
+          <div class="rm-task">Nano-Matrix + Thought Interface + Ambient Power — unified prototype</div>
+          <div class="rm-task">Consumer device manufacturing pipeline</div>
+          <div class="rm-task">Global patent filing — all three revolution technologies</div>
+          <div class="rm-task">Series A / B funding — mass production</div>
+        </div>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-dot" style="color:var(--green);border-color:rgba(93,232,158,0.3)">P5</div>
+      <div class="rm-content">
+        <div class="rm-phase">Phase 5 — Future</div>
+        <div class="rm-title" style="color:var(--green)">End of Communication Era</div>
+        <div class="rm-tasks">
+          <div class="rm-task">Inevitable launch — the last device</div>
+          <div class="rm-task">Ambient Power Infrastructure deployment — cities, buildings</div>
+          <div class="rm-task">Integration Era bridge — neural interface research begin</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+<footer>Inevitable · Blueprint v1.0 · Post-Device Era Architecture · © 2025 Shubh Katiyar</footer>
+
+<!-- MODAL -->
+<div id="detailOverlay" onclick="closeModal(event)">
+  <div id="detailModal">
+    <div class="modal-header">
+      <div class="modal-header-top">
+        <button class="btn-back-top" onclick="closeModal()">← Back</button>
+      </div>
+      <div>
+        <div class="modal-tag" id="mTag"></div>
+        <div class="modal-title" id="mTitle"></div>
+        <div class="modal-role" id="mRole"></div>
+      </div>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-footer">
+      <button class="btn-back" onclick="closeModal()">← Go Back</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MODAL_DATA = {
+  'user': { color:'#dddaf0', tag:'Entry Point', title:'User Intent', role:'Har kaam yahan se shuru hota hai — koi bhi task, kisi bhi form mein.',
+    sections:[{ title:'Examples', points:['Call karna — sirf socho, call shuru', 'Document banana — laptop mode activate', 'Movie dekhna — tablet mode, projection on', 'Presentation — projection wall pe, wirelessly'] }]
+  },
+  'neural': { color:'#00e0b0', tag:'Layer 1 — Thought Interface', title:'Neural Signal Reader', role:'Non-invasive brain-computer interface — surgery nahi, implant nahi.',
+    sections:[
+      { title:'Kaise kaam karta hai', points:['Advanced EEG sensors device mein embedded hain', 'Proximity se neural signals read karta hai', 'Intent classify karta hai — call, browse, work, watch', 'Existing research: Neuralink (invasive), Emotiv, OpenBCI (non-invasive)'] }
+    ]
+  },
+  'intent': { color:'#8b6dff', tag:'Layer 2 — Core Brain', title:'Intent Processor AI', role:'System ka sabse smart layer — signal ko action mein convert karna.',
+    sections:[
+      { title:'Decision Making', points:['Kaunsa form factor chahiye — phone, tablet, laptop?', 'Kaunsi particles activate karni hain?', 'Display kahaan show karna hai — screen pe ya projection?', 'Security check — owner ki neural signature match kar rahi hai?'] }
+    ]
+  },
+  'form-phone': { color:'#00e0b0', tag:'Form Factor', title:'Phone Mode', role:'Default base form — pocket mein, carry karo.',
+    sections:[{ title:'Details', points:['Base nano-matrix — minimum particles', 'Standard screen size', 'All communication functions', 'Koi extra pack ki zaroorat nahi'] }]
+  },
+  'form-tablet': { color:'#ffb547', tag:'Form Factor', title:'Tablet Mode', role:'Tablet Pack purchase karne ke baad available.',
+    sections:[{ title:'Details', points:['Tablet Pack cartridge ek baar insert karo', 'Particles absorb ho jaati hain permanently', 'Screen widens, stylus surface activates', 'Phir kabhi alag tablet kharidne ki zaroorat nahi'] }]
+  },
+  'form-laptop': { color:'#5aabff', tag:'Form Factor', title:'Laptop Mode', role:'Laptop Pack purchase karne ke baad available.',
+    sections:[{ title:'Details', points:['Laptop Pack cartridge ek baar insert karo', 'Keyboard surface nano-particles se emerge hoti hai', 'Screen expands to laptop proportions', 'Full workstation — desk pe rakh do, sochne ki zaroorat bhi nahi'] }]
+  },
+  'nano': { color:'#ffb547', tag:'Layer 4 — Core Hardware', title:'Nano-Matrix Restructuring Engine', role:'Inevitable ka dil — programmable nano-particle lattice.',
+    sections:[
+      { title:'Science Behind It', points:['Billions of programmable nano-particles embedded in device', 'Particles rigid ya flexible dono ho sakti hain', 'Cryptographic signal pe physically rearrange hoti hain', 'Tesla ke mercury droplet jaisi — always moving, always forming'] },
+      { title:'Existing Research', points:['Programmable Matter — MIT & DARPA', 'Claytronics — Carnegie Mellon catom project', 'Metamaterials — electrically tunable properties'] }
+    ]
+  },
+  'pack-base': { color:'#8b6dff', tag:'Expansion Pack', title:'Base Pack', role:'Default — phone kharida, ye included hai.',
+    sections:[{ points:['Communication functions sab included', 'Camera, sensors, basic display', 'Koi additional purchase ki zaroorat nahi for phone use'] }]
+  },
+  'pack-laptop': { color:'#ffb547', tag:'Expansion Pack', title:'Laptop Pack', role:'Ek baar kharido, hamesha ke liye laptop mode.',
+    sections:[{ points:['Physical cartridge — device ke expansion port mein insert karo', 'Nano-particles absorb hoti hain — permanent integration', 'Keyboard surface, larger screen, trackpad — sab emerge hote hain andar se', 'No new laptop ever again'] }]
+  },
+  'pack-tablet': { color:'#5aabff', tag:'Expansion Pack', title:'Tablet Pack', role:'Ek baar kharido, hamesha ke liye tablet mode.',
+    sections:[{ points:['Physical cartridge — absorb on insertion', 'Screen size expand hoti hai', 'Stylus surface activate hoti hai', 'No new tablet ever again'] }]
+  },
+  'pack-future': { color:'#00e0b0', tag:'Expansion Pack', title:'Future Packs', role:'Infinite upgrades — sirf particles add karo.',
+    sections:[{ points:['Camera upgrade pack — better sensors, more particles', 'Projection module pack — wall pe screen throw karo', 'Medical sensor pack — health monitoring', 'Developer pack — custom hardware configurations'] }]
+  },
+  'power': { color:'#ffd700', tag:'Layer 6 — Power', title:'Ambient Wireless Power', role:"Tesla ka 1899 dream — finally realized.",
+    sections:[
+      { title:'Vision', points:['Resonant inductive coupling — energy wirelessly transmit hoti hai', 'Har jagah power field — jaise WiFi signal hawaon mein', 'Device continuously powered — plug in kabhi nahi karna', 'WiTricity aur similar companies abhi is pe kaam kar rahi hain'] },
+      { title:'Impact', points:['Charging cable concept khatam', 'Battery anxiety khatam', 'Power pad pe rakhne ki zaroorat khatam', 'Always on — 24/7'] }
+    ]
+  },
+  'display': { color:'#5aabff', tag:'Layer 7 — Output', title:'Adaptive Display Engine', role:'Form ke hisaab se display adapt hoti hai.',
+    sections:[{ points:['Phone mode — compact screen', 'Laptop mode — expanded display', 'Advanced mode — project directly into field of vision', 'Nano-particles display surface bhi ban sakti hain — flexible, foldable, expandable'] }]
+  },
+  'security': { color:'#ff7070', tag:'Layer 8 — Security', title:'Neural Authentication', role:'Sirf owner ki neural signature — zero intruders.',
+    sections:[{ points:['Har insaan ki neural patterns unique hain — fingerprint se bhi zyada secure', 'Unconscious authentication — sochte hi unlock', 'Stolen device? Kisi ke liye bhi useless — neural pattern match nahi karega', 'No PIN, no password, no biometric scan needed'] }]
+  },
+  'update': { color:'#8b6dff', tag:'Layer 9 — Upgrades', title:'OTA Hardware Update Protocol', role:'Software ki tarah hardware update hota hai.',
+    sections:[{ points:['Company naya feature laaye — cryptographically signed signal push kare', 'Nano-particles rearrange hoti hain', 'Hardware upgrade ho jaata hai — bina kuch khole, bina physical swap ke', 'Just like your phone gets software updates — Inevitable gets hardware updates'] }]
+  },
+  'vision-nano': { color:'#8b6dff', tag:'Revolution 1', title:'Nano-Matrix Core', role:'Programmable nano-particle lattice — living hardware.',
+    sections:[{ points:['Billions of reconfigurable particles', 'Respond to cryptographic signals', 'Physical restructuring on demand', 'Base of all three form factors'] }]
+  },
+  'vision-thought': { color:'#00e0b0', tag:'Revolution 2', title:'Thought Interface', role:'Socho — ho jaye. Koi step beech mein nahi.',
+    sections:[{ points:['Non-invasive — no surgery, no implant', 'Neural signal proximity reading', 'Intent to action — zero intermediate steps', 'The best interface is no interface'] }]
+  },
+  'vision-power': { color:'#ffb547', tag:'Revolution 3', title:'Ambient Wireless Power', role:'Kabhi charge nahi karna — ever.',
+    sections:[{ points:['Resonant energy fields everywhere', 'Continuous passive charging', 'Like WiFi — but for power', 'Tesla 1899 vision, finally realized'] }]
+  },
+  'vision-modular': { color:'#5aabff', tag:'Core Model', title:'Modular Expansion', role:'Teen alag devices nahi — ek device, infinite forms.',
+    sections:[{ points:['Base device = phone', 'Laptop Pack cartridge = laptop mode unlocked forever', 'Tablet Pack cartridge = tablet mode unlocked forever', 'Future packs = infinite capability'] }]
+  },
+  'tech-nano': { color:'#8b6dff', tag:'Technology', title:'Programmable Matter', role:'MIT & DARPA research — materials that compute and reconfigure.',
+    sections:[{ points:['Matter jo physically change kar sake on digital command', 'Embedded computation in material itself', 'Research stage — but converging fast'] }]
+  },
+  'tech-claytronics': { color:'#00e0b0', tag:'Technology', title:'Claytronics', role:'Carnegie Mellon catom project.',
+    sections:[{ points:['Catoms — cylindrical modules jo magnetic force se connect hote hain', 'Billions of catoms = any 3D shape possible', 'Proof that programmable reconfiguration is physically achievable'] }]
+  },
+  'tech-bci': { color:'#5aabff', tag:'Technology', title:'Non-Invasive BCI', role:'Brain-Computer Interface bina surgery ke.',
+    sections:[{ points:['EEG, fNIRS, MEG — existing non-invasive technologies', 'Signal classification improving rapidly with AI', 'Emotiv, OpenBCI — consumer-grade BCIs already exist', 'Inevitable takes this to ambient, always-on level'] }]
+  },
+  'tech-witricity': { color:'#ffb547', tag:'Technology', title:'WiTricity / Resonance', role:"Nikola Tesla ka 1899 Wardenclyffe Tower dream.",
+    sections:[{ points:['Resonant inductive coupling — already works at short range', 'WiTricity company — wireless EV charging', 'Challenge: range aur infrastructure', 'Inevitable is built for the world where this infrastructure exists'] }]
+  },
+  'tech-meta': { color:'#ff7070', tag:'Technology', title:'Metamaterials', role:'Engineered materials with tunable properties.',
+    sections:[{ points:['Properties change via electrical signals', 'Optical, electromagnetic, mechanical tuning', 'Used in stealth tech today — consumer application is next'] }]
+  },
+  'tech-ota': { color:'#5de89e', tag:'Technology', title:'OTA Hardware Protocol', role:'Software updates ke liye hardware equivalent.',
+    sections:[{ points:['Cryptographically signed signals', 'Trigger specific particle rearrangements', 'Verified before execution — security first', 'Revolutionary: hardware kabhi outdated nahi hota'] }]
+  }
+};
+
+function openModal(id) {
+  const d = MODAL_DATA[id];
+  if (!d) return;
+  document.getElementById('mTag').textContent = d.tag;
+  document.getElementById('mTag').style.color = d.color;
+  document.getElementById('mTitle').textContent = d.title;
+  document.getElementById('mTitle').style.color = d.color;
+  document.getElementById('mRole').textContent = d.role;
+  let html = '';
+  d.sections.forEach(s => {
+    html += `<div class="modal-section"><div class="modal-section-title">${s.title||''}</div>`;
+    if (s.points) s.points.forEach(p => {
+      html += `<div class="modal-point"><div class="modal-dot" style="background:${d.color}"></div><div class="modal-text">${p}</div></div>`;
+    });
+    html += '</div>';
+  });
+  document.getElementById('mBody').innerHTML = html;
+  document.getElementById('detailOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('detailOverlay') && !e.target.closest('.btn-back') && !e.target.closest('.btn-back-top')) return;
+  document.getElementById('detailOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold:0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+<a href="inevitable_build.html" style="position:fixed;bottom:80px;right:28px;z-index:9999;font-family:DM Mono,monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;border-radius:24px;text-decoration:none;color:#8b6dff;background:rgba(8,8,15,0.85);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(12px);">Build Blueprint →</a><a href="index.html" style="position:fixed;bottom:28px;right:28px;z-index:9999;font-family:DM Mono,monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;border-radius:24px;text-decoration:none;color:rgba(228,226,245,0.6);background:rgba(8,8,15,0.85);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(12px);">← Home</a></body>
+</html>

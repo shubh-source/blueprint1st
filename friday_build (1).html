@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friday — Build Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#05080c; --s1:#090d12; --s2:#0e1318;
+  --border:rgba(255,255,255,0.06); --border2:rgba(255,255,255,0.12);
+  --text:#dde8f5; --muted:rgba(221,232,245,0.4); --hint:rgba(221,232,245,0.18);
+  --cyan:#00c8ff; --cyan-d:rgba(0,200,255,0.12);
+  --green:#4effa0; --green-d:rgba(78,255,160,0.1);
+  --gold:#ffd060; --gold-d:rgba(255,208,96,0.1);
+  --blue:#60a8ff; --blue-d:rgba(96,168,255,0.1);
+  --red:#ff5555; --red-d:rgba(255,85,85,0.1);
+  --purple:#b080ff; --purple-d:rgba(176,128,255,0.1);
+  --orange:#ff9f4a; --orange-d:rgba(255,159,74,0.1);
+  --pink:#ff80d5; --pink-d:rgba(255,128,213,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Sora',sans-serif;line-height:1.7;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,200,255,0.015) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,0.015) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(5,8,12,0.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 40px;height:56px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Instrument Serif',serif;font-size:22px;color:var(--cyan);}
+.nav-logo span{color:var(--text);font-size:12px;font-family:'DM Mono',monospace;margin-left:8px;opacity:0.4;}
+.nav-links{display:flex;gap:6px;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:12px;font-family:'DM Mono',monospace;padding:6px 12px;border-radius:6px;transition:all 0.2s;}
+.nav-links a:hover{color:var(--text);background:var(--s2);}
+
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 40px 60px;}
+.hero-tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--cyan);border:1px solid rgba(0,200,255,0.25);padding:6px 16px;border-radius:20px;margin-bottom:28px;text-transform:uppercase;animation:fadeUp 0.6s ease both;}
+.hero h1{font-family:'Instrument Serif',serif;font-size:clamp(56px,9vw,100px);font-weight:400;letter-spacing:-3px;line-height:1;margin-bottom:12px;animation:fadeUp 0.6s ease 0.1s both;background:linear-gradient(160deg,#fff 40%,rgba(0,200,255,0.7) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-italic{font-style:italic;-webkit-text-fill-color:var(--cyan);}
+.hero-sub{font-size:16px;color:var(--muted);max-width:560px;animation:fadeUp 0.6s ease 0.2s both;line-height:1.8;margin-bottom:40px;}
+.hero-stats{display:flex;gap:40px;animation:fadeUp 0.6s ease 0.3s both;flex-wrap:wrap;justify-content:center;}
+.stat{text-align:center;}
+.stat-num{font-family:'DM Mono',monospace;font-size:28px;color:var(--cyan);display:block;}
+.stat-label{font-size:12px;color:var(--muted);letter-spacing:0.5px;}
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--hint);font-size:11px;font-family:'DM Mono',monospace;letter-spacing:2px;animation:bounce 2s ease-in-out infinite;}
+.scroll-hint::after{content:'';width:1px;height:40px;background:linear-gradient(to bottom,var(--hint),transparent);}
+
+section{position:relative;z-index:1;padding:72px 40px;max-width:1100px;margin:0 auto;}
+.sec-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--cyan);text-transform:uppercase;margin-bottom:12px;opacity:0.7;}
+.sec-title{font-family:'Instrument Serif',serif;font-size:clamp(28px,4vw,42px);font-weight:400;letter-spacing:-1px;margin-bottom:16px;line-height:1.15;}
+.sec-desc{color:var(--muted);font-size:15px;max-width:620px;line-height:1.8;margin-bottom:40px;}
+.divider{width:100%;max-width:1100px;margin:0 auto;height:1px;background:linear-gradient(to right,transparent,var(--border2),transparent);}
+
+/* BUILD CARDS */
+.build-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.build-card{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:24px;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
+.build-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px;}
+.build-card:hover{transform:translateY(-3px);}
+.build-card.cyan::before{background:var(--cyan);}
+.build-card.cyan:hover{border-color:rgba(0,200,255,0.3);box-shadow:0 8px 32px rgba(0,200,255,0.08);}
+.build-card.green::before{background:var(--green);}
+.build-card.green:hover{border-color:rgba(78,255,160,0.3);box-shadow:0 8px 32px rgba(78,255,160,0.08);}
+.build-card.gold::before{background:var(--gold);}
+.build-card.gold:hover{border-color:rgba(255,208,96,0.3);box-shadow:0 8px 32px rgba(255,208,96,0.08);}
+.build-card.blue::before{background:var(--blue);}
+.build-card.blue:hover{border-color:rgba(96,168,255,0.3);box-shadow:0 8px 32px rgba(96,168,255,0.08);}
+.build-card.red::before{background:var(--red);}
+.build-card.red:hover{border-color:rgba(255,85,85,0.3);box-shadow:0 8px 32px rgba(255,85,85,0.08);}
+.build-card.purple::before{background:var(--purple);}
+.build-card.purple:hover{border-color:rgba(176,128,255,0.3);box-shadow:0 8px 32px rgba(176,128,255,0.08);}
+.build-card.orange::before{background:var(--orange);}
+.build-card.orange:hover{border-color:rgba(255,159,74,0.3);box-shadow:0 8px 32px rgba(255,159,74,0.08);}
+.build-card.pink::before{background:var(--pink);}
+.build-card.pink:hover{border-color:rgba(255,128,213,0.3);box-shadow:0 8px 32px rgba(255,128,213,0.08);}
+
+.bc-phase{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;opacity:0.55;}
+.bc-name{font-size:17px;font-weight:600;margin-bottom:6px;}
+.bc-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px;}
+.bc-meta{display:flex;gap:8px;flex-wrap:wrap;}
+.bc-badge{font-family:'DM Mono',monospace;font-size:10px;padding:3px 9px;border-radius:4px;letter-spacing:0.5px;}
+.bc-tap{position:absolute;bottom:18px;right:18px;font-family:'DM Mono',monospace;font-size:10px;color:var(--hint);letter-spacing:1px;}
+
+/* MODAL */
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);backdrop-filter:blur(8px);z-index:500;align-items:center;justify-content:center;padding:20px;}
+#overlay.open{display:flex;}
+#modal{background:var(--s1);border:1px solid var(--border2);border-radius:20px;width:100%;max-width:600px;max-height:84vh;overflow-y:auto;animation:modalIn 0.22s ease;display:flex;flex-direction:column;}
+@keyframes modalIn{from{opacity:0;transform:scale(0.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.m-head{padding:26px 32px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--s1);border-radius:20px 20px 0 0;display:flex;justify-content:space-between;align-items:flex-start;}
+.m-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;opacity:0.6;}
+.m-title{font-family:'Instrument Serif',serif;font-size:26px;line-height:1.2;margin-bottom:6px;}
+.m-sub{font-size:13px;color:var(--muted);line-height:1.6;}
+.m-close{width:32px;height:32px;border-radius:50%;background:var(--s2);border:1px solid var(--border);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:all 0.15s;}
+.m-close:hover{color:var(--text);}
+.m-body{padding:24px 32px 32px;flex-grow:1;}
+.m-section{margin-bottom:22px;}
+.m-stitle{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.m-point{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;}
+.m-dot{width:5px;height:5px;border-radius:50%;margin-top:8px;flex-shrink:0;}
+.m-text{font-size:14px;line-height:1.7;color:var(--muted);}
+.m-text strong{color:var(--text);font-weight:500;}
+.m-code{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;font-family:'DM Mono',monospace;font-size:12px;color:var(--cyan);line-height:1.7;margin-top:8px;overflow-x:auto;white-space:pre;}
+.m-footer{padding:16px 32px;border-top:1px solid var(--border);background:var(--s1);border-radius:0 0 20px 20px;position:sticky;bottom:0;display:flex;justify-content:flex-end;}
+.btn-back{background:var(--cyan);color:#000;border:none;padding:10px 22px;border-radius:8px;font-family:'Sora',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.btn-back:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,200,255,0.25);}
+
+footer{position:relative;z-index:1;text-align:center;padding:48px 40px;border-top:1px solid var(--border);color:var(--hint);font-family:'DM Mono',monospace;font-size:12px;letter-spacing:1px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Friday <span>Build Blueprint — Kaise Banega</span></div>
+  <ul class="nav-links">
+    <li><a href="#p1">Phase 1</a></li>
+    <li><a href="#p2">Phase 2</a></li>
+    <li><a href="#p3">Phase 3</a></li>
+    <li><a href="#p4">Phase 4</a></li>
+    <li><a href="#cost">Cost</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Friday Build Blueprint — Exact Roadmap</div>
+  <h1>Friday <span class="hero-italic">kaise</span> banega</h1>
+  <p class="hero-sub">Har feature kaise build hoga — exact libraries, code approach, time estimate, aur kya kya lagega. Ek ek step clear.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">4</span><span class="stat-label">Build Phases</span></div>
+    <div class="stat"><span class="stat-num">12</span><span class="stat-label">Months Total</span></div>
+    <div class="stat"><span class="stat-num">₹0</span><span class="stat-label">Phase 1–3 Cost</span></div>
+    <div class="stat"><span class="stat-num">1</span><span class="stat-label">Developer Enough</span></div>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PHASE 1 -->
+<section id="p1" class="reveal">
+  <div class="sec-label">Phase 1 — 0 to 6 Weeks</div>
+  <h2 class="sec-title">Core Voice Assistant</h2>
+  <p class="sec-desc">Friday bolta hai, sunta hai, samjhta hai — basic kaam shuru. Ye phase akele bhi ho sakta hai.</p>
+  <div class="build-grid">
+
+    <div class="build-card cyan" onclick="openM('b-brain')">
+      <div class="bc-phase" style="color:var(--cyan)">Week 1–2</div>
+      <div class="bc-name" style="color:var(--cyan)">Local AI Brain</div>
+      <div class="bc-desc">Ollama + Phi-3 setup — friday_brain.py banana. Friday sochne lagega.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--cyan-d);color:var(--cyan)">ollama</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">httpx</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">asyncio</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card green" onclick="openM('b-voice-input')">
+      <div class="bc-phase" style="color:var(--green)">Week 2–3</div>
+      <div class="bc-name" style="color:var(--green)">Voice Input (STT)</div>
+      <div class="bc-desc">faster-whisper — "Hey Friday" hotword + Hindi/English voice transcription.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--green-d);color:var(--green)">faster-whisper</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">sounddevice</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card gold" onclick="openM('b-voice-output')">
+      <div class="bc-phase" style="color:var(--gold)">Week 3</div>
+      <div class="bc-name" style="color:var(--gold)">Voice Output (TTS)</div>
+      <div class="bc-desc">pyttsx3 — Friday bolna shuru. Zero setup, Windows voices, aaj se kaam.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--gold-d);color:var(--gold)">pyttsx3</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">Phase 2 mein Coqui</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card purple" onclick="openM('b-memory')">
+      <div class="bc-phase" style="color:var(--purple)">Week 3–4</div>
+      <div class="bc-name" style="color:var(--purple)">Memory System</div>
+      <div class="bc-desc">friday_memory.py + friday_context.py — SQLite se yaaddasht. Naam, prefs, history.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--purple-d);color:var(--purple)">sqlite3</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">built-in Python</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card orange" onclick="openM('b-bus')">
+      <div class="bc-phase" style="color:var(--orange)">Week 1 (Foundation)</div>
+      <div class="bc-name" style="color:var(--orange)">Event Bus</div>
+      <div class="bc-desc">friday_bus.py — sab modules yahan se communicate karte hain. Background processing ka base.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--orange-d);color:var(--orange)">Pure Python</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">No dependencies</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card cyan" onclick="openM('b-boot')">
+      <div class="bc-phase" style="color:var(--cyan)">Week 4–5</div>
+      <div class="bc-name" style="color:var(--cyan)">Boot + Background Launch</div>
+      <div class="bc-desc">friday_boot.py + VBS launcher — Windows startup pe silently start. Always running.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--cyan-d);color:var(--cyan)">VBScript</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">Windows Registry</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+  </div>
+  <div style="margin-top:20px;background:var(--s1);border:1px solid rgba(78,255,160,0.2);border-radius:12px;padding:18px 22px;">
+    <span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase;">Phase 1 Milestone</span>
+    <div style="margin-top:8px;font-size:14px;color:var(--muted);">"Hey Friday, mera naam Shubh hai" → Friday sunta hai, samjhta hai, bolke reply karta hai. Memory mein save. Windows startup pe automatically on.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHASE 2 -->
+<section id="p2" class="reveal">
+  <div class="sec-label">Phase 2 — 6 Weeks to 4 Months</div>
+  <h2 class="sec-title">Senses, HUD & System Control</h2>
+  <p class="sec-desc">Friday dekhne lagta hai, HUD pe results dikhane lagta hai, aur Windows control karne lagta hai. Iron Man feel shuru.</p>
+  <div class="build-grid">
+
+    <div class="build-card green" onclick="openM('b-hud')">
+      <div class="bc-phase" style="color:var(--green)">Month 2 — Priority</div>
+      <div class="bc-name" style="color:var(--green)">Personal HUD Panel</div>
+      <div class="bc-desc">aura.py — semi-transparent overlay. Sab results yahan aate hain. System tray presence.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--green-d);color:var(--green)">tkinter / PyQt6</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">transparent window</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">pystray</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card cyan" onclick="openM('b-bg-processing')">
+      <div class="bc-phase" style="color:var(--cyan)">Month 2 — Foundation</div>
+      <div class="bc-name" style="color:var(--cyan)">Background Processing</div>
+      <div class="bc-desc">asyncio.create_task + friday_bus events — sab kaam background mein queue mein. HUD callback system.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--cyan-d);color:var(--cyan)">asyncio</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">threading</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">queue</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card orange" onclick="openM('b-sysctl')">
+      <div class="bc-phase" style="color:var(--orange)">Month 2–3</div>
+      <div class="bc-name" style="color:var(--orange)">App & System Control</div>
+      <div class="bc-desc">friday_sysctl.py — Windows apps open karo, volume, brightness, files. app_index.json registry.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--orange-d);color:var(--orange)">pycaw</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">psutil</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">shutil</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">pywinauto</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card gold" onclick="openM('b-web-search')">
+      <div class="bc-phase" style="color:var(--gold)">Month 3</div>
+      <div class="bc-name" style="color:var(--gold)">Background Web Search</div>
+      <div class="bc-desc">friday_web_agent.py — Playwright headless browser. Silent search, results HUD pe.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--gold-d);color:var(--gold)">playwright</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">beautifulsoup4</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">httpx</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card blue" onclick="openM('b-vision')">
+      <div class="bc-phase" style="color:var(--blue)">Month 3–4</div>
+      <div class="bc-name" style="color:var(--blue)">Screen Vision + OCR</div>
+      <div class="bc-desc">friday_vision.py — screenshots, OCR, LLaVA se screen samjhna. "Ye kya hai?" → HUD pe answer.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--blue-d);color:var(--blue)">Pillow</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">pytesseract</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">ollama llava</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card red" onclick="openM('b-security')">
+      <div class="bc-phase" style="color:var(--red)">Month 3–4</div>
+      <div class="bc-name" style="color:var(--red)">Owner Security</div>
+      <div class="bc-desc">friday_security.py + enroll_me.py — face recognition, voice lock. Sirf tum.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--red-d);color:var(--red)">deepface</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">opencv-python</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">librosa</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card gold" onclick="openM('b-personality')">
+      <div class="bc-phase" style="color:var(--gold)">Month 3</div>
+      <div class="bc-name" style="color:var(--gold)">Personality System</div>
+      <div class="bc-desc">friday_mood.py + friday_behavior.py — adaptive tone, situational reactions, proactive behavior.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--gold-d);color:var(--gold)">Pure Python</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">datetime</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card green" onclick="openM('b-tts-upgrade')">
+      <div class="bc-phase" style="color:var(--green)">Month 4</div>
+      <div class="bc-name" style="color:var(--green)">Natural Voice (TTS Upgrade)</div>
+      <div class="bc-desc">pyttsx3 se Coqui TTS upgrade — natural, human-like voice. HUD + voice combo system.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--green-d);color:var(--green)">TTS (Coqui)</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">soundfile</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+  </div>
+  <div style="margin-top:20px;background:var(--s1);border:1px solid rgba(255,208,96,0.2);border-radius:12px;padding:18px 22px;">
+    <span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;">Phase 2 Milestone</span>
+    <div style="margin-top:8px;font-size:14px;color:var(--muted);">"Hey Friday, Chrome khol aur weather search karo Lucknow ka" → background mein search hoti hai, HUD pe results. Screen pe error hai → Friday dekh ke explain karta hai. Sirf Shubh se baat. Iron Man feel ✓</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHASE 3 -->
+<section id="p3" class="reveal">
+  <div class="sec-label">Phase 3 — 4 to 8 Months</div>
+  <h2 class="sec-title">Agent Mode & Deep Intelligence</h2>
+  <p class="sec-desc">Friday complex tasks khud plan karke execute karta hai. Research karta hai. WhatsApp pe bhejta hai. Khud seekhta hai.</p>
+  <div class="build-grid">
+
+    <div class="build-card purple" onclick="openM('b-agent')">
+      <div class="bc-phase" style="color:var(--purple)">Month 5</div>
+      <div class="bc-name" style="color:var(--purple)">Multi-Step Task Agent</div>
+      <div class="bc-desc">friday_agent.py — brain se plan, step-by-step execute, HUD pe har step ka status.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--purple-d);color:var(--purple)">asyncio</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">tool calling</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">state machine</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card cyan" onclick="openM('b-research')">
+      <div class="bc-phase" style="color:var(--cyan)">Month 5–6</div>
+      <div class="bc-name" style="color:var(--cyan)">Deep Research Engine</div>
+      <div class="bc-desc">friday_researcher.py — multi-source background research, cross-verify, HUD pe clean report.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--cyan-d);color:var(--cyan)">playwright</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">newspaper3k</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">PyMuPDF</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card blue" onclick="openM('b-rag')">
+      <div class="bc-phase" style="color:var(--blue)">Month 6</div>
+      <div class="bc-name" style="color:var(--blue)">Domain Expertise (RAG)</div>
+      <div class="bc-desc">friday_expert.py — apne documents load karo, Friday expert banta hai. Vector search.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--blue-d);color:var(--blue)">LlamaIndex</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">chromadb</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">PyMuPDF</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card pink" onclick="openM('b-messaging')">
+      <div class="bc-phase" style="color:var(--pink)">Month 6–7</div>
+      <div class="bc-name" style="color:var(--pink)">Messaging Integration</div>
+      <div class="bc-desc">friday_bridge.py — Telegram bot (easy), WhatsApp (Phase 3), Gmail. HUD pe notifications.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--pink-d);color:var(--pink)">python-telegram-bot</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">imaplib</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">smtplib</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card purple" onclick="openM('b-evolution')">
+      <div class="bc-phase" style="color:var(--purple)">Month 7</div>
+      <div class="bc-name" style="color:var(--purple)">Self Learning</div>
+      <div class="bc-desc">friday_evolution.py — corrections log, pattern detect, habit learning. Few-shot injection.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--purple-d);color:var(--purple)">sqlite3</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">pandas (optional)</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card gold" onclick="openM('b-backup')">
+      <div class="bc-phase" style="color:var(--gold)">Month 7–8</div>
+      <div class="bc-name" style="color:var(--gold)">Backup & Skills System</div>
+      <div class="bc-desc">friday_cloner.py + skills/ plugin system. Backup karo, restore karo, naye skills add karo.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--gold-d);color:var(--gold)">zipfile</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">importlib</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">watchdog</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+  </div>
+  <div style="margin-top:20px;background:var(--s1);border:1px solid rgba(176,128,255,0.2);border-radius:12px;padding:18px 22px;">
+    <span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--purple);text-transform:uppercase;">Phase 3 Milestone</span>
+    <div style="margin-top:8px;font-size:14px;color:var(--muted);">"Friday, UPSC 2025 ke baare mein research karo aur Telegram pe summary bhejo" → Friday background mein research karta hai, synthesize karta hai, HUD pe report dikhata hai, Telegram pe bhi send karta hai. Real AI OS ✓</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHASE 4 -->
+<section id="p4" class="reveal">
+  <div class="sec-label">Phase 4 — 8 to 12 Months</div>
+  <h2 class="sec-title">Friday OS — Full Vision</h2>
+  <p class="sec-desc">Hindi model, mobile companion, dna/ personality core. Friday ab truly apna — India ka pehla personal AI OS.</p>
+  <div class="build-grid">
+
+    <div class="build-card orange" onclick="openM('b-hindi-model')">
+      <div class="bc-phase" style="color:var(--orange)">Month 9–11</div>
+      <div class="bc-name" style="color:var(--orange)">Hindi Fine-tuned Model</div>
+      <div class="bc-desc">LLaMA 3.1 8B pe QLoRA — Hindi + Indian context. Friday "Haan Shubh bhai" bolega naturally.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--orange-d);color:var(--orange)">transformers</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">peft (LoRA)</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">bitsandbytes</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card cyan" onclick="openM('b-dna')">
+      <div class="bc-phase" style="color:var(--cyan)">Month 9</div>
+      <div class="bc-name" style="color:var(--cyan)">DNA / Personality Core</div>
+      <div class="bc-desc">dna/ folder — Friday ki permanent identity. Core values, style, deep preferences. Kabhi reset nahi hoga.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--cyan-d);color:var(--cyan)">JSON + YAML</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">encrypted storage</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card green" onclick="openM('b-mobile')">
+      <div class="bc-phase" style="color:var(--green)">Month 10–11</div>
+      <div class="bc-name" style="color:var(--green)">Mobile Companion</div>
+      <div class="bc-desc">Android app — phone pe bhi Friday accessible. Laptop pe kaam ho, phone pe notification.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--green-d);color:var(--green)">Kivy / Flutter</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">FastAPI bridge</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">WebSocket</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+    <div class="build-card purple" onclick="openM('b-skills-market')">
+      <div class="bc-phase" style="color:var(--purple)">Month 11–12</div>
+      <div class="bc-name" style="color:var(--purple)">Skills Marketplace</div>
+      <div class="bc-desc">GitHub pe community skills — install karo, use karo. Friday ke powers infinite ho jaate hain.</div>
+      <div class="bc-meta">
+        <span class="bc-badge" style="background:var(--purple-d);color:var(--purple)">git</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">importlib</span>
+        <span class="bc-badge" style="background:var(--s2);color:var(--muted)">pip</span>
+      </div>
+      <div class="bc-tap">tap →</div>
+    </div>
+
+  </div>
+  <div style="margin-top:20px;background:var(--s1);border:1px solid rgba(78,255,160,0.2);border-radius:12px;padding:18px 22px;">
+    <span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase;">Phase 4 Milestone</span>
+    <div style="margin-top:8px;font-size:14px;color:var(--muted);">Friday v1.0 — Hindi mein baat karta hai, mobile pe bhi aata hai, community skills install ho sakti hain, apni core identity hai. India ka pehla open-source personal AI OS. ✓</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COST -->
+<section id="cost" class="reveal">
+  <div class="sec-label">05 — Cost Breakdown</div>
+  <h2 class="sec-title">Kitna Lagega</h2>
+  <p class="sec-desc">Phase 1 se 3 tak literally zero. Serious cost sirf Phase 4 mein aata hai.</p>
+  <div class="build-grid">
+    <div class="build-card green" onclick="openM('cost-p1')">
+      <div class="bc-phase" style="color:var(--green)">Phase 1–2</div>
+      <div class="bc-name" style="color:var(--green)">₹0</div>
+      <div class="bc-desc">Ollama, Whisper, pyttsx3, sqlite3, OpenCV — sab open source. RTX 3050 laptop pehle se hai.</div>
+      <div class="bc-meta"><span class="bc-badge" style="background:var(--green-d);color:var(--green)">Zero Cost</span></div>
+      <div class="bc-tap">tap →</div>
+    </div>
+    <div class="build-card cyan" onclick="openM('cost-p3')">
+      <div class="bc-phase" style="color:var(--cyan)">Phase 3</div>
+      <div class="bc-name" style="color:var(--cyan)">₹0 – ₹2K/mo</div>
+      <div class="bc-desc">Coqui TTS free. Telegram bot free. Optional: premium voice API ya extra cloud storage.</div>
+      <div class="bc-meta"><span class="bc-badge" style="background:var(--cyan-d);color:var(--cyan)">Near Zero</span></div>
+      <div class="bc-tap">tap →</div>
+    </div>
+    <div class="build-card gold" onclick="openM('cost-p4-gpu')">
+      <div class="bc-phase" style="color:var(--gold)">Phase 4 — GPU</div>
+      <div class="bc-name" style="color:var(--gold)">₹80K – ₹1.5L</div>
+      <div class="bc-desc">RTX 3090 24GB (second hand) — LLaMA 8B + fine-tuning ke liye. Ya RunPod ₹3-5K/mo.</div>
+      <div class="bc-meta"><span class="bc-badge" style="background:var(--gold-d);color:var(--gold)">One Time</span></div>
+      <div class="bc-tap">tap →</div>
+    </div>
+    <div class="build-card orange" onclick="openM('cost-p4-train')">
+      <div class="bc-phase" style="color:var(--orange)">Phase 4 — Training</div>
+      <div class="bc-name" style="color:var(--orange)">₹15K – ₹30K</div>
+      <div class="bc-desc">QLoRA training run — cloud GPU ek baar rental. One-time cost, permanent custom model.</div>
+      <div class="bc-meta"><span class="bc-badge" style="background:var(--orange-d);color:var(--orange)">One Time</span></div>
+      <div class="bc-tap">tap →</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+<footer>Friday AI · Build Blueprint · Shubh, Lucknow · India ka apna FRIDAY</footer>
+
+<!-- MODAL -->
+<div id="overlay" onclick="closeM(event)">
+  <div id="modal">
+    <div class="m-head">
+      <div>
+        <div class="m-tag" id="mTag"></div>
+        <div class="m-title" id="mTitle"></div>
+        <div class="m-sub" id="mSub"></div>
+      </div>
+      <button class="m-close" onclick="closeM()">✕</button>
+    </div>
+    <div class="m-body" id="mBody"></div>
+    <div class="m-footer"><button class="btn-back" onclick="closeM()">← Back</button></div>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  'b-brain':{color:'#00c8ff',tag:'Phase 1 — Week 1–2',title:'Local AI Brain',sub:'friday_brain.py — Ollama + Phi-3',sections:[
+    {title:'Install karo',points:['winget install Ollama.Ollama','ollama pull phi3 (2.3GB, ek baar)','pip install httpx python-dotenv'],code:'# Test:\ncurl http://localhost:11434/api/generate \\\n  -d \'{"model":"phi3","prompt":"Hello","stream":false}\''},
+    {title:'friday_brain.py banana',points:['async def think(prompt, context) → str','POST /api/generate call karo','System prompt: "Tu FRIDAY hai, Iron Man ka AI"','Tool calling: response mein {"action":"..."} parse karo'],code:'async def think(prompt: str, ctx: list) -> dict:\n    full = build_prompt(FRIDAY_SYSTEM, ctx, prompt)\n    async with httpx.AsyncClient(timeout=60) as c:\n        r = await c.post(\n            "http://localhost:11434/api/generate",\n            json={"model":"phi3","prompt":full,"stream":False}\n        )\n        return parse_action(r.json()["response"])'}
+  ]},
+  'b-voice-input':{color:'#4effa0',tag:'Phase 1 — Week 2–3',title:'Voice Input (STT)',sub:'faster-whisper — local, Hindi+English',sections:[
+    {title:'Install',points:['pip install faster-whisper sounddevice numpy'],code:'from faster_whisper import WhisperModel\nimport sounddevice as sd\nimport numpy as np\n\nmodel = WhisperModel("base", device="cuda",\n                    compute_type="float16")\n\ndef listen_chunk(duration=5, sr=16000):\n    audio = sd.rec(int(duration*sr), samplerate=sr,\n                   channels=1, dtype=\'float32\')\n    sd.wait()\n    return audio.flatten()\n\ndef transcribe(audio):\n    segments, _ = model.transcribe(audio)\n    return " ".join([s.text for s in segments])'},
+    {title:'Hotword detection',points:['Continuous loop — listen_chunk() call karte raho','text mein "friday" dhundho (lowercase)','Found → bus.emit("wake_word_detected", full_text)','CPU pe: WhisperModel("tiny") use karo — faster']}
+  ]},
+  'b-voice-output':{color:'#ffd060',tag:'Phase 1 — Week 3',title:'Voice Output (TTS)',sub:'pyttsx3 → Phase 2 mein Coqui upgrade',sections:[
+    {title:'Phase 1: pyttsx3',points:['pip install pyttsx3','Zero setup — Windows SAPI voices use karta hai','Works today, right now'],code:'import pyttsx3\n\nengine = pyttsx3.init()\nengine.setProperty("rate", 175)\nengine.setProperty("volume", 0.9)\n\ndef speak(text: str):\n    engine.say(text)\n    engine.runAndWait()'},
+    {title:'Phase 2: Coqui upgrade',points:['pip install TTS','Natural, human-like voice','Offline, no internet','Multiple voice models — male, female, Indian accents'],code:'from TTS.api import TTS\ntts = TTS("tts_models/en/ljspeech/tacotron2-DDC")\n\ndef speak_natural(text: str):\n    tts.tts_to_file(text, file_path="out.wav")\n    play_audio("out.wav")  # pygame / sounddevice']}
+  ]},
+  'b-memory':{color:'#b080ff',tag:'Phase 1 — Week 3–4',title:'Memory System',sub:'SQLite — zero setup, permanent storage',sections:[
+    {title:'friday_memory.py',points:['sqlite3 — Python built-in, koi install nahi','Two tables: short_term (session), long_term (permanent)','save(user, response, tags) — har interaction save','recall(query) — relevant memory dhundho'],code:'import sqlite3, json\nfrom datetime import datetime\n\nconn = sqlite3.connect("friday_memory.db")\nconn.execute("""CREATE TABLE IF NOT EXISTS memories\n    (id INTEGER PRIMARY KEY, timestamp TEXT,\n     user_msg TEXT, response TEXT, tags TEXT)""")\n\ndef save(user_msg, response, tags=[]):\n    conn.execute(\n        "INSERT INTO memories VALUES (?,?,?,?,?)",\n        (None, datetime.now().isoformat(),\n         user_msg, response, json.dumps(tags))\n    )\n    conn.commit()'},
+    {title:'friday_context.py',points:['Last N messages session se pull karna','Long-term se relevant facts inject karna','Format: [{role:user, content:...}, {role:assistant,...}]','Context window limit handle karna — trim if too long']}
+  ]},
+  'b-bus':{color:'#ff9f4a',tag:'Phase 1 — Week 1 (Foundation)',title:'Event Bus',sub:'friday_bus.py — background processing ka base',sections:[
+    {title:'Kyun zaroori hai',points:['Background processing ke liye modules ko loosely couple karna','Brain → emit action → sahi module sun ke execute kare','Ek module fail → baaki chal rahe hain','Test karna easy — mock events emit karo'],code:'class FridayBus:\n    def __init__(self):\n        self._listeners = {}\n        self._background_tasks = []\n    \n    def on(self, event: str, callback):\n        self._listeners.setdefault(event, []).append(callback)\n    \n    def emit(self, event: str, data=None):\n        for cb in self._listeners.get(event, []):\n            # Background mein run karo — block nahi karna\n            task = asyncio.create_task(cb(data))\n            self._background_tasks.append(task)\n\nbus = FridayBus()  # Global singleton\n\n# Usage:\nbus.on("web_search", web_agent.handle)\nbus.on("open_app", sysctl.handle)\nbus.emit("web_search", {"query": "...","callback": hud.show})'} 
+  ]},
+  'b-boot':{color:'#00c8ff',tag:'Phase 1 — Week 4–5',title:'Boot & Background Launch',sub:'Windows startup — always running',sections:[
+    {title:'friday_boot.py',points:['Sab modules initialize karna — memory, bus, brain, stt','Background threads start karna','HUD window launch karna','Startup checks — Ollama running? model loaded?'],code:'# friday_boot.py\nimport asyncio\nfrom friday_bus import bus\nfrom friday_brain import Brain\nfrom friday_stt import STT\nfrom friday_memory import Memory\nfrom aura import HUD\n\nasync def boot():\n    print("Friday OS booting...")\n    Memory.init()\n    hud = HUD()  # aura.py\n    brain = Brain()\n    stt = STT(bus)\n    hud.show_status("Friday Online ✓")\n    await stt.listen_loop()  # Main loop'},
+    {title:'VBS launcher (already exists!)',points:['Friday_Background_Launcher.vbs — tumhare repo mein hai already!','Ye Windows pe background mein python process start karta hai','No console window — completely silent','Windows startup mein add karo: shell:startup mein shortcut']}
+  ]},
+  'b-hud':{color:'#4effa0',tag:'Phase 2 — Month 2',title:'Personal HUD Panel',sub:'aura.py — Iron Man style overlay',sections:[
+    {title:'Technology choice',points:['PyQt6: Best option — native Windows, transparent window, system tray built-in','tkinter: Simpler but limited transparency','Option: Electron (if web tech preferred) — heavier'],code:'# aura.py — PyQt6 HUD:\nfrom PyQt6.QtWidgets import QMainWindow, QLabel\nfrom PyQt6.QtCore import Qt, QTimer\nfrom PyQt6.QtGui import QColor\n\nclass FridayHUD(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setWindowFlags(\n            Qt.WindowType.FramelessWindowHint |\n            Qt.WindowType.WindowStaysOnTopHint |\n            Qt.WindowType.Tool\n        )\n        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)\n        self.setup_ui()\n    \n    def show_result(self, content: str, type="info"):\n        self.result_area.setText(content)\n        self.animate_in()\n    \n    def show_status(self, msg: str):\n        self.status_bar.setText(msg)'},
+    {title:'System tray — pystray',points:['pip install pystray Pillow','System tray icon — right-click menu','Left click — HUD toggle','HUD_ON/OFF state manage karna'],code:'import pystray\nfrom PIL import Image\n\ndef create_tray():\n    icon = pystray.Icon("friday",\n        Image.open("friday_icon.png"),\n        menu=pystray.Menu(\n            pystray.MenuItem("Toggle HUD", toggle_hud),\n            pystray.MenuItem("Quit", quit_friday)\n        ))\n    icon.run_detached()'}
+  ]},
+  'b-bg-processing':{color:'#00c8ff',tag:'Phase 2 — Month 2',title:'Background Processing',sub:'asyncio + HUD callback system',sections:[
+    {title:'Architecture',points:['asyncio.create_task() — background mein run karo, block mat karo','HUD callback: task complete hone pe hud.show_result() call karo','Status updates: hud.show_status() intermediate steps pe','Cancel support: task cancel karne ka mechanism'],code:'# Background task pattern:\nasync def handle_web_search(data):\n    query = data["query"]\n    hud.show_status(f"Searching: {query}...")\n    \n    # Background mein — user kuch aur kar sakta hai\n    results = await web_agent.search(query)\n    \n    hud.show_status("Summarizing...")\n    summary = await brain.summarize(results)\n    \n    # Done — HUD pe result\n    hud.show_result(summary, type="search")\n    speak(f"Search complete, Sir. Results on HUD.")\n\nbus.on("web_search", handle_web_search)'},
+    {title:'Threading model',points:['asyncio event loop — main thread mein','HUD/GUI — separate thread (Qt requirement)','STT listener — separate thread','Brain calls — async, non-blocking','Result → hud via thread-safe queue']}
+  ]},
+  'b-sysctl':{color:'#ff9f4a',tag:'Phase 2 — Month 2–3',title:'App & System Control',sub:'friday_sysctl.py — Windows master',sections:[
+    {title:'Install',points:['pip install pycaw psutil screen-brightness-control pywinauto'],code:'import os, subprocess, psutil, shutil\nfrom pycaw.pycaw import AudioUtilities, IAudioEndpointVolume\nfrom screen_brightness_control import set_brightness\n\ndef open_app(name: str):\n    path = APP_INDEX.get(name.lower())\n    if path: os.startfile(path)\n    return f"{name} opened"\n\ndef set_volume(percent: int):\n    devices = AudioUtilities.GetSpeakers()\n    interface = devices.Activate(IAudioEndpointVolume._iid_,\n                                  CLSCTX_ALL, None)\n    volume = interface.QueryInterface(IAudioEndpointVolume)\n    volume.SetMasterVolumeLevelScalar(percent/100, None)\n\ndef move_file(src, dst):\n    shutil.move(src, dst)\n    return f"File moved to {dst}"'},
+    {title:'app_index.json',points:['friday_finder.py — system scan karo, sab apps discover karo','{"chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe"}','friday_sysctl.py ye index use karta hai','Naya app install kiya → friday_finder.py run karo']}
+  ]},
+  'b-web-search':{color:'#ffd060',tag:'Phase 2 — Month 3',title:'Background Web Search',sub:'Playwright headless — silent, private',sections:[
+    {title:'Install',points:['pip install playwright beautifulsoup4','python -m playwright install chromium'],code:'from playwright.async_api import async_playwright\nfrom bs4 import BeautifulSoup\n\nasync def search(query: str) -> list:\n    async with async_playwright() as p:\n        # headless=True — koi window nahi dikhega\n        browser = await p.chromium.launch(headless=True)\n        page = await browser.new_page()\n        \n        # DuckDuckGo — private search\n        await page.goto(\n            f"https://duckduckgo.com/?q={query}&format=json"\n        )\n        content = await page.content()\n        await browser.close()\n        \n        results = parse_ddg_results(content)\n        return results  # [{title, url, snippet}]'},
+    {title:'HUD display format',points:['Top 3-5 results — title + 1-line snippet','Clickable links HUD mein','AI summary at top — 2-3 lines','"See more" → HUD expand hota hai']}
+  ]},
+  'b-vision':{color:'#60a8ff',tag:'Phase 2 — Month 3–4',title:'Screen Vision + OCR',sub:'Pillow + pytesseract + LLaVA',sections:[
+    {title:'Install',points:['pip install Pillow pytesseract','Download Tesseract-OCR for Windows (installer)','ollama pull llava (vision model)'],code:'from PIL import ImageGrab\nimport pytesseract\nimport base64, httpx\n\ndef screenshot() -> bytes:\n    img = ImageGrab.grab()  # Full screen\n    img.save("screen.png")\n    return open("screen.png", "rb").read()\n\ndef ocr_screen() -> str:\n    img = ImageGrab.grab()\n    return pytesseract.image_to_string(img)\n\nasync def understand_screen(question: str) -> str:\n    img_b64 = base64.b64encode(screenshot()).decode()\n    # LLaVA via Ollama\n    resp = await call_ollama_vision("llava", question, img_b64)\n    return resp'}
+  ]},
+  'b-security':{color:'#ff5555',tag:'Phase 2 — Month 3–4',title:'Owner Security',sub:'deepface + voice print',sections:[
+    {title:'Install',points:['pip install deepface opencv-python librosa'],code:'# enroll_me.py — ek baar run karo:\nimport cv2\nfrom deepface import DeepFace\n\ncap = cv2.VideoCapture(0)\nprint("3 mein smile karo...")\nfor i in range(10):\n    _, frame = cap.read()\n    cv2.imwrite(f"owner_face_{i}.jpg", frame)\nprint("Face enrolled!")\n\n# friday_security.py — verify:\ndef is_owner() -> bool:\n    cap = cv2.VideoCapture(0)\n    _, frame = cap.read()\n    cap.release()\n    try:\n        result = DeepFace.verify(\n            frame, "owner_face_0.jpg",\n            model_name="Facenet"\n        )\n        return result["verified"]\n    except: return False'},
+    {title:'Integration',points:['Boot pe: is_owner() check karo','Fail → HUD pe "Unknown user" + silent mode','Session mein optional: periodic re-verify','Emergency: Secret phrase fallback']}
+  ]},
+  'b-personality':{color:'#ffd060',tag:'Phase 2 — Month 3',title:'Personality System',sub:'friday_mood.py + friday_behavior.py',sections:[
+    {title:'friday_mood.py',points:['Time-based mood: subah professional, raat casual','User interaction se mood update: frustrated → gentle mode','Mood → system prompt modifier inject karo brain mein'],code:'from datetime import datetime\n\ndef get_current_mood() -> str:\n    hour = datetime.now().hour\n    if 6 <= hour < 12: return "professional_morning"\n    elif 12 <= hour < 18: return "professional_day"\n    elif 18 <= hour < 22: return "casual_evening"\n    else: return "casual_night"\n\nMOOD_PROMPTS = {\n    "professional_morning": "Be concise and energetic.",\n    "casual_evening": "Be friendly and conversational.",\n    "casual_night": "Be relaxed and light-hearted."\n}'},
+    {title:'friday_behavior.py',points:['Behavior rules: dict of situation → response style','Proactive: Event triggers detect karna — calendar, patterns','HUD pe suggestions show karna bina poocha']}
+  ]},
+  'b-tts-upgrade':{color:'#4effa0',tag:'Phase 2 — Month 4',title:'Natural Voice Upgrade',sub:'Coqui TTS — human-like voice',sections:[
+    {code:'pip install TTS\n\n# Available models:\n# tts_models/en/ljspeech/tacotron2-DDC (English)\n# tts_models/multilingual/multi-dataset/xtts_v2 (Hindi)\n\nfrom TTS.api import TTS\n\n# Hindi + English model:\ntts = TTS("tts_models/multilingual/multi-dataset/xtts_v2")\n\ndef speak(text: str, lang="hi"):  # hi = Hindi\n    tts.tts_to_file(\n        text=text,\n        language=lang,\n        file_path="friday_response.wav"\n    )\n    play_wav("friday_response.wav")'},
+    {title:'HUD + Voice combo',points:['Long results: HUD pe full + voice mein 2-line summary','Quick confirms: Sirf voice — "Done sir"','Silent mode: HUD only — meeting mein useful','Friday khud decide karta hai kab voice, kab sirf HUD']}
+  ]},
+  'b-agent':{color:'#b080ff',tag:'Phase 3 — Month 5',title:'Multi-Step Task Agent',sub:'friday_agent.py — plan + execute',sections:[
+    {code:'# friday_agent.py\nasync def execute_task(task: str):\n    hud.show_status("Planning task...")\n    \n    # Brain se plan banwao\n    plan = await brain.think(\n        f"Break this into steps: {task}",\n        context=[{"role":"system","content":"Return JSON steps array"}]\n    )\n    steps = parse_steps(plan)\n    \n    results = []\n    for i, step in enumerate(steps):\n        hud.show_status(f"Step {i+1}/{len(steps)}: {step[\'action\']}")\n        result = await execute_step(step)\n        results.append(result)\n    \n    # Final summary\n    summary = await brain.summarize_results(results)\n    hud.show_result(summary)\n    speak("Task complete, Sir.")'},
+    {title:'Step types',points:['web_search: friday_web_agent.py call','open_app: friday_sysctl.py call','send_message: friday_bridge.py call','read_file: friday_vision.py / direct read','speak: TTS engine']}
+  ]},
+  'b-research':{color:'#00c8ff',tag:'Phase 3 — Month 5–6',title:'Deep Research Engine',sub:'Multi-source, verified, HUD pe clean report',sections:[
+    {code:'# friday_researcher.py\nasync def research(topic: str) -> str:\n    hud.show_status(f"Researching: {topic}")\n    \n    # Queries expand karo\n    queries = await brain.expand_queries(topic)  # 3-5 queries\n    \n    # Parallel sources fetch karo\n    sources = await asyncio.gather(\n        *[web_agent.fetch_and_extract(q) for q in queries]\n    )\n    \n    hud.show_status(f"Found {len(sources)} sources, synthesizing...")\n    \n    # AI synthesis\n    report = await brain.synthesize(\n        topic=topic,\n        sources=sources,\n        format="summary + bullets + sources"\n    )\n    \n    hud.show_result(report, type="research")\n    return report'},
+    {title:'Libraries',points:['playwright — web pages fetch karna','newspaper3k — news articles extract karna (pip install newspaper3k)','PyMuPDF — PDFs read karna (pip install pymupdf)','wikipedia-api — Wikipedia queries']}
+  ]},
+  'b-rag':{color:'#60a8ff',tag:'Phase 3 — Month 6',title:'Domain Expertise (RAG)',sub:'LlamaIndex + ChromaDB — document expert',sections:[
+    {code:'pip install llama-index chromadb pymupdf\n\nfrom llama_index.core import SimpleDirectoryReader, VectorStoreIndex\nfrom llama_index.core import Settings\nfrom llama_index.llms.ollama import Ollama\n\n# Ollama se LlamaIndex connect karo:\nSettings.llm = Ollama(model="phi3")\n\n# Documents load karo:\ndocs = SimpleDirectoryReader("my_notes/").load_data()\nindex = VectorStoreIndex.from_documents(docs)\n\n# Query karo:\nquery_engine = index.as_query_engine()\nresponse = query_engine.query(\n    "Is chapter ka main concept kya hai?"\n)\nhud.show_result(str(response))'},
+    {title:'Use cases',points:['UPSC notes folder → Friday UPSC expert ban jaata hai','Project codebase → project-specific help','Medical records → doctor-like explanation','Legal documents → clause analysis']}
+  ]},
+  'b-messaging':{color:'#ff80d5',tag:'Phase 3 — Month 6–7',title:'Messaging Integration',sub:'Telegram (easy) + Gmail',sections:[
+    {title:'Telegram Bot (Start yahan)',points:['BotFather se token lao — free, instant','pip install python-telegram-bot'],code:'from telegram import Bot\n\nbot = Bot(token="YOUR_BOT_TOKEN")\n\nasync def send_to_telegram(message: str):\n    await bot.send_message(\n        chat_id="YOUR_CHAT_ID",\n        text=message\n    )\n\n# Research result bhejo:\nresearch = await researcher.research("UPSC 2025")\nawait send_to_telegram(research)\nhud.show_status("Telegram pe bhej diya ✓")'},
+    {title:'Gmail (IMAP)',points:['pip install imaplib2','Emails background mein check karo every 5 min','Important emails (keywords) → HUD notification','Reply bhi kar sakta hai — smtplib se']}
+  ]},
+  'b-evolution':{color:'#b080ff',tag:'Phase 3 — Month 7',title:'Self Learning',sub:'friday_evolution.py — corrections se seekhna',sections:[
+    {code:'# friday_evolution.py\ndef log_correction(original_cmd, wrong_result, correction):\n    db.execute("""INSERT INTO corrections VALUES\n        (?,?,?,?,?)""",\n        (None, now(), original_cmd,\n         wrong_result, correction))\n    rebuild_few_shots()  # System prompt update karo\n\ndef rebuild_few_shots():\n    corrections = db.fetchall(\n        "SELECT * FROM corrections ORDER BY timestamp DESC LIMIT 10"\n    )\n    DYNAMIC_SYSTEM_PROMPT = format_as_examples(corrections)\n    # Brain ko naxt call mein ye extra context milega\n\ndef detect_habits():\n    # Last 7 days commands analyse karo\n    patterns = find_time_patterns(db)\n    for pattern in patterns:\n        if pattern.frequency >= 5:  # 5+ baar same time pe\n            schedule_proactive(pattern)'} 
+  ]},
+  'b-backup':{color:'#ffd060',tag:'Phase 3 — Month 7–8',title:'Backup & Skills System',sub:'friday_cloner.py + auto-loading plugins',sections:[
+    {code:'# friday_cloner.py\nimport zipfile, shutil, os\n\ndef backup_friday(output_path: str):\n    files_to_backup = [\n        "friday_memory.db",\n        "skills/",\n        "dna/",\n        "app_index.json",\n        "config.yaml"\n    ]\n    with zipfile.ZipFile(output_path, "w") as zf:\n        for f in files_to_backup:\n            zf.write(f)\n    hud.show_status(f"Backup saved: {output_path}")\n\n# Skills auto-loader:\nimport importlib, os\n\ndef load_all_skills():\n    skills = {}\n    for file in os.listdir("skills/"):\n        if file.endswith("_skill.py"):\n            mod = importlib.import_module(f"skills.{file[:-3]}")\n            skills[mod.SKILL_NAME] = mod\n    return skills'}
+  ]},
+  'b-hindi-model':{color:'#ff9f4a',tag:'Phase 4 — Month 9–11',title:'Hindi Fine-tuned Model',sub:'QLoRA on LLaMA 3.1 8B',sections:[
+    {title:'Steps',points:['Dataset: Hindi conversations + Indian context examples banana','Base model: LLaMA 3.1 8B (huggingface se download)','QLoRA training: Cloud GPU rent karo (RunPod/Lambda)','Adapter merge karo + Ollama mein load karo'],code:'pip install transformers peft bitsandbytes datasets\n\n# Training script (cloud pe run karo):\nfrom transformers import AutoModelForCausalLM\nfrom peft import LoraConfig, get_peft_model\n\nmodel = AutoModelForCausalLM.from_pretrained(\n    "meta-llama/Meta-Llama-3.1-8B",\n    load_in_4bit=True  # QLoRA\n)\nlora_config = LoraConfig(r=16, lora_alpha=32,\n                          target_modules=["q_proj","v_proj"])\npeft_model = get_peft_model(model, lora_config)\n\n# Train on Hindi dataset...\n# Merge + save + ollama create -f Modelfile'},
+    {title:'Cost',points:['RunPod: A100 GPU ~₹80/hour','Training time: ~20-30 hours → ₹1600-2400','Total ek run: ~₹15-20K','One time — permanent model']}
+  ]},
+  'b-dna':{color:'#00c8ff',tag:'Phase 4 — Month 9',title:'DNA / Personality Core',sub:'dna/ folder — Friday ki permanent identity',sections:[
+    {title:'What goes in dna/',points:['core_identity.json — Friday ka naam, role, owner info','personality_traits.yaml — humor level, formality, Indian context','relationship.json — owner ke baare mein deep info','values.json — ethical boundaries, what Friday will/won\'t do'],code:'# dna/core_identity.json\n{\n  "name": "Friday",\n  "owner": "Shubh",\n  "city": "Lucknow",\n  "language_primary": "Hindi+English",\n  "personality": "helpful, slightly witty, Indian context aware",\n  "version": "1.0",\n  "created": "2024"\n}\n\n# dna/relationship.json\n{\n  "owner_name": "Shubh",\n  "owner_work": "...",\n  "important_dates": {},\n  "preferences": {}\n}'}
+  ]},
+  'b-mobile':{color:'#4effa0',tag:'Phase 4 — Month 10–11',title:'Mobile Companion',sub:'Android app — phone pe Friday',sections:[
+    {title:'Approach',points:['FastAPI server laptop pe — Friday ka backend expose karo local network pe','Android app: WebSocket client — Friday se connect karo','Kivy (Python) ya Flutter (Dart) ya simple WebView app','Phone pe: Voice input → laptop ke Friday brain → response wapas'],code:'# Laptop pe FastAPI server:\nfrom fastapi import FastAPI, WebSocket\napp = FastAPI()\n\n@app.websocket("/friday")\nasync def ws_endpoint(websocket: WebSocket):\n    await websocket.accept()\n    while True:\n        text = await websocket.receive_text()\n        response = await friday_assistant.process(text)\n        await websocket.send_text(response)\n\n# Local network: 192.168.1.x:8000/friday'},
+    {title:'Features on mobile',points:['Voice command from phone','Notifications: HUD alerts phone pe bhi aayenge','Research results phone pe bhi','Meeting reminders anywhere']}
+  ]},
+  'b-skills-market':{color:'#b080ff',tag:'Phase 4 — Month 11–12',title:'Skills Marketplace',sub:'GitHub pe community skills',sections:[
+    {code:'# friday_skills_manager.py\nimport subprocess, importlib, os\n\ndef install_skill(github_url: str):\n    # Clone skill repo to skills/ folder\n    skill_name = github_url.split("/")[-1]\n    subprocess.run([\n        "git", "clone", github_url,\n        f"skills/{skill_name}"\n    ])\n    # Auto-detect and load\n    reload_skills()\n    hud.show_status(f"Skill installed: {skill_name}")\n\ndef reload_skills():\n    from friday_assistant import SKILL_REGISTRY\n    SKILL_REGISTRY.update(load_all_skills())\n\n# Example: "Hey Friday, stock skill install karo"\n# install_skill("github.com/friday-skills/stock-prices")'},
+    {title:'Community model',points:['GitHub organization: friday-skills','Template provide karo — anyone skill bana sakta hai','friday_skills_manager.py install/update/remove handle karta hai','Curated list — verified safe skills']}
+  ]},
+  'cost-p1':{color:'#4effa0',tag:'Cost — Phase 1–2',title:'₹0',sub:'Sab kuch free',sections:[
+    {title:'Zero cost libraries',points:['ollama — free, open source','faster-whisper — free, open source','pyttsx3 — free, built-in Windows voices','sqlite3 — Python built-in','opencv-python — free','deepface — free','Playwright — free','PyQt6 — free (for non-commercial)','Hardware: RTX 3050 laptop pehle se hai']}
+  ]},
+  'cost-p3':{color:'#00c8ff',tag:'Cost — Phase 3',title:'₹0 – ₹2K/mo',sub:'Optional upgrades',sections:[
+    {title:'Free options',points:['Coqui TTS — free','Telegram bot — free','LlamaIndex + ChromaDB — free','All core Phase 3 libraries — free']},
+    {title:'Optional paid',points:['Premium voice API (ElevenLabs) — ₹1500/mo (skip karo, Coqui kaafi hai)','Extra cloud storage for backups — ₹200/mo','Domain + hosting mobile app ke liye — ₹500/mo']}
+  ]},
+  'cost-p4-gpu':{color:'#ffd060',tag:'Cost — Phase 4 GPU',title:'₹80K – ₹1.5L',sub:'RTX 3090 ya Cloud GPU',sections:[
+    {title:'Options',points:['RTX 3090 24GB second hand: ₹80K-1.2L — buy karo, permanent','RunPod.io: A100 GPU — ₹80-100/hour, pay-as-you-go','Lambda Labs: ₹70/hour, Indian servers available','OlaMaps GPU (India): Emerging option — cheaper for Indians']},
+    {title:'Kab chahiye',points:['Phase 1-3: RTX 3050 kaafi hai — Phi-3 3.8B runs perfectly','Phase 4: LLaMA 8B + fine-tuning ke liye zyada VRAM chahiye','Alternatively: Sirf training ke liye cloud rent karo, inference RTX 3050 pe']}
+  ]},
+  'cost-p4-train':{color:'#ff9f4a',tag:'Cost — Phase 4 Training',title:'₹15K – ₹30K',sub:'QLoRA one-time training',sections:[
+    {title:'Breakdown',points:['Dataset preparation: Free — tumhara data','Cloud GPU rental: A100 ~₹80/hr × 20-30 hrs = ₹1600-2400','Iterations (3-4 runs): ₹6K-10K total','Miscellaneous: ₹2K']},
+    {title:'Why worth it',points:['One-time cost — permanent local model','Hindi naturally bolega','Indian context samjhega — jugaad, local references','Literally apna model — no one else has it']}
+  ]}
+};
+
+function openM(id){
+  const d=DATA[id]; if(!d) return;
+  document.getElementById('mTag').textContent=d.tag;
+  document.getElementById('mTag').style.color=d.color;
+  document.getElementById('mTitle').textContent=d.title;
+  document.getElementById('mTitle').style.color=d.color;
+  document.getElementById('mSub').textContent=d.sub;
+  let html='';
+  d.sections.forEach(s=>{
+    html+=`<div class="m-section">`;
+    if(s.title) html+=`<div class="m-stitle">${s.title}</div>`;
+    (s.points||[]).forEach(p=>{ html+=`<div class="m-point"><div class="m-dot" style="background:${d.color}"></div><div class="m-text">${p}</div></div>`; });
+    if(s.code) html+=`<div class="m-code">${s.code}</div>`;
+    html+=`</div>`;
+  });
+  document.getElementById('mBody').innerHTML=html;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeM(e){
+  if(e&&e.target!==document.getElementById('overlay')&&!e.target.classList.contains('m-close')&&!e.target.classList.contains('btn-back')) return;
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+<a href="friday_features.html" style="position:fixed;bottom:80px;right:28px;z-index:9999;font-family:DM Mono,monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;border-radius:24px;text-decoration:none;color:#00c8ff;background:rgba(8,8,15,0.85);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(12px);">← Intent</a><a href="index.html" style="position:fixed;bottom:28px;right:28px;z-index:9999;font-family:DM Mono,monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;border-radius:24px;text-decoration:none;color:rgba(228,226,245,0.6);background:rgba(8,8,15,0.85);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(12px);">← Home</a></body>
+</html>
